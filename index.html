@@ -233,7 +233,8 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
   details.ipde summary{cursor:pointer;font-weight:600}
   details.ipde label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:13px;margin-top:6px}
   details.ipde input{width:auto;margin-top:3px}
-  #tPlain{margin:0;font-size:13px;background:var(--acs);border-radius:8px;padding:9px 11px;line-height:1.45}#tPlain:empty{display:none}
+    .fh{font-size:12px;min-height:16px;color:var(--mut)}.fh.bad{color:var(--warn)}
+#tPlain{margin:0;font-size:13px;background:var(--acs);border-radius:8px;padding:9px 11px;line-height:1.45}#tPlain:empty{display:none}
   .link{color:var(--ac);font-weight:600;font-size:13px;min-height:30px;text-align:left}
   </style>
   <section class="tk" id="ticket">
@@ -243,13 +244,13 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
     <div class="ba"><span>Bid <b class="dn" id="tBid">—</b></span><span>Ask <b class="up" id="tAsk">—</b></span></div>
     <label id="lmtL" hidden>Preço limite<input id="tLmt" type="text" inputmode="decimal" autocomplete="off"></label>
     <div class="row2" id="qtyRow">
-      <label id="qL">Quantidade<input id="tQty" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label id="qL">Quantidade<input id="tQty" type="text" inputmode="text" autocomplete="off" placeholder="número ou 50%"></label>
       <label id="usdL">Valor (US$)<input id="tUsd" type="text" inputmode="decimal" autocomplete="off"></label>
     </div>
     <div class="chips" id="pctChips"><button type="button" data-p=".1">10%</button><button type="button" data-p=".25">25%</button><button type="button" data-p=".5">50%</button><button type="button" data-p="1">Máx</button></div>
     <div class="row2" id="slRow">
-      <label>Stop-loss<input id="tSl" type="text" inputmode="decimal" autocomplete="off"></label>
-      <label>Take-profit<input id="tTp" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label>Stop-loss<input id="tSl" type="text" inputmode="text" autocomplete="off" placeholder="preço, 1% ou $50"><small id="slH" class="fh"></small></label>
+      <label>Take-profit<input id="tTp" type="text" inputmode="text" autocomplete="off" placeholder="preço, 2% ou $100"><small id="tpH" class="fh"></small></label>
     </div>
     <div id="futRow" hidden style="display:grid;gap:8px">
       <div class="chips" id="tickChips"><span class="mut" style="font-size:12px;align-self:center">Stop em ticks:</span><button type="button" data-tk="8">8</button><button type="button" data-tk="16">16</button><button type="button" data-tk="24">24</button><button type="button" data-tk="40">40</button><button type="button" data-tk2="2">Alvo 2R</button></div>
@@ -963,7 +964,33 @@ function render(){
   $('usdL').hidden=a.mk==='fut';$('qL').firstChild.textContent=a.mk==='fut'?'Contratos':'Quantidade';
   ticketSum();renderBot();draw();
 }
-function setSide(x){side=x;$('tB').classList.toggle('on',x==='buy');$('tS').classList.toggle('on',x==='sell');ticketSum()}
+function entryRef(a,d){return ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a))}
+const fieldMode=id=>{const r=String($(id).value||'').trim();return /%$/.test(r)?'pct':/\$|usd/i.test(r)?'usd':r?'px':''};
+function qtyFor(a,p){if(a.mk!=='fut'&&side==='sell'){const have=S.pos.filter(x=>x.a===a.id).reduce((s,x)=>s+x.q,0);return +(have*p).toFixed(6)}
+  if(a.mk==='fut'){const per=(S.mm==='day'?a.dm:px(a)*a.mult*a.mg)+a.cm;return Math.max(0,Math.floor(S.cash*p/per))}
+  return +((S.cash*p/(1+(a.mk==='crypto'?.004:.001)))/ask(a)).toFixed(6)}
+function getQty(){const a=AM[S.sel[S.view]],r=String($('tQty').value||'').trim();if(!a)return 0;const m=r.match(/^([\d.,]+)\s*%$/);if(m){const p=Math.min(100,parseFloat(m[1].replace(',','.')))/100;return p>0?qtyFor(a,p):0}return num('tQty')}
+function lvlField(id,kind){const a=AM[S.sel[S.view]];if(!a)return 0;const raw=String($(id).value||'').trim().replace(/\s/g,'');if(!raw)return 0;
+  const d=side==='buy'?1:-1,en=entryRef(a,d),mu=a.mult||1,q=getQty(),sgn=kind==='sl'?-d:d;let m;
+  if((m=raw.match(/^([\d.,]+)%$/))){const pc=parseFloat(m[1].replace(',','.'));return pc>0?roundT(a,en+sgn*en*pc/100):0}
+  if(/\$|usd/i.test(raw)){const v=parseFloat(raw.replace(/us\$|usd|\$/ig,'').replace(',','.'));return v>0&&q>0?roundT(a,en+sgn*v/(q*mu)):0}
+  const v=parseFloat(raw.replace(',','.'));return isFinite(v)&&v>0?v:0}
+const getSL=()=>lvlField('tSl','sl'),getTP=()=>lvlField('tTp','tp');
+function pxDec(a,v){return a.tick?(a.tick<.1?2:a.tick<1?(a.tick===.1?1:2):0):(v<2?4:2)}
+function setPxField(id,v,a){$(id).value=(+v).toFixed(pxDec(a,v)).replace('.',',')}
+function mirrorFields(){const a=AM[S.sel[S.view]];if(!a)return;const d=side==='buy'?1:-1;if(a.mk!=='fut'&&d<0)return;if(a.mk==='fut'&&oppQty(a,d)>0)return;const en=entryRef(a,d);let fl=false;
+  if(fieldMode('tSl')==='px'){const v=num('tSl');if(v&&(d>0?v>=en:v<=en)){setPxField('tSl',roundT(a,2*en-v),a);fl=true}}
+  if(fieldMode('tTp')==='px'){const v=num('tTp');if(v&&(d>0?v<=en:v>=en)){setPxField('tTp',roundT(a,2*en-v),a);fl=true}}
+  if(fl)toast(d>0?'Stop e alvo passaram para o lado da compra: stop abaixo do preço, alvo acima.':'Stop e alvo passaram para o lado do short: stop acima do preço, alvo abaixo.','i')}
+function fieldHints(a,d,en,q,sl,tp){const mu=a.mult||1,isClose=(a.mk!=='fut'&&d<0)||(a.mk==='fut'&&oppQty(a,d)>0);
+  const h=(id,el,v,kind)=>{const md=fieldMode(id);if(!md||isClose){el.textContent=isClose&&md?'Não se aplica: esta ordem fecha uma posição.':'';el.className='fh';return}
+    if(!v){el.textContent=md==='usd'?'Define primeiro a quantidade.':'Valor inválido.';el.className='fh bad';return}
+    const wrong=kind==='sl'?(d>0?v>=en:v<=en):(d>0?v<=en:v>=en);
+    if(wrong){el.textContent=kind==='sl'?(d>0?'Lado errado: numa compra o stop fica abaixo.':'Lado errado: num short o stop fica acima.'):(d>0?'Lado errado: numa compra o alvo fica acima.':'Lado errado: num short o alvo fica abaixo.');el.className='fh bad';return}
+    const dist=Math.abs(v-en),pc=dist/en*100,usd=q?dist*q*mu:0,tk=a.tick?Math.round(dist/a.tick):0;
+    el.textContent=(md!=='px'?'= '+fp(a,v)+' · ':'')+(kind==='sl'?'−':'+')+pc.toFixed(2).replace('.',',')+'%'+(tk?` · ${tk} ticks`:'')+(usd?` · ${kind==='sl'?'−':'+'}${money(usd)}`:'');el.className='fh'};
+  h('tSl',$('slH'),sl,'sl');h('tTp',$('tpH'),tp,'tp')}
+function setSide(x){side=x;$('tB').classList.toggle('on',x==='buy');$('tS').classList.toggle('on',x==='sell');mirrorFields();ticketSum()}
 function plainText(a,d,q,en,sl,tp){const mu=a.mult||1,n=a.mk==='fut'?(q===1?'1 contrato':q+' contratos'):fmtQ(a,q||1)+' '+a.id,P=fp(a,en);
   if(a.mk!=='fut'&&d<0){const have=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+p.q,0);return have?`<b>Vender aqui fecha a tua compra.</b> Vendes ${q?fmtQ(a,q):'a quantidade escolhida'} de ${a.id} (tens ${fmtQ(a,have)}) a cerca de ${P}. O lucro ou a perda fica registado no Histórico.`:`Ainda não tens ${a.id}. Em ações e crypto só podes vender o que compraste antes. Para ganhar com descidas usa os futuros (short).`}
   const opp=a.mk==='fut'?oppQty(a,d):0;
@@ -976,8 +1003,8 @@ function plainText(a,d,q,en,sl,tp){const mu=a.mult||1,n=a.mk==='fut'?(q===1?'1 c
   if(q&&tp)t+=` Se chegar a ${fp(a,tp)}, o alvo fecha com cerca de <span class="up">+${money(Math.abs(tp-en)*q*mu)}</span>.`;
   if(!sl&&q)t+=' <span class="dn">Sem stop, a perda não tem limite.</span>';return t}
 function ticketSum(){
-  const a=AM[S.sel[S.view]];if(!a)return;const q=num('tQty')||0,d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
-  const sl=num('tSl')||0,tp=num('tTp')||0,eq=equity(),mu=a.mult||1;
+  const a=AM[S.sel[S.view]];if(!a)return;const q=getQty()||0,d=side==='buy'?1:-1,en=entryRef(a,d);
+  const sl=getSL(),tp=getTP(),eq=equity(),mu=a.mult||1;fieldHints(a,d,en,q,sl,tp);
   const notional=q*en*mu,f=q?fee(a,notional,q,ot==='lmt'):0;
   let rows=[['Valor da posição',money(notional)]];
   if(a.mk==='fut'){rows.push([S.mm==='day'?'Margem intradiária':'Margem overnight',money(S.mm==='day'?a.dm*q:notional*a.mg)],['Alavancagem vs património',(notional/eq).toFixed(1)+'×']);if(sl&&q){const tk=Math.round(Math.abs(en-sl)/a.tick);rows.push(['Stop em ticks',`${tk} ticks · ${money(tk*a.tick*a.mult)} por contrato`])}}
@@ -1233,29 +1260,26 @@ $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('ticket').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.side)setSide(b.dataset.side)
   if(b.dataset.ot){ot=b.dataset.ot;document.querySelectorAll('[data-ot]').forEach(x=>x.classList.toggle('on',x===b));$('lmtL').hidden=ot!=='lmt';if(ot==='lmt'&&!$('tLmt').value){const a=AM[S.sel[S.view]];$('tLmt').value=+fp(a,px(a)).replace(/\s/g,'').replace(',','.')}ticketSum()}
-  if(b.dataset.p){const a=AM[S.sel[S.view]],p=+b.dataset.p;
-    if(a.mk!=='fut'&&side==='sell'){const have=S.pos.filter(x=>x.a===a.id).reduce((s,x)=>s+x.q,0);$('tQty').value=+(have*p).toFixed(6)}
-    else if(a.mk==='fut'){const per=px(a)*a.mult*a.mg+a.cm,q=Math.max(0,Math.floor(S.cash*p/per));$('tQty').value=q;if(!q)toast(`${Math.round(p*100)}% do saldo não chega para 1 contrato ${a.id} (margem ≈ ${money(per)}). Experimenta um micro ou um valor maior.`,'w')}
-    else{const usd=S.cash*p/(1+(a.mk==='crypto'?.004:.001));$('tUsd').value=usd.toFixed(2);$('tQty').value=+(usd/ask(a)).toFixed(6)}ticketSum()}
+  if(b.dataset.p){const a=AM[S.sel[S.view]],p=+b.dataset.p,q=qtyFor(a,p);$('tQty').value=String(q).replace('.',',');if(a.mk!=='fut'&&side!=='sell')$('tUsd').value=(q*ask(a)).toFixed(2);if(a.mk==='fut'&&!q)toast(`${Math.round(p*100)}% do saldo não chega para 1 contrato ${a.id}. Experimenta um micro, um valor maior ou a margem intradiária.`,'w');ticketSum()}
 });
-$('tSize').addEventListener('click',()=>{S.f.size=1;if(AM[S.sel[S.view]].mk==='fut')S.f.fsize=1;const a=AM[S.sel[S.view]],sl=num('tSl'),d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
+$('tSize').addEventListener('click',()=>{S.f.size=1;if(AM[S.sel[S.view]].mk==='fut')S.f.fsize=1;const a=AM[S.sel[S.view]],sl=getSL(),d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
+  if(fieldMode('tSl')==='usd')return toast('Com o stop em dólares, o tamanho já fica definido por ti. Para calcular os contratos pelo risco, escreve o stop em preço, ticks ou %.','w');
   if(!sl)return toast('Define primeiro o stop-loss: o tamanho calcula-se a partir dele.','w');
   if((d>0&&sl>=en)||(d<0&&sl<=en))return toast(d>0?'Numa compra o stop fica abaixo da entrada.':'Num short o stop fica acima da entrada.','w');
   const risk=equity()*(num('tRisk')||1)/100,per=Math.abs(en-sl)*(a.mult||1);let q=risk/per;
   if(a.mk==='fut'){q=Math.floor(q);if(q<1)toast(`Com este stop, 1 contrato ${a.id} arrisca ${money(per)} (${(per/equity()*100).toFixed(1)}%). Afasta menos o stop, usa o micro ou aceita que este trade não cabe na tua conta.`,'w');else{const perC=(S.mm==='day'?a.dm:en*a.mult*a.mg)+a.cm,mx=Math.floor(S.cash/perC);if(q>mx){toast(`O risco de 1% permitia ${q} contratos, mas a margem só chega para ${mx}. Stop curto = muitos contratos = alavancagem enorme (${(q*en*a.mult/equity()).toFixed(0)}×). Prefere um stop mais largo com menos contratos.`,'w');q=mx}}}
   else q=+Math.min(q,S.cash/en*.99).toFixed(6);
   $('tQty').value=q;if(a.mk!=='fut')$('tUsd').value=(q*en).toFixed(2);ticketSum()});
-$('tAuto').addEventListener('click',()=>{const a=AM[S.sel[S.view]],d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a)),r=atr(a)*1.5;
-  $('tSl').value=+fp(a,roundT(a,en-d*r)).replace(/\s/g,'').replace(',','.');$('tTp').value=+fp(a,roundT(a,en+d*r*2)).replace(/\s/g,'').replace(',','.');ticketSum()});
-$('tQty').addEventListener('input',()=>{const a=AM[S.sel[S.view]];if(a.mk!=='fut')$('tUsd').value=((num('tQty')||0)*ask(a)).toFixed(2);ticketSum()});
+$('tAuto').addEventListener('click',()=>{const a=AM[S.sel[S.view]],d=side==='buy'?1:-1,en=entryRef(a,d),r=atr(a)*1.5;if(a.mk!=='fut'&&d<0)return toast('Numa venda de ações ou crypto estás a fechar o que tens: não precisas de stop nem alvo.','i');setPxField('tSl',roundT(a,en-d*r),a);setPxField('tTp',roundT(a,en+d*r*2),a);ticketSum()});
+$('tQty').addEventListener('input',()=>{const a=AM[S.sel[S.view]];if(a.mk!=='fut')$('tUsd').value=(getQty()*ask(a)).toFixed(2);ticketSum()});
 $('tUsd').addEventListener('input',()=>{const a=AM[S.sel[S.view]];$('tQty').value=+((num('tUsd')||0)/ask(a)).toFixed(6);ticketSum()});
 ['tSl','tTp','tLmt','tRisk'].forEach(i=>$(i).addEventListener('input',ticketSum));
 $('tickChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=AM[S.sel[S.view]];if(a.mk!=='fut')return;const d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
-  if(b.dataset.tk){$('tSl').value=+roundT(a,en-d*(+b.dataset.tk)*a.tick).toFixed(a.tick<.1?2:2)}
-  if(b.dataset.tk2){const sl=num('tSl');if(!sl)return toast('Escolhe primeiro o stop em ticks.','w');$('tTp').value=+roundT(a,en+d*2*Math.abs(en-sl)).toFixed(2)}ticketSum()});
+  if(b.dataset.tk)setPxField('tSl',roundT(a,en-d*(+b.dataset.tk)*a.tick),a);
+  if(b.dataset.tk2){const sl=getSL();if(!sl)return toast('Escolhe primeiro o stop em ticks.','w');setPxField('tTp',roundT(a,en+d*2*Math.abs(en-sl)),a)}ticketSum()});
 $('tMM').addEventListener('change',e=>{S.mm=e.target.value;if(S.mm==='day')toast('Margem intradiária: a corretora pede muito menos (ex.: US$ 100 num MES) mas fecha tudo no fim da sessão. É aqui que muitos se alavancam demais.','w');ticketSum();req();save()});
 $('tDLL').addEventListener('input',()=>{S.dll=Math.max(0,num('tDLL'));save()});
-$('tGo').addEventListener('click',()=>{const a=AM[S.sel[S.view]],d=side==='buy'?1:-1,q=num('tQty'),sl=num('tSl')||null,tp=num('tTp')||null,ipde=['i1','i2','i3','i4'].every(i=>$(i).checked);
+$('tGo').addEventListener('click',()=>{const a=AM[S.sel[S.view]],d=side==='buy'?1:-1,q=getQty(),sl=getSL()||null,tp=getTP()||null,ipde=['i1','i2','i3','i4'].every(i=>$(i).checked);
   if(!(q>0))return toast('Indica a quantidade.','w');
   const ref=ot==='lmt'?num('tLmt'):(d>0?ask(a):bid(a));
   const closing=a.mk==='fut'&&oppQty(a,d)>0;
@@ -1412,9 +1436,9 @@ function gpSteps(kind,mk){const fut=mk==='fut',id=fut?'MES':'SPY';
    L?{sel:'#tB',t:'1. Escolhe "Comprar"',x:'Toca no botão verde <b>Comprar</b>. Abres uma posição <b>long</b>: ganhas se o preço subir.',done:()=>side==='buy'}
     :{sel:'#tS',t:'1. Escolhe "Vender (short)"',x:'Toca no botão vermelho <b>Vender (short)</b>. Abres uma posição <b>short</b>: ganhas se o preço descer.',done:()=>side==='sell'},
    {sel:'#qtyRow',t:'2. Quantidade',x:`Escreve <b>1</b> em ${fut?'Contratos':'Quantidade'}. Começa sempre com o mínimo.`,done:()=>num('tQty')===1},
-   fut?{sel:'#tickChips',t:'3. Stop-loss',x:L?'Toca em <b>16</b>. O stop fica 16 ticks (4 pontos) <b>abaixo</b> do preço. Se o mercado cair até lá, a posição fecha sozinha e perdes no máximo cerca de US$ 20.':'Toca em <b>16</b>. Num short o stop fica <b>acima</b> do preço: se o mercado subir 4 pontos, a posição fecha sozinha com cerca de US$ 20 de perda.',done:()=>{const v=num('tSl'),r=L?ask(AM[id]):bid(AM[id]);return v>0&&(L?v<r:v>r)}}
-      :{sel:'#tAuto',t:'3. Stop-loss e alvo',x:'Toca em <b>Sugerir stop/alvo</b>. O stop fica abaixo do preço (limita a perda) e o alvo acima (garante o lucro), calculados pela volatilidade.',done:()=>num('tSl')>0&&num('tTp')>0},
-   fut?{sel:'#tickChips',t:'4. Alvo (take-profit)',x:L?'Toca em <b>Alvo 2R</b>. O alvo fica <b>acima</b>, ao dobro da distância do stop: lucro de cerca de US$ 40 se lá chegar.':'Toca em <b>Alvo 2R</b>. Num short o alvo fica <b>abaixo</b>: se o preço descer até lá, fechas com cerca de US$ 40 de lucro.',done:()=>{const v=num('tTp'),r=L?ask(AM[id]):bid(AM[id]);return v>0&&(L?v>r:v<r)}}:null,
+   fut?{sel:'#tickChips',t:'3. Stop-loss',x:L?'Toca em <b>16</b>. O stop fica 16 ticks (4 pontos) <b>abaixo</b> do preço. Se o mercado cair até lá, a posição fecha sozinha e perdes no máximo cerca de US$ 20.':'Toca em <b>16</b>. Num short o stop fica <b>acima</b> do preço: se o mercado subir 4 pontos, a posição fecha sozinha com cerca de US$ 20 de perda.',done:()=>{const v=getSL(),r=L?ask(AM[id]):bid(AM[id]);return v>0&&(L?v<r:v>r)}}
+      :{sel:'#tAuto',t:'3. Stop-loss e alvo',x:'Toca em <b>Sugerir stop/alvo</b>. O stop fica abaixo do preço (limita a perda) e o alvo acima (garante o lucro), calculados pela volatilidade.',done:()=>getSL()>0&&getTP()>0},
+   fut?{sel:'#tickChips',t:'4. Alvo (take-profit)',x:L?'Toca em <b>Alvo 2R</b>. O alvo fica <b>acima</b>, ao dobro da distância do stop: lucro de cerca de US$ 40 se lá chegar.':'Toca em <b>Alvo 2R</b>. Num short o alvo fica <b>abaixo</b>: se o preço descer até lá, fechas com cerca de US$ 40 de lucro.',done:()=>{const v=getTP(),r=L?ask(AM[id]):bid(AM[id]);return v>0&&(L?v>r:v<r)}}:null,
    {sel:'#tPlain',t:(fut?'5':'4')+'. Lê em português',x:'Esta caixa diz exatamente o que vai acontecer: o que ganhas, o que perdes e onde o stop e o alvo fecham. Lê-a sempre antes de clicar.',btn:'Percebi'},
    {sel:'#tGo',t:(fut?'6':'5')+'. Envia a ordem',x:L?'Toca em <b>Comprar '+id+'</b>. A compra faz-se ao preço Ask.':'Toca em <b>Vender (short) MES</b>. A venda faz-se ao preço Bid.',done:()=>gpNewPos(L?1:-1)},
    {sel:'#cvw',t:L?'Estás comprado (long)':'Estás vendido (short)',x:`No gráfico: linha <b>azul</b> = a tua entrada, <b>vermelha</b> = stop, <b>verde</b> = alvo. ${L?'Se o preço sobe':'Se o preço desce'}, o resultado em Posições fica verde. Vou pôr o mercado a andar.`,btn:'Pôr o mercado a andar',go:()=>{S.sp=4;loop()}},
