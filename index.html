@@ -44,7 +44,7 @@ nav button{flex:none;padding:8px 14px;border-radius:8px;color:var(--mut);font-we
 nav button.on{background:var(--acs);color:var(--ink)}
 .acct{display:flex;margin-left:auto;gap:16px;font-size:13px;flex-wrap:wrap}
 .acct b{display:block;font-size:15px}
-@media(max-width:760px){nav{order:3;flex-basis:100%}.acct{margin-left:0;gap:8px;width:100%;justify-content:space-between;font-size:12px}.acct b{font-size:14px}#toast{left:16px;right:16px;bottom:12px}}
+@media(max-width:760px){nav{order:3;flex-basis:100%}.acct{margin-left:0;gap:8px;width:100%;justify-content:space-between;font-size:12px}.acct b{font-size:14px}#toast{left:16px;right:16px;top:12px}}
 </style>
 <header>
   <button class="brand" id="toMenu" title="Menu inicial"><i></i>Simulador Pro</button>
@@ -306,7 +306,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  #term .tAct>.t2:not(:nth-of-type(2)) button{min-height:30px;font-size:10.5px;padding:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #term .tAct .t2 .buy,#term .tAct .t2 .sell{min-height:40px}
  #term .tAct .tLots button{min-height:30px}#term .tAct .tPosL{margin:0;font-size:11px}
- body.termOn #toast{top:96px!important;bottom:auto!important}
+ body.termOn #toast{top:96px!important;bottom:auto!important;left:12px;right:12px}
  #term .tAct .shT{display:inline}#term .tAct .lgT{display:none}
 }
 .shT{display:none}
@@ -688,7 +688,8 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 </div>
 
 <style>
-#toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:60;pointer-events:none;max-width:min(380px,calc(100vw - 32px))}
+#toast{position:fixed;right:16px;top:16px;display:grid;gap:8px;z-index:60;pointer-events:none;max-width:min(380px,calc(100vw - 32px))}
+body.termOn #toast{top:56px}
 #toast p{margin:0;background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #toast p.w{border-left-color:var(--warn)}#toast p.g{border-left-color:var(--up)}#toast p.b{border-left-color:var(--dn)}
 </style>
