@@ -882,7 +882,8 @@ let side='buy',ot='mkt',hover=-1,bt='pos';
 // ---------- aleatoriedade ----------
 const nrm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const tz=()=>{const z=nrm(),k=nrm()**2+nrm()**2+nrm()**2+nrm()**2;return z/Math.sqrt(k/4)*Math.SQRT1_2};
-function frac(k){const s=TF[S.tf];return ENG[k].mk==='c'?s/31536000:(S.tf==='1D'?1/252:s/(252*23400))}
+const IVF={'1m':.4,'15m':.62,'1h':.65,'1D':1},IVC={'1m':.75,'15m':.85,'1h':.9,'1D':1};
+function frac(k){const s=TF[S.tf];return ENG[k].mk==='c'?s/31536000*IVC[S.tf]**2:(S.tf==='1D'?1/252:s/(252*23400)*IVF[S.tf]**2)}
 
 let EV=0,BUILD=false;
 const fmtLis=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -1899,7 +1900,8 @@ function drawSessions(c,a,vis,X,Y,cw,top,ph,W){const T=TI(),tfm=TF[S.tf]*1000;co
       if(x1-x0>34){const rg=Math.round((r.hi-r.lo)/a.tick),txt=x1-x0>110?`${nm} · ${rg} ticks`:nm,tw=c.measureText(txt).width,lx=Math.max(4,x0+4);let ly=y0-4;const hit=y=>LB.some(b=>lx<b.x+b.w&&lx+tw>b.x&&Math.abs(b.y-y)<13);if(hit(ly))ly=y1+13;if(hit(ly))ly=y0+14;LB.push({x:lx,y:ly,w:tw});c.fillStyle=col;c.fillText(txt,lx,ly)}}}
   c.restore()}
 function TI(){if(!S.ti)S.ti={...TI_DEF};const o=S.ti;if(!o.v2){S.ti={v2:1,ov:{dema:o.dema!==false,tema:o.tema!==false,emax:o.emax!==false,bb:!!o.bb,vw:!!o.vw,ses:o.ses!==false},panes:o.pane&&o.pane!=='none'?[o.pane]:[],sesL:o.sesL}}if(!S.ti.ov)S.ti.ov={};if(!S.ti.panes)S.ti.panes=[];return S.ti}
-function TB(){if(!S.tb)S.tb={on:true,sl:16,tp:32};return S.tb}
+const TBDEF={MES:[16,32],ES:[16,32],MNQ:[40,80],NQ:[40,80],MGC:[25,50],GC:[25,50],BZ:[20,40],MBT:[40,80],MET:[20,40]};
+function TB(){const a=AM[S.sel.fut]||{id:'MES'};if(!S.tbA)S.tbA={};if(!S.tbA[a.id]){const d=TBDEF[a.id]||[16,32];S.tbA[a.id]={on:S.tb?S.tb.on!==false:true,sl:d[0],tp:d[1]}}return S.tbA[a.id]}
 function lots(){return Math.max(1,Math.floor(S.tlots||1))}
 function dema(a,n){const e1=ema(a,n),e2=ema(e1,n);return e1.map((v,i)=>2*v-e2[i])}
 function tema(a,n){const e1=ema(a,n),e2=ema(e1,n),e3=ema(e2,n);return e1.map((v,i)=>3*v-3*e2[i]+e3[i])}
