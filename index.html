@@ -247,29 +247,49 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 #tFt .sw{width:20px;height:20px;min-height:20px!important;padding:0;border-radius:50%!important;background:var(--c)!important;border:2px solid transparent}#tFt .sw.on{border-color:#fff}#tFt .sep{width:1px;height:18px;background:#2e3038;margin:0 4px;flex:none}
 #tTxtEd{position:absolute;z-index:25;min-width:160px;min-height:34px;background:#1e1f24;color:#fff;border:1px solid #2962ff;border-radius:6px;font:14px Inter,system-ui;padding:6px 8px;resize:both}
 @media(max-width:900px){.tBody{grid-template-columns:minmax(0,1fr)!important}.tTools{flex-direction:row!important}.tTools .tgx{opacity:.8}.tTools .sep{width:1px;height:28px}}
+.tRail{grid-row:1/3;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 10px;background:#0b0c0f;border-right:1px solid var(--tl)}
+.tRail button{width:42px;height:42px;display:grid;place-items:center;background:none;padding:0;border-radius:10px;color:#b2b5be}.tRail button:hover{background:#1e222d}.tRail button.on{background:#1c2b52;color:#5b8cff}.tRail svg.ic{width:23px;height:23px}
+.tRail .tLogo{margin-bottom:6px}.tRail .tLogo i{width:26px;height:26px}.tRail .tsp{flex:1}
+.tRail .tRAv{width:32px;height:32px;border-radius:50%;background:#2962ff!important;color:#fff;font-weight:700;font-size:14px}
+#term{grid-template-columns:60px minmax(0,1fr)}.tTop,.tBody{grid-column:2}
+.tAv{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9b6bff,#5a24d6);vertical-align:-6px;margin-right:8px;box-shadow:0 0 0 2px #2a2e39}
+.tRst{display:flex;align-items:center;gap:6px;border:1px solid var(--tl)!important;color:#ef9a9a!important}.tRst svg.ic{width:17px;height:17px}
+.tSrch{display:flex;align-items:center;gap:4px;flex:none}.tSrch svg.ic{width:17px;height:17px;color:var(--tm)}
+#tInd{display:flex;align-items:center;gap:6px}#tInd svg.ic{width:17px;height:17px}
+.t2 .flat{border-color:#7f1d1d!important;color:#ef9a9a!important}
+@media(max-width:900px){#term{grid-template-columns:minmax(0,1fr)}.tRail{grid-row:auto;order:9;position:sticky;bottom:0;z-index:30;justify-content:space-around;flex-direction:row;padding:4px 8px;border-right:0;border-bottom:1px solid var(--tl);overflow-x:auto}.tRail .tLogo{margin:0}.tTop,.tBody{grid-column:1}.tRst span{display:none}}
 #tOrder .tk{padding:0}#tOrder #ticket{background:transparent}
 @media(max-width:900px){#term{height:auto;min-height:100vh;grid-template-rows:auto auto}.tTop{height:44px}.tBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}.tTools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--tl)}.tTools .sep{width:1px;height:auto;margin:2px 4px}.tMain{grid-template-rows:38px 380px 30px}.tSide{border-left:0;border-top:1px solid var(--tl);grid-template-rows:40px auto auto}#tdL{max-height:420px}#tIndMenu{left:8px;top:80px}}
 </style>
 <section id="term" hidden aria-label="Terminal de negociação da avaliação">
+<nav class="tRail" aria-label="Navegação do terminal">
+    <button class="tLogo" id="tHome" type="button" title="Menu inicial" aria-label="Menu inicial"><i></i></button>
+    <button type="button" class="on" id="tRChart" title="Terminal de negociação" aria-label="Terminal de negociação"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3M8 16v5M16 4v4M16 17v3"/><rect x="5.5" y="6" width="5" height="10" rx="1" fill="currentColor"/><rect x="13.5" y="8" width="5" height="9" rx="1" fill="currentColor"/></svg></button>
+    <button type="button" id="tRPlan" title="Plano de trading" aria-label="Plano de trading"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5l6 6-9.5 9.5-6.5 2 2-6.5z"/><circle cx="11.5" cy="12.5" r="1.6"/><path d="M3.5 20.5l6.8-6.8"/></svg></button>
+    <button type="button" id="tRSchool" title="Escola de futuros" aria-label="Escola de futuros"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3z"/></svg></button>
+    <button type="button" id="tDash" title="Painel da avaliação e relatório" aria-label="Painel da avaliação e relatório"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></button>
+    <span class="tsp"></span>
+    <button type="button" id="tHelp" title="Como usar o terminal" aria-label="Ajuda"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".5" fill="currentColor"/></svg></button>
+    <button type="button" class="tRAv" id="tRAcct" title="Conta" aria-label="Conta e regras">S</button>
+  </nav>
   <div class="tTop">
-    <button class="tLogo" id="tHome" title="Menu inicial" aria-label="Menu inicial"><i></i></button>
     <div class="tAcct"><button id="tAcctBtn" title="Conta e regras"></button></div>
     <span class="tKv" title="Saldo realizado">Bal<b id="tBal"></b></span>
     <span class="tKv" title="Resultado realizado hoje">RP&amp;L<b id="tRpl"></b></span>
     <span class="tKv" title="Resultado em aberto">UP&amp;L<b id="tUpl"></b></span>
     <span class="tRule" id="tRule"></span>
     <span class="tsp"></span>
-    <button class="tIco" id="tDash" title="Painel da avaliação">Painel</button><button class="tIco" id="tHelp" title="Como usar o terminal">Ajuda</button>
+    <button class="tIco tRst" id="tReset" type="button" title="Reiniciar a avaliação ou apagar tudo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Reiniciar</span></button>
   </div>
   <div id="tAcctMenu" hidden></div><div id="tFly" hidden role="menu" aria-label="Ferramentas"></div>
   <div class="tBody">
     <div class="tTools" id="tTools" role="toolbar" aria-label="Ferramentas de desenho"></div>
     <div class="tMain">
       <div class="tBar">
-        <select id="tSym" aria-label="Contrato"></select>
+        <span class="tSrch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><select id="tSym" aria-label="Contrato"></select></span>
         <select id="tTf" aria-label="Intervalo das velas"><option value="1m">1m</option><option value="15m">15m</option><option value="1h">1h</option><option value="1D">1D</option></select>
         <select id="tCt" aria-label="Tipo de gráfico"><option value="candle">Velas</option><option value="ha">Heikin-Ashi</option><option value="bar">Barras</option><option value="line">Linha</option></select>
-        <button id="tInd" type="button">Indicators</button>
+        <button id="tInd" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c3-9 5-12 8-6s5 3 8-6"/><path d="M3 21h18"/></svg>Indicators</button>
         <span class="sep"></span>
         <button id="tUndo" type="button" title="Desfazer desenho" aria-label="Desfazer">↶</button><button id="tRedo" type="button" title="Refazer desenho" aria-label="Refazer">↷</button>
         <span class="sep"></span>
@@ -292,6 +312,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
         <div class="t2"><button class="buy" data-ta="buy" type="button">Buy</button><button class="sell" data-ta="sell" type="button">Sell</button></div>
         <div class="t2"><button data-ta="jbid" type="button" title="Ordem limite de compra ao preço Bid">Join Bid</button><button data-ta="jask" type="button" title="Ordem limite de venda ao preço Ask">Join Ask</button></div>
         <div class="t2"><button data-ta="close" type="button" title="Fecha a posição neste contrato">Close Position</button><button data-ta="rev" type="button" title="Inverte a posição">Reverse</button></div>
+        <div class="t2"><button data-ta="cxlall" type="button" title="Cancela todas as ordens pendentes, em todos os contratos">Cancel All</button><button data-ta="flatall" type="button" class="flat" title="Fecha todas as posições e cancela todas as ordens, em todos os contratos">Flatten All</button></div>
         <p class="tPosL" id="tPosL"></p>
       </div>
     </div>
@@ -1663,11 +1684,11 @@ const tcv=$('tcv'),tctx=tcv.getContext('2d');const tRO=new ResizeObserver(()=>{i
 const SV=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const _d=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.8"/>`;
 const TD={
- cross:['Cross',0,'<path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'],
+ cross:['Cross',0,'<path d="M12 2.5v7M12 14.5v7M2.5 12h7M14.5 12h7"/>'],
  dot:['Dot',0,'<circle cx="12" cy="12" r="2.6" fill="currentColor"/>'],
  arrow:['Arrow',0,'<path d="M7 3l11 9.5-5 .6 3.2 6.2-2 1-3.2-6.3L7 18z"/>'],
  eraser:['Eraser',0,'<path d="M4 15l8.5-8.5 6 6L13 18H8zM9 18h11"/>'],
- trend:['Trendline',2,'<path d="M5 19L19 5"/>'+_d(5,19)+_d(19,5),'T'],
+ trend:['Trendline',2,'<path d="M6.4 17.6L17.6 6.4"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/>','T'],
  ray:['Ray',2,'<path d="M5 19L22 2"/>'+_d(5,19)+_d(12,12)],
  info:['Info line',2,'<path d="M4 19L15 8"/>'+_d(4,19)+_d(15,8)+'<rect x="14" y="15" width="7" height="5" rx="1"/>'],
  ext:['Extended line',2,'<path d="M2 22L22 2"/>'+_d(8,16)+_d(16,8)],
@@ -1684,38 +1705,38 @@ const TD={
  schiff:['Schiff pitchfork',3,'<path d="M3 15l18-4M9 7l12-2M9 19l12-2M9 7v12"/>'+_d(3,15)],
  mschiff:['Modified Schiff pitchfork',3,'<path d="M3 12l18-2M9 6l12-1M9 18l12-3M9 6v12"/>'+_d(3,12)],
  ipf:['Inside pitchfork',3,'<path d="M6 12h15M10 7h11M10 17h11M10 7v10"/>'+_d(6,12)+_d(2,12)],
- fib:['Fib retracement',2,'<path d="M3 4h18M3 8.5h18M3 12h18M3 15.5h18M3 20h18"/><path d="M4 20L20 4" stroke-dasharray="2 2"/>','F'],
+ fib:['Fib retracement',2,'<path d="M8 5h13M3 10h18M3 15h18M8 20h13"/><circle cx="5" cy="5" r="2"/><circle cx="5" cy="20" r="2"/>','F'],
  fibext:['Trend-based fib extension',3,'<path d="M8 4h13M8 9h13M8 14h13M8 19h13"/><path d="M2 19l4-8 2 8" stroke-dasharray="2 2"/>'],
  fibch:['Fib channel',3,'<path d="M3 12L13 3M6 17L16 8M9 21L21 10"/>'],
  fibtz:['Fib time zone',2,'<path d="M3 3v18M5.5 3v18M8.5 3v18M13 3v18M20 3v18"/>'],
  fibfan:['Fib speed resistance fan',2,'<path d="M3 21L21 3M3 21L21 9M3 21L21 15M3 21h18M3 21V3"/>'],
  gfan:['Gann fan',2,'<path d="M3 21L12 3M3 21L21 3M3 21L21 12M3 21L21 17"/>'],
  gbox:['Gann box',2,'<rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'],
- xabcd:['XABCD pattern',5,'<path d="M2 18L7 6l4 9 5-11 6 15"/>'],
+ xabcd:['XABCD pattern',5,'<path d="M5.4 18.1L8.3 6.3M9.7 5.6l7.7 12.3M19 17.6l1.1-11.2M7 19.6l10-.3M10.5 4.8l7.6-.1M6.4 18.4l11-12.6"/><circle cx="5" cy="20" r="1.7"/><circle cx="8.8" cy="4.6" r="1.7"/><circle cx="18.7" cy="19.4" r="1.7"/><circle cx="20.2" cy="4.6" r="1.7"/>'],
  abcd:['ABCD pattern',4,'<path d="M3 18L9 5l5 10 7-11"/>'],
  tri:['Triangle pattern',4,'<path d="M3 4l5 15 5-11 5 8"/><path d="M3 4l15 12M8 19l13-9" stroke-dasharray="2 2"/>'],
  hs:['Head and shoulders',7,'<path d="M2 18l3-7 3 5 4-12 4 12 3-5 3 7"/><path d="M2 16h20" stroke-dasharray="2 2"/>'],
  ew5:['Elliott impulse wave (12345)',6,'<path d="M2 20l4-8 3 4 5-12 3 6 5-7"/>'],
  ewc:['Elliott correction wave (ABC)',4,'<path d="M3 4l6 10 5-5 7 11"/>'],
- long:['Long position',1,'<rect x="4" y="4" width="16" height="8" fill="currentColor" fill-opacity=".25"/><rect x="4" y="12" width="16" height="8"/><path d="M4 12h16"/>'],
+ long:['Long position',1,'<path d="M3 5.5h18M3 18.5h18M3 12h8.5"/><rect x="13" y="8.5" width="8" height="7" rx="1.2"/><path d="M15.8 10.3v3.4h2.6"/>'],
  short:['Short position',1,'<rect x="4" y="4" width="16" height="8"/><rect x="4" y="12" width="16" height="8" fill="currentColor" fill-opacity=".25"/><path d="M4 12h16"/>'],
  prange:['Price range',2,'<path d="M4 3h16M4 21h16M12 5v14M9 8l3-3 3 3M9 16l3 3 3-3"/>'],
  drange:['Date range',2,'<path d="M3 4v16M21 4v16M5 12h14M8 9l-3 3 3 3M16 9l3 3-3 3"/>'],
  dprange:['Date and price range',2,'<rect x="3" y="3" width="18" height="18"/><path d="M12 6v12M6 12h12"/>'],
- brush:['Brush',-1,'<path d="M4 20c3 0 4-2 4-4l9-11 2 2-11 9"/>'],
+ brush:['Brush',-1,'<path d="M3.5 20.5c2.8.4 5.6-.6 5.6-3.3a2.2 2.2 0 0 0-4.4 0c0 1.2-.5 2.6-1.2 3.3z"/><path d="M8.3 14.7L18 5l1.6 1.6-9.7 9.7"/><path d="M15 20.5l5.5-5.5"/>'],
  hl:['Highlighter',-1,'<path d="M5 19l2-6 9-9 4 4-9 9zM4 21h7"/>'],
  arw:['Arrow',2,'<path d="M4 20L19 5M11 5h8v8"/>'],
  rect:['Rectangle',2,'<rect x="4" y="6" width="16" height="12"/>'],
  circ:['Circle',2,'<circle cx="12" cy="12" r="8"/>'+_d(12,12)],
  trishape:['Triangle',3,'<path d="M12 4l9 16H3z"/>'],
- text:['Text',1,'<path d="M5 5h14M12 5v15"/>'],
+ text:['Text',1,'<path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/>'],
  note:['Callout',2,'<path d="M4 5h16v10h-9l-4 4v-4H4z"/>'],
  plabel:['Price label',1,'<path d="M3 12l5-5h13v10H8z"/>'],
  pnote:['Price note',2,'<path d="M3 20l6-6"/>'+_d(3,20)+'<rect x="9" y="5" width="12" height="9" rx="1"/>'],
  flag:['Flag mark',1,'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>'],
  emoji:['Emoji',1,'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/>'],
- measure:['Measure',2,'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>'],
- zoom:['Zoom in',2,'<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6M10 7v6"/>']
+ measure:['Measure',2,'<g transform="rotate(-45 12 12)"><rect x="1.5" y="8.5" width="21" height="7" rx="1"/><path d="M5.5 8.5v3M8.5 8.5v4.5M11.5 8.5v3M14.5 8.5v4.5M17.5 8.5v3"/></g>'],
+ zoom:['Zoom in',2,'<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21M7.5 10.5h6M10.5 7.5v6"/>']
 };
 const TGR=[
  ['cur',[['CURSORS','cross','dot','arrow','eraser']]],
@@ -1737,9 +1758,9 @@ const tGroupOf=k=>{for(const g of TGR)if(g!=='sep'&&g[1].some(s=>s.includes(k)))
 const isCur=k=>['cross','dot','arrow','eraser'].includes(k);
 function tGL(g){if(!S.tgl)S.tgl={};return S.tgl[g]||TGR.find(x=>x[0]===g)[1][0][1]}
 function tToolsHTML(){let h='';for(const g of TGR){if(g==='sep'){h+='<span class="sep"></span>';continue}const k=tGL(g[0]);
-  h+=`<div class="tgp"><button type="button" class="tgm" data-g="${g[0]}" data-tool="${k}" title="${TD[k][0]} · ${TGL[g[0]]}" aria-label="${TD[k][0]}">${g[0]==='emo'?`<span class="emb">${tEmo}</span>`:SV(TD[k][2])}</button>${g[1].length>1||g[1][0].length>2||g[0]==='emo'||g[0]==='zm'?`<button type="button" class="tgx" data-gx="${g[0]}" title="Mais: ${TGL[g[0]]}" aria-label="Mais ferramentas: ${TGL[g[0]]}">›</button>`:''}</div>`}
+  h+=`<div class="tgp"><button type="button" class="tgm" data-g="${g[0]}" data-tool="${k}" title="${TD[k][0]} · ${TGL[g[0]]}" aria-label="${TD[k][0]}">${SV(TD[k][2])}</button>${g[1].length>1||g[1][0].length>2||g[0]==='emo'||g[0]==='zm'?`<button type="button" class="tgx" data-gx="${g[0]}" title="Mais: ${TGL[g[0]]}" aria-label="Mais ferramentas: ${TGL[g[0]]}">›</button>`:''}</div>`}
   const T=(id,ic,lab,fx)=>`<div class="tgp"><button type="button" class="tgm" data-tg="${id}" title="${lab}" aria-label="${lab}">${SV(ic)}</button>${fx?`<button type="button" class="tgx" data-gx="${id}" title="Opções: ${lab}" aria-label="Opções: ${lab}">›</button>`:''}</div>`;
-  h+=T('magnet','<path d="M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3zM6 7h4M14 7h4"/>','Íman: colar os pontos ao OHLC',1)+T('keep','<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M16 15v-1.5a2 2 0 0 1 4 0V15"/>','Ficar em modo desenho')+T('lock','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>','Bloquear todos os desenhos')+T('eye','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>','Esconder desenhos',1)+T('trash','<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>','Remover',1);
+  h+=T('magnet','<path d="M5.5 20.5V10a6.5 6.5 0 0 1 13 0v10.5h-4.2V10a2.3 2.3 0 0 0-4.6 0v10.5z"/><path d="M5.5 16.5h4.2M14.3 16.5h4.2"/>','Íman: colar os pontos ao OHLC',1)+T('keep','<path d="M3.5 17.5l9.5-9.5 3 3-9.5 9.5h-3z"/><path d="M11 10l3 3"/><rect x="15" y="16" width="6.5" height="5" rx="1"/><path d="M16.5 16v-1.4a1.75 1.75 0 0 1 3.5 0V16"/>','Ficar em modo desenho')+T('lock',tLockAll?'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>':'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.8-1.3"/>',tLockAll?'Desbloquear todos os desenhos':'Bloquear todos os desenhos')+T('eye','<path d="M2.5 12S6 6 12 6s9.5 6 9.5 6M2.5 12S6 18 12 18"/><circle cx="12" cy="12" r="3"/><path d="M14.5 21.5l.8-2.8 4.4-4.4 2 2-4.4 4.4z"/>','Esconder desenhos',1)+T('trash','<path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14.5h10l1-14.5M10 10.5v6.5M14 10.5v6.5"/>','Remover',1);
   $('tTools').innerHTML=h}
 tToolsHTML();
 function tToolsUI(){document.querySelectorAll('#tTools .tgm[data-g]').forEach(b=>{const g=b.dataset.g;b.classList.toggle('on',tGroupOf(tTool)===g&&(g!=='cur'||true)&&(isCur(tTool)?g==='cur':true))});
@@ -1763,7 +1784,7 @@ $('tTools').addEventListener('click',e=>{const x=e.target.closest('[data-gx]');i
   const t=b.dataset.tg,a=AM[S.sel.fut];
   if(t==='magnet'){tMagnet=tMagnet?false:(S.magLast||'strong');toast(tMagnet?`Íman ${tMagnet==='strong'?'forte':'fraco'} ligado: os pontos colam ao OHLC.`:'Íman desligado.','i')}
   if(t==='keep'){tKeep=!tKeep;toast(tKeep?'Modo desenho fixo: a ferramenta fica ativa depois de cada desenho.':'Modo desenho fixo desligado.','i')}
-  if(t==='lock'){tLockAll=!tLockAll;if(tLockAll){tSel=null;tFT()}toast(tLockAll?'Desenhos bloqueados: não se movem nem se selecionam.':'Desenhos desbloqueados.','i')}
+  if(t==='lock'){tLockAll=!tLockAll;tToolsHTML();if(tLockAll){tSel=null;tFT()}toast(tLockAll?'Desenhos bloqueados: não se movem nem se selecionam.':'Desenhos desbloqueados.','i')}
   if(t==='eye'){const any=tHide.dr;tHide.dr=!any;if(tHide.dr){tSel=null;tFT()}}
   if(t==='trash'){openFly('trash',b);return}
   tToolsUI();req()});
@@ -1957,7 +1978,7 @@ function termView(){const on=termOn();$('term').hidden=!on;document.body.classLi
 function setTTab(t){tTab=t;document.querySelectorAll('.tTabs [data-tt]').forEach(b=>b.classList.toggle('on',b.dataset.tt===t));$('tScalp').hidden=t!=='scalp';$('tDom').hidden=t!=='dom';$('tOrder').hidden=t!=='order';termView();req()}
 function acctId(){const P=S.prop;return `SIM${P.size/1000}K-${P.phase==='funded'?'FUND':'EVAL'}-${String((P.resets||0)+1).padStart(3,'0')}`}
 function renderTerm(a){const P=S.prop,eq=equity(),u=S.pos.reduce((s,p)=>s+(AM[p.a].mk==='fut'?upnl(p):0),0),bal=eq-u,rp=dayPnl()-u,z=PZ[P.size];
-  setH($('tAcctBtn'),`${acctId()} ▾`);setH($('tBal'),money(bal).replace('US$ ','$'));setH($('tRpl'),`<span class="${sg(rp)}">${money(rp).replace('US$ ','$')}</span>`);setH($('tUpl'),`<span class="${sg(u)}">${money(u).replace('US$ ','$')}</span>`);
+  setH($('tAcctBtn'),`<i class="tAv"></i>${acctId()} ▾`);setH($('tBal'),money(bal).replace('US$ ','$'));setH($('tRpl'),`<span class="${sg(rp)}">${money(rp).replace('US$ ','$')}</span>`);setH($('tUpl'),`<span class="${sg(u)}">${money(u).replace('US$ ','$')}</span>`);
   setH($('tRule'),P.phase==='failed'?'<b class="dn">Conta violada</b>':`MLL ${money(P.thr).replace('US$ ','$')} · ${P.phase==='eval'?`alvo ${Math.max(0,(eq-P.start)/z.t*100).toFixed(0)}%`:'financiada'}${S.dll?` · DLL ${money(Math.min(0,dayPnl())).replace('US$ ','$')}/−$${S.dll}`:''}${S.dayHit?' · <b class="dn">bloqueado hoje</b>':''}`);
   document.querySelectorAll('.tBar [data-tsp]').forEach(b=>b.classList.toggle('on',+b.dataset.tsp===S.sp));tToolsUI();
   document.querySelectorAll('.tFoot [data-rg]').forEach(b=>b.classList.toggle('on',+b.dataset.rg===S.tz));$('tLogSc').classList.toggle('on',tLog);
@@ -1997,6 +2018,8 @@ $('tAct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('tScalp').addEventListener('click',e=>{const b=e.target.closest('[data-ta]');if(b)tAction(b.dataset.ta,AM[S.sel.fut])});
 function tAction(t,a){if(!t)return;if(t==='buy')tMarket(1,lots());if(t==='sell')tMarket(-1,lots());if(t==='jbid')tOrderAt(1,bid(a),lots());if(t==='jask')tOrderAt(-1,ask(a),lots());
   if(t==='close'){const ps=S.pos.filter(p=>p.a===a.id);if(!ps.length)return toast('Sem posição em '+a.id+'.','i');for(const p of ps)closePos(p,'Manual');save();req()}
+  if(t==='cxlall'){const n=S.ord.length;S.ord=[];toast(n?`${n} ordem${n>1?'s':''} cancelada${n>1?'s':''}.`:'Não há ordens pendentes.','i');save();req()}
+  if(t==='flatall'){const n=S.ord.length,ps=S.pos.filter(p=>AM[p.a].mk==='fut');S.ord=[];for(const p of ps.slice())closePos(p,'Manual');toast(ps.length||n?`Flatten All: ${ps.length} ${ps.length===1?'posição':'posições'} fechada${ps.length===1?'':'s'} e ${n} ordem${n===1?'':'s'} cancelada${n===1?'':'s'}.`:'Já estás flat e sem ordens.','i');save();req()}
   if(t==='rev'){const net=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+p.q*p.d,0);if(!net)return toast('Sem posição para inverter.','i');tMarket(net>0?-1:1,Math.abs(net)*2)}}
 $('tDomCtr').addEventListener('click',()=>{tDC=null;req()});
 $('tDomSet').addEventListener('click',e=>{const B=TB();const r=e.currentTarget.getBoundingClientRect();let el=document.getElementById('tSetBox');if(el){el.remove();return}el=document.createElement('div');el.id='tSetBox';el.className='tSet';el.style.top=(r.bottom+6)+'px';el.style.left=Math.max(8,r.right-250)+'px';
@@ -2009,6 +2032,9 @@ $('tCt').addEventListener('change',e=>{S.ct=e.target.value;req();save()});
 document.querySelector('.tBar').addEventListener('click',e=>{const b=e.target.closest('[data-tsp]');if(b){S.sp=+b.dataset.tsp;loop();req()}});
 $('term').querySelector('.tFoot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rg){S.tz=+b.dataset.rg;S.tpan=0}if(b.id==='tLogSc')tLog=!tLog;if(b.id==='tAutoSc'){S.tpan=0;tDC=null}if(b.id==='tPct')toast('Escala em % ainda não disponível neste simulador.','i');req()});
 $('tHome').addEventListener('click',openMenu);$('tDash').addEventListener('click',()=>{S.view='wallet';setView()});
+$('tRChart').addEventListener('click',()=>{tDC=null;S.tpan=0;req()});$('tRPlan').addEventListener('click',()=>{S.view='plan';setView()});$('tRSchool').addEventListener('click',()=>{S.view='futschool';setView()});
+$('tRAcct').addEventListener('click',e=>{e.stopPropagation();$('tAcctBtn').click()});
+$('tReset').addEventListener('click',()=>modal('Reiniciar','<p><b>Reiniciar a avaliação:</b> volta aos '+money(S.prop.size)+' iniciais, fecha posições, cancela ordens e apaga desenhos e histórico desta avaliação. Os outros modos ficam como estão.</p><p><b>Apagar tudo:</b> apaga a avaliação, a carreira, o treino de futuros e a simulação livre, e volta ao menu inicial.</p><p>Nenhuma das duas dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Reiniciar a avaliação','btn2 danger',()=>{S.ord=[];S.pos=[];S.dr={};S.hist=[];tUndo=[];tRedo=[];tSel=null;tNew=null;tMeas=null;tFT();propReset();tDC=null;save();req()}],['Apagar tudo','btn2 danger',()=>{try{['simpro-v1','simpro-free','simpro-fut','simpro-prop'].forEach(k=>localStorage.removeItem(k))}catch(e){}ALL={career:null,free:null,futures:null,prop:null};S=DEF();tUndo=[];tRedo=[];tSel=null;tNew=null;tMeas=null;tFT();buildHist();setView();openMenu();toast('Tudo apagado. Escolhe um modo para começar.','i')}]]));
 $('tHelp').addEventListener('click',()=>modal('Como usar o terminal',`<ul><li><b>DOM:</b> toca em <b>My Bid / Bid</b> para comprar a esse preço (abaixo do preço = ordem limite, acima = ordem stop). <b>Ask / My Ask</b> para vender. Toca numa ordem tua (número na coluna My Bid/My Ask) para a cancelar.</li><li><b>Buy / Sell:</b> a mercado, com o número de lots escolhido. <b>Join Bid / Join Ask:</b> ordem limite no melhor bid ou ask.</li><li><b>Close Position</b> fecha tudo no contrato; <b>Reverse</b> inverte a posição.</li><li><b>Bracket</b> (roda dentada no DOM): stop e alvo em ticks juntam-se a cada entrada.</li><li><b>No gráfico:</b> arrasta as linhas SL, TP e das ordens para as mudar. O X numa caixa fecha a posição, remove o stop ou o alvo, ou cancela a ordem.</li><li><b>Desenhos:</b> ferramentas à esquerda (linha, horizontal, retângulo, medir). Íman cola aos preços das velas. ↶ ↷ desfazem.</li><li><b>Topo:</b> Bal = saldo realizado, RP&amp;L = resultado fechado hoje, UP&amp;L = resultado em aberto. MLL = nível onde a conta é violada.</li></ul>`,[['OK','btn',()=>{}]]));
 $('tAcctBtn').addEventListener('click',e=>{const m=$('tAcctMenu');if(!m.hidden){m.hidden=true;return}const P=S.prop,z=PZ[P.size],r=e.currentTarget.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=r.left+'px';
   m.innerHTML=`<p><b>${acctId()}</b></p><p style="color:var(--tm)">${P.phase==='eval'?'Avaliação':P.phase==='funded'?'Conta financiada (simulada)':'Violada'} · ${P.size/1000}K</p><p>Alvo: ${money(z.t)} · Perda máx.: ${money(z.m)} (EOD)<br>Liquidação em ${money(P.thr)}${S.dll?` · DLL ${money(S.dll)}`:''}<br>Máx. ${P.maxMini} minis / ${P.maxMini*10} micros · consistência 40%</p><button type="button" id="tAmDash">Abrir painel da avaliação</button><button type="button" id="tAmMenu">Menu inicial</button>`;m.hidden=false;
