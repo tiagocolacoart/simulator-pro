@@ -127,6 +127,7 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
       <button class="mc" data-m="career"><b>Carreira por níveis</b><span>Aprende passo a passo. Começas com ações; Crypto desbloqueia no nível 2 e Futuros no nível 3. Cada missão ensina um hábito profissional.</span><em id="mCar">Novo jogo</em></button>
       <button class="mc" data-m="free"><b>Simulação livre</b><span>Todos os mercados abertos, sem missões. Conta separada para testares estratégias à vontade.</span><em id="mFree">Nova conta</em></button>
       
+      <button class="mc" data-m="prop"><b>Avaliação prop (regras tipo Lucid)</b><span>Conta de 25K a 150K com as regras de uma prop firm de futuros: alvo de lucro, perda máxima com trailing no fecho do dia, consistência de 40%, contratos máximos e fecho obrigatório às 21:45. Ecrã com DOM.</span><em id="mProp">Nova avaliação</em></button>
       <button class="mc" data-m="futschool"><b>Escola de futuros</b><span>Tudo sobre futuros: contratos, margem, ticks, horários, vencimentos, ordens, estratégias, risco, corretoras e impostos.</span><em>14 lições, calculadoras e quiz</em></button>
       <button class="mc" data-m="learn"><b>Aprender a ler velas</b><span>Anatomia da vela, padrões, tendência, suporte e resistência. Com quiz no fim.</span><em>Lição + quiz</em></button>
       <button class="mc" data-m="plan"><b>Plano e regras</b><span>A matemática do risco, calculadoras, as 12 regras e impostos em Portugal.</span><em>Calculadoras</em></button>
@@ -142,7 +143,8 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 <div id="setup"><form id="setupF">
   <h2 id="setupH">Com quanto queres começar?</h2>
   <p class="mut" style="margin:0">Dinheiro fictício. A conta é em dólares porque os ativos cotam em USD. Escolhe um valor perto do que investirias de verdade: treinar com um milhão ensina maus hábitos.</p>
-  <label>Capital inicial (US$)<input id="capIn" type="text" inputmode="decimal" autocomplete="off" value="5000"></label>
+  <div id="propOpts" hidden style="display:grid;gap:10px"><label>Tamanho da conta<select id="propSize"><option value="25000" selected>25K · alvo US$ 1.250 · perda máx. US$ 1.000</option><option value="50000">50K · alvo US$ 3.000 · perda máx. US$ 2.000</option><option value="100000">100K · alvo US$ 6.000 · perda máx. US$ 3.000</option><option value="150000">150K · alvo US$ 9.000 · perda máx. US$ 4.500</option></select></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="propDll" checked style="width:auto">Limite de perda diária (opcional, recomendado)</label></div>
+  <label id="capL">Capital inicial (US$)<input id="capIn" type="text" inputmode="decimal" autocomplete="off" value="5000"></label>
   <div class="chips" id="capChips"><button type="button">1000</button><button type="button">5000</button><button type="button">10000</button><button type="button">25000</button><button type="button">100000</button></div>
   <button class="btn" type="submit">Começar a simular</button>
   <button class="btn2" type="button" id="setupX">Cancelar</button>
@@ -189,13 +191,15 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 <main id="trade">
   <section class="wl" id="wl"></section>
   <section class="mid">
-    <style>#futBar{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:13px;background:var(--pn2)}#futBar span{display:inline-flex;align-items:center;gap:6px}.dlbar{width:90px;height:8px;background:var(--ln);border-radius:4px;display:inline-block;overflow:hidden}.dlbar i{display:block;height:100%;background:var(--dn)}</style>
+    <style>#propBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));background:var(--pn);border-bottom:1px solid var(--ln)}#propBar>div{padding:8px 12px;font-size:12px;box-shadow:inset -1px -1px 0 var(--ln)}#propBar span{display:block;color:var(--mut)}#propBar b{font-size:15px}#propBar .pbar{height:5px;background:var(--pn2);border-radius:3px;margin-top:4px;overflow:hidden}#propBar .pbar i{display:block;height:100%}#propBar .phase{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;color:#fff}
+#futBar{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:13px;background:var(--pn2)}#futBar span{display:inline-flex;align-items:center;gap:6px}.dlbar{width:90px;height:8px;background:var(--ln);border-radius:4px;display:inline-block;overflow:hidden}.dlbar i{display:block;height:100%;background:var(--dn)}</style>
     <div class="ahead">
       <h2 id="aName">—</h2>
       <span class="px" id="aPx">—</span>
       <span id="aChg">—</span>
       <span class="mut" id="aMeta"></span>
     </div>
+    <div id="propBar" hidden></div>
     <div id="futBar" hidden></div>
     <div class="tools" id="tools">
       <button data-tf="1m">1m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D">1D</button>
@@ -239,6 +243,31 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
   .link{color:var(--ac);font-weight:600;font-size:13px;min-height:30px;text-align:left}
   </style>
   <section class="tk" id="ticket">
+    <div class="seg2" id="rTabs" hidden><button data-rt="dom" type="button">DOM (escada de preços)</button><button data-rt="tk" type="button" class="on">Boletim</button></div>
+    <style>
+    #ticket.domOn>:not(#rTabs):not(#dom):not(style){display:none!important}
+    #dom{display:grid;gap:8px}
+    .domTop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.domTop b{font-size:16px}
+    .domQty{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.domQty button{background:var(--pn2);border:1px solid var(--ln);border-radius:6px;min-height:34px;min-width:36px;font-weight:600}.domQty button.on{border-color:var(--ac);background:var(--acs)}.domQty input{width:64px}
+    .domBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.domBtns button{border-radius:8px;font-weight:700;min-height:42px;background:var(--pn2);border:1px solid var(--ln)}.domBtns .b{background:var(--up);color:#fff;border:0}.domBtns .s{background:var(--dn);color:#fff;border:0}
+    .ladder{border:1px solid var(--ln);border-radius:8px;overflow-y:auto;max-height:min(62vh,520px);font-size:13px;user-select:none;overscroll-behavior:contain}
+    .lr{display:grid;grid-template-columns:1fr .8fr 1.2fr .8fr 1fr;border-top:1px solid var(--ln)}.lr:first-child{border-top:0}
+    .lr span{padding:3px 6px;min-height:24px;display:flex;align-items:center;justify-content:center}
+    .lr .lb{cursor:pointer;color:var(--up);font-weight:700}.lr .ls{cursor:pointer;color:var(--dn);font-weight:700}
+    .lr .lb:hover{background:color-mix(in srgb,var(--up) 15%,transparent)}.lr .ls:hover{background:color-mix(in srgb,var(--dn) 15%,transparent)}
+    .lr .lbs{color:var(--up);background:color-mix(in srgb,var(--up) 8%,transparent)}.lr .las{color:var(--dn);background:color-mix(in srgb,var(--dn) 8%,transparent)}
+    .lr .lp{font-weight:600}.lr.last .lp{background:var(--ac);color:#fff}.lr.avg .lp{outline:2px solid #3b82f6;outline-offset:-2px}
+    .lr .tag{font-size:10px;padding:1px 4px;border-radius:4px;margin-left:4px;color:#fff}
+    .domHelp{font-size:12px;margin:0}
+    </style>
+    <div id="dom" hidden>
+      <div class="domTop"><b id="domSym"></b><span id="domPos" class="mut"></span></div>
+      <div class="domQty" id="domQty"><span class="mut" style="font-size:12px">Qtd</span><button type="button" data-dq="1" class="on">1</button><button type="button" data-dq="2">2</button><button type="button" data-dq="3">3</button><button type="button" data-dq="5">5</button><button type="button" data-dq="10">10</button><input id="domQ" type="text" inputmode="numeric" value="1" aria-label="Quantidade de contratos"></div>
+      <label style="font-size:12px;color:var(--mut);display:grid;gap:4px">Bracket automático (stop / alvo em ticks)<select id="domAtm"><option value="0">Sem bracket</option><option value="8">Stop 8 / Alvo 16</option><option value="16" selected>Stop 16 / Alvo 32</option><option value="24">Stop 24 / Alvo 48</option><option value="40">Stop 40 / Alvo 80</option></select></label>
+      <div class="domBtns" id="domBtns"><button type="button" class="b" data-dm="buy">Comprar mercado</button><button type="button" class="s" data-dm="sell">Vender mercado</button><button type="button" data-dm="flat">Fechar tudo</button><button type="button" data-dm="rev">Inverter</button><button type="button" data-dm="cxl">Cancelar ordens</button><button type="button" data-dm="ctr">Centrar</button></div>
+      <div class="ladder" id="ladder" role="grid" aria-label="Escada de preços: coluna Comprar à esquerda, Vender à direita"></div>
+      <p class="mut domHelp">Toca em <b class="up">Comprar</b> numa linha abaixo do preço para uma compra limite, ou em <b class="dn">Vender</b> acima do preço para uma venda limite. Tocar do outro lado do preço executa já, a mercado. Toca numa ordem tua para a cancelar. O bracket escolhido junta-se a cada entrada.</p>
+    </div>
     <button class="link" id="howBtn" type="button">Como funciona comprar e vender?</button>
     <button class="link" id="futTutBtn" type="button" hidden>Tutorial de futuros: faz uma compra e um short passo a passo</button>
     <div class="seg"><button class="b on" data-side="buy" id="tB">Comprar</button><button class="s" data-side="sell" id="tS">Vender</button></div>
@@ -389,7 +418,11 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 .alloc .bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
 </style>
 <div class="page" id="wallet">
-  <h1>A tua carteira</h1>
+  <div id="propDashW" hidden><h1 id="pdTitle">Painel da avaliação</h1><div class="kpi" id="pdKpi"></div>
+   <div class="grid2"><div class="card"><h3>Regras da conta</h3><div id="pdRules"></div></div><div class="card"><h3>Dias de negociação</h3><div id="pdDays"></div></div></div>
+   <div class="card" style="margin-top:16px"><h3>Levantamentos</h3><div id="pdPay"></div><p style="margin:10px 0 0"><button class="btn" id="propPayBtn" type="button">Pedir levantamento</button> <button class="btn2 danger" id="propResetBtn" type="button">Reset da avaliação</button></p></div>
+   <h2>Carteira</h2></div>
+  <h1 id="wH1">A tua carteira</h1>
   <p class="lead" id="wLead"></p>
   <div class="kpi" id="wKpi"></div>
   <div class="grid2">
@@ -679,7 +712,7 @@ const AM=Object.fromEntries(A.map(a=>[a.id,a]));
 const MKN={stock:'Ações e ETF',crypto:'Crypto (spot)',fut:'Futuros'};
 
 const DEF=()=>({cap:0,cash:0,pos:[],ord:[],hist:[],peak:0,mdd:0,tf:'15m',sp:1,sel:{stock:'SPY',crypto:'BTC',fut:'MES'},view:'stock',ema:true,pat:true,ct:'candle',sub:'none',bb:false,vw:false,zoom:90,pan:0,L:{},coach:[],nid:1,candles:0,f:{},eqh:[],sr:true,done:[],xp:0,tutDone:false,free:false,mode:'career',live:false,tv:false,mm:'on',dll:0,day:'',dayHit:false,ev:null});
-let ALL={career:null,free:null,futures:null},menuOn=true;
+let ALL={career:null,free:null,futures:null,prop:null},menuOn=true;
 let S=DEF();
 const E={};
 let side='buy',ot='mkt',hover=-1,bt='pos';
@@ -751,8 +784,9 @@ function openPos(a,d,q,fill,o,maker){
   q=a.mk==='fut'?Math.floor(q):+q.toFixed(a.mk==='crypto'?6:4);
   if(!(q>0))return toast('Quantidade inválida.','w');
   const notional=fill*q*(a.mult||1),f=fee(a,notional,q,maker);
+  if(a.mk==='fut'&&isProp()){const P=S.prop;if(P.phase==='failed')return toast('A conta foi violada. Faz reset da avaliação no painel (Carteira).','b');if(inFlatWin())return toast('Fecho obrigatório entre as 21:45 e as 23:00 (hora de Lisboa). Reabre às 23:00.','w');const cur=S.pos.filter(p=>AM[p.a].mk==='fut').reduce((t,p)=>t+microEq(p.a,p.q),0),add=microEq(a.id,Math.floor(q));if(cur+add>P.maxMini*10)return toast(`Máximo da conta: ${P.maxMini} minis ou ${P.maxMini*10} micros no total. Já tens ${cur} micros equivalentes abertos.`,'w')}
   if(a.mk==='fut'&&S.dayHit)return toast('Limite de perda diária atingido: futuros bloqueados até à próxima sessão (próximo dia simulado). Usa a pausa para rever o diário.','b');
-  if(a.mk==='fut'){const m=S.mm==='day'?a.dm*q:notional*a.mg;if(S.cash<m+f)return toast(`Margem insuficiente: precisas de ${money(m+f)}, tens ${money(S.cash)} disponíveis.`,'b');
+  if(a.mk==='fut'){const m=isProp()?0:S.mm==='day'?a.dm*q:notional*a.mg;if(S.cash<m+f)return toast(`Margem insuficiente: precisas de ${money(m+f)}, tens ${money(S.cash)} disponíveis.`,'b');
     S.cash-=m+f;S.pos.push({id:S.nid++,a:a.id,d,q,en:fill,sl:o.sl||null,tp:o.tp||null,m,fee:f,t:Date.now(),ipde:o.ipde,k:S.candles})}
   else{if(d<0)return;if(S.cash<notional+f&&S.cash>=(notional+f)*.97){q=+((S.cash-(a.mk==='stock'?Math.max(1,S.cash*.001):S.cash*.004))/fill*.999).toFixed(a.mk==='crypto'?6:4);const n2=fill*q;return openPos(a,d,q,fill,o,maker)}if(S.cash<notional+f)return toast(`Saldo insuficiente: precisas de ${money(notional+f)}.`,'b');
     S.cash-=notional+f;S.pos.push({id:S.nid++,a:a.id,d:1,q,en:fill,sl:o.sl||null,tp:o.tp||null,m:0,fee:f,t:Date.now(),ipde:o.ipde,k:S.candles})}
@@ -785,15 +819,47 @@ function checkTick(){
   const fm=S.pos.filter(p=>AM[p.a].mk==='fut');
   if(fm.length){const M=fm.reduce((s,p)=>s+p.m,0),fe=fm.reduce((s,p)=>s+p.m+upnl(p),0);
     if(S.cash+fe<M*.75){for(const p of fm)closePos(p,'Liquidação');coach('Chamada de margem: as tuas posições em futuros foram liquidadas à força. Na vida real isto pode acontecer em segundos num movimento brusco. Menos contratos, stop sempre.','b');toast('Liquidação por margem insuficiente.','b')}}
+  if(isProp())propIntraday();
   if(S.dll>0&&!S.dayHit&&S.cap){const dp=dayPnl();if(dp<=-S.dll){S.dayHit=true;for(const p of S.pos.filter(p=>AM[p.a].mk==='fut'))closePos(p,'Limite diário');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');coach(`Limite de perda diária atingido (${money(dp)}). Futuros bloqueados até à próxima sessão. É isto que as mesas profissionais e as prop firms fazem: um dia mau não pode virar uma semana má.`,'b')}}
   const eq=equity();if(eq>S.peak)S.peak=eq;const dd=S.peak?(S.peak-eq)/S.peak:0;if(dd>S.mdd)S.mdd=dd;
 }
-function curDay(){const e=E.SPX;return fmtDay.format(e&&e.cur?e.cur.t:Date.now())}
+const PZ={25000:{t:1250,m:1000,d:600,mx:2,md:100,cap:1000},50000:{t:3000,m:2000,d:1200,mx:4,md:150,cap:2000},100000:{t:6000,m:3000,d:1800,mx:6,md:200,cap:2500},150000:{t:9000,m:4500,d:2700,mx:10,md:250,cap:3000}};
+const PSCALE={25000:[[0,1],[1000,2]],50000:[[0,2],[1000,3],[2000,4]],100000:[[0,3],[1000,4],[2000,5],[3000,6]],150000:[[0,4],[1000,5],[2000,6],[3000,8],[4500,10]]};
+const PCONS=.4;
+const isProp=()=>S.mode==='prop'&&S.prop;
+const microEq=(id,q)=>isMicro(id)?q:q*10;
+function propInit(size,dllOn){const z=PZ[size];S.prop={size,dllOn,phase:'eval',start:size,peak:size,thr:size-z.m,locked:false,days:{},dayStart:size,payouts:[],maxMini:z.mx,cycStart:'',resets:(S.prop&&S.prop.resets)||0};
+  S.cap=size;S.cash=size;S.pos=[];S.ord=[];S.hist=[];S.peak=size;S.mdd=0;S.coach=[];S.eqh=[size];S.dll=dllOn?z.d:0;S.mm='on';S.day='';S.dayHit=false;S.f=S.f||{}}
+function propFail(why){const P=S.prop;if(P.phase==='failed')return;for(const p of S.pos.filter(x=>AM[x.a].mk==='fut'))closePos(p,'Violação');S.ord=[];P.phase='failed';P.failWhy=why;save();
+  setTimeout(()=>modal('Conta violada',`<p>${why}</p><p>Numa prop firm a conta termina aqui. Podes fazer um <b>reset</b> e recomeçar a avaliação (numa empresa real o reset é pago).</p><p class="mut">O que costuma levar a isto: tamanho grande demais, mexer no stop, ou tentar recuperar uma perda no mesmo dia.</p>`,[['Ver o painel','btn2',()=>{S.view='wallet';setView()}],['Reset da avaliação','btn',()=>propReset()]]),50)}
+function propReset(){const P=S.prop;const sz=P.size,dl=P.dllOn,rs=(P.resets||0)+1;propInit(sz,dl);S.prop.resets=rs;buildHist();setView();toast('Avaliação recomeçada do zero.','i');save()}
+function propIntraday(){const P=S.prop;if(!P||P.phase==='failed'||P.phase==='done')return;const eq=equity();if(eq<=P.thr)propFail(`O saldo (${money(eq)}) tocou no limite de liquidação de ${money(P.thr)}. A perda máxima com trailing no fecho do dia (${money(PZ[P.size].m)}) foi atingida.`)}
+function propEOD(prev){const P=S.prop;if(!P||P.phase==='failed')return;const z=PZ[P.size],bal=equity(),pnl=bal-P.dayStart,traded=S.hist.some(h=>h.mk==='fut'&&h.day===prev);
+  if(traded)P.days[prev]=+pnl.toFixed(2);P.peak=Math.max(P.peak,bal);
+  if(!P.locked){if(P.peak>=P.start+z.m+100){P.locked=true;P.thr=Math.max(P.thr,P.start+100);coach(`O limite de liquidação ficou bloqueado em ${money(P.thr)}: já não sobe mais. Ganhaste espaço.`,'g')}else P.thr=Math.max(P.thr,P.peak-z.m)}
+  P.dayStart=bal;
+  if(P.phase==='eval'){const prof=bal-P.start;if(prof>=z.t){const best=Math.max(0,...Object.values(P.days)),pc=best/prof;
+      if(pc<=PCONS+1e-9){P.phase='funded';P.evalDays=P.days;P.passedAt=Date.now();const keepRes=P.resets;propFunded();setTimeout(()=>modal('Avaliação aprovada!',`<p>Atingiste o alvo de ${money(z.t)} com o melhor dia a representar ${(pc*100).toFixed(0)}% do lucro (máximo ${PCONS*100}%).</p><p>Passas para a <b>conta financiada simulada</b> de ${money(P.size)}: sem regra de consistência, contratos máximos que crescem com o lucro, e levantamentos de 50% do lucro (90% para ti) depois de 5 dias com pelo menos ${money(z.md)} de lucro.</p>`,[['Continuar','btn',()=>{}]]),50)}
+      else coach(`Atingiste o alvo, mas o teu melhor dia é ${(pc*100).toFixed(0)}% do lucro total (máximo ${PCONS*100}%). Continua a negociar com consistência até o melhor dia pesar menos.`,'w')}}
+  else if(P.phase==='funded'){const prof=bal-P.start;let mx=PSCALE[P.size][0][1];for(const [lim,c] of PSCALE[P.size])if(prof>=lim)mx=c;if(mx!==P.maxMini){P.maxMini=mx;coach(`Plano de escala: a partir de amanhã podes ter até ${mx} minis (${mx*10} micros).`,'i')}}
+  save()}
+function propFunded(){const P=S.prop,z=PZ[P.size];P.start=P.size;P.peak=P.size;P.thr=P.size-z.m;P.locked=false;P.days={};P.dayStart=P.size;P.maxMini=PSCALE[P.size][0][1];P.payouts=P.payouts||[];P.cycStart='';
+  S.cash=P.size;S.pos=[];S.ord=[];S.peak=P.size;S.mdd=0;S.eqh=[P.size];S.hist.forEach(h=>h.eval=1)}
+function propPayInfo(){const P=S.prop,z=PZ[P.size];if(!P||P.phase!=='funded')return null;const bal=equity(),prof=bal-P.start,days=Object.entries(P.days).filter(([d,v])=>(!P.cycStart||d>P.cycStart)&&v>=z.md).length,
+  net=Object.entries(P.days).filter(([d])=>!P.cycStart||d>P.cycStart).reduce((s,[,v])=>s+v,0),amt=Math.min(prof*.5,z.cap),ok=days>=5&&net>0&&amt>=500&&P.payouts.length<5&&!S.pos.some(p=>AM[p.a].mk==='fut');
+  return {days,net,amt,ok,prof}}
+function propPayout(){const P=S.prop,i=propPayInfo();if(!i||!i.ok)return toast('Ainda não cumpres as condições de levantamento (vê o painel).','w');
+  S.cash-=i.amt;P.payouts.push({amt:+i.amt.toFixed(2),you:+(i.amt*.9).toFixed(2),day:curDay()});P.cycStart=curDay();P.locked=true;P.thr=P.start+100;P.dayStart=equity();P.peak=Math.max(P.start,equity());
+  modal('Levantamento aprovado',`<p>Pediste ${money(i.amt)}. Recebes <b>${money(i.amt*.9)}</b> (90%).</p><p>O limite de liquidação passa para ${money(P.thr)} (bloqueado). ${P.payouts.length>=5?'Fizeste 5 levantamentos: numa prop firm real a conta entra agora em revisão para passar a conta real.':''}</p>`,[['OK','btn',()=>{}]]);save();req()}
+function curDay(){const e=E.SPX;return fmtDay.format((e&&e.cur?e.cur.t:Date.now())+3600000)}
 function dayPnl(){let s=0;for(const h of S.hist){if(h.day&&h.day<S.day)break;if(h.mk==='fut'&&h.day===S.day)s+=h.net}for(const p of S.pos)if(AM[p.a].mk==='fut')s+=upnl(p);return s}
-function dayTick(){const d=curDay();if(!S.day){S.day=d;return}if(d===S.day)return;
+function dayTick(){const d=curDay();if(!S.day){S.day=d;if(isProp())S.prop.dayStart=equity();return}if(d===S.day)return;
+  if(isProp()){for(const p of S.pos.filter(x=>AM[x.a].mk==='fut'))closePos(p,'Fecho de sessão');propEOD(S.day)}
   const tr=S.hist.filter(h=>h.mk==='fut'&&h.day===S.day).length;if(tr>0&&!S.dayHit)S.f.clean=(S.f.clean||0)+1;
   if(S.mm==='day'){const fo=S.pos.filter(p=>AM[p.a].mk==='fut');if(fo.length){for(const p of fo)closePos(p,'Fim da sessão');coach('Fim do dia de negociação: com margem intradiária a corretora fecha as posições (ou exige a margem completa). As tuas posições de futuros foram fechadas.','w')}}
   S.day=d;S.dayHit=false;if(tr>0&&S.view==='fut')toast('Nova sessão de futuros: o limite de perda diária recomeça.','i')}
+function inFlatWin(){const e=E.SPX;if(!e||!e.cur||S.tf==='1D')return false;const h=lisH(e.cur.t);return h>=21.75&&h<23}
+function propFlat(){if(!isProp()||!inFlatWin())return;const fo=S.pos.filter(x=>AM[x.a].mk==='fut');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');if(fo.length){for(const p of fo)closePos(p,'Fecho 21:45');coach('21:45 em Lisboa (16:45 em Nova Iorque): as regras da avaliação obrigam a fechar tudo. As posições foram fechadas. Reabre às 23:00.','w')}}
 function evTick(){if(!S.ev||S.candles>=S.ev.at+3){const p=EVS[Math.floor(Math.random()*EVS.length)];S.ev={n:p[0],eng:p[1],at:S.candles+60+Math.floor(Math.random()*80),j:{},dir:Math.random()<.5?-1:1}}
   const v=S.ev,dt=v.at-S.candles;
   if(dt===6&&!v.ann){v.ann=1;coach(`Notícia daqui a 6 velas: ${v.n}. Espera-se volatilidade forte em ${v.eng.map(x=>ENGN[x]).join(', ')}. Os profissionais reduzem ou fecham posições antes.`,'w')}
@@ -940,7 +1006,18 @@ function setH(el,h){if(el&&el._h!==h){el.innerHTML=h;el._h=h}}
 function ic(n,l){return `<svg class="ic" role="img" aria-label="${l}" focusable="false"><title>${l}</title><use href="#i-${n}"/></svg>`}
 function renderWl(a){const key=S.view+'|'+a.id+'|'+liveSt;if(key!==wlKey){wlKey=key;$('wl').innerHTML=`<h3>${MKN[S.view]}</h3>`+A.filter(x=>x.mk===S.view).map(x=>`<button data-a="${x.id}" class="${x.id===a.id?'on':''}" title="${esc(x.n)}"><b>${x.mk==='crypto'&&liveSt==='on'?'<span class="dot" role="img" aria-label="Ao vivo"></span>':''}${x.id}</b><span class="r" data-wp></span><small>${esc(x.n)}</small><small class="r" data-wc></small></button>`).join('')}
   for(const b of $('wl').querySelectorAll('[data-a]')){const x=AM[b.dataset.a],cs=E[x.e].c,ref=(cs[Math.max(0,cs.length-24)]?.c||E[x.e].L)*x.p0,ch=(px(x)-ref)/ref*100;b.querySelector('[data-wp]').textContent=fp(x,px(x));const c=b.querySelector('[data-wc]');c.textContent=pct(ch);c.className='r '+sg(ch)}}
-function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;$('futTutBtn').hidden=!isF;if(!isF)return;
+function renderPropBar(a){const pb=$('propBar'),on=isProp()&&a.mk==='fut';pb.hidden=!on;if(!on)return;const P=S.prop,z=PZ[P.size],eq=equity(),dist=eq-P.thr,prof=eq-P.start;
+  const ph=P.phase==='eval'?['Avaliação','#7132f5']:P.phase==='funded'?['Financiada (sim.)','#0f9d6c']:['Violada','#d6334a'];
+  const best=Math.max(0,...Object.values(P.days)),cons=prof>0?best/prof:0,dp=dayPnl();
+  const cell=(l,v,extra='')=>`<div><span>${l}</span><b>${v}</b>${extra}</div>`;
+  setH(pb,cell('Conta '+(P.size/1000)+'K',`<span class="phase" style="background:${ph[1]}">${ph[0]}</span>`)+cell('Saldo',money(eq))+
+   cell('Lucro',`<span class="${sg(prof)}">${money(prof)}</span>`,P.phase==='eval'?`<div class="pbar"><i style="width:${Math.max(0,Math.min(100,prof/z.t*100)).toFixed(0)}%;background:var(--up)"></i></div>`:'')+
+   cell('Liquidação em',money(P.thr),`<div class="pbar"><i style="width:${Math.max(0,Math.min(100,dist/z.m*100)).toFixed(0)}%;background:${dist<z.m*.3?'var(--dn)':'#3b82f6'}"></i></div>`)+
+   cell('Margem até violar',`<span class="${dist<z.m*.3?'dn':''}">${money(dist)}</span>`)+
+   (S.dll?cell('Perda diária',`${money(Math.min(0,dp))} / −${money(S.dll)}`):'')+
+   (P.phase==='eval'?cell('Consistência',`<span class="${cons>PCONS?'dn':''}">${(cons*100).toFixed(0)}%</span> / ${PCONS*100}%`):'')+
+   cell('Contratos máx.',`${P.maxMini} minis · ${P.maxMini*10} micros`))}
+function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;$('futTutBtn').hidden=!isF;renderPropBar(a);renderDom(a);$('tMM').closest('label').hidden=isProp();$('tDLL').readOnly=!!isProp();if(!isF)return;
   if(document.activeElement!==$('tDLL'))$('tDLL').value=S.dll||'';if($('tMM').value!==S.mm)$('tMM').value=S.mm;
   const t=E[a.e].cur.t,ss=sessOf(t),dp=dayPnl(),lim=S.dll||0,ev=S.ev,dt=ev?ev.at-S.candles:null;
   setH(fb,`<span>${ic('clock','Hora simulada')}<b>${fmtLis.format(t)}</b> Lisboa · ${S.tf==='1D'?'gráfico diário':ss[0]}</span><span>Resultado do dia: <b class="${sg(dp)}">${money(dp)}</b>${lim?` · limite −${money(lim)} <span class="dlbar" role="img" aria-label="Uso do limite diário"><i style="width:${Math.min(100,Math.max(0,-dp)/lim*100).toFixed(0)}%"></i></span>`:''}${S.dayHit?' <b class="dn">bloqueado até amanhã</b>':''}</span>${ev&&dt!=null&&dt>=0&&dt<=20?`<span class="${dt<=6?'dn':''}">${ic('clock','Próxima notícia')}${esc(ev.n)}: ${dt===0?'<b>agora</b>':`em ${dt} velas`}</span>`:ev&&dt<0&&dt>-3?`<span class="dn"><b>${esc(ev.n)}: volatilidade alta</b></span>`:''}`)}
@@ -955,7 +1032,7 @@ function render(){
   renderFutBar(a);$('aPx').textContent=fp(a,px(a));
   const cs=E[a.e].c,ref=(cs[Math.max(0,cs.length-24)]?.c||E[a.e].L)*a.p0,ch=(px(a)-ref)/ref*100;$('aChg').innerHTML=`<span class="${sg(ch)}">${pct(ch)} (24 velas)</span>`;
   const lv=a.mk==='crypto'?(liveSt==='on'?'● Ao vivo (Binance) · ':liveSt==='conn'?'A ligar à Binance… · ':'Simulado · '):'';
-  $('aMeta').textContent=lv+(a.mk==='fut'?`Multiplicador ${a.mult} · 1 tick = ${String(a.tick).replace('.',',')} = ${money(a.tick*a.mult)} · margem ${S.mm==='day'?'intradiária '+money(a.dm):'overnight ≈ '+money(px(a)*a.mult*a.mg)}/contrato · valor do contrato ${money(px(a)*a.mult)}`:a.mk==='crypto'?'Mercado 24/7 · comissão 0,40% taker / 0,25% maker':'Comissão 0,1% (mín. US$ 1)');
+  $('aMeta').textContent=lv+(a.mk==='fut'?`Multiplicador ${a.mult} · 1 tick = ${String(a.tick).replace('.',',')} = ${money(a.tick*a.mult)} · ${isProp()?'na avaliação não há margem: o limite são os contratos máximos':'margem '+(S.mm==='day'?'intradiária '+money(a.dm):'overnight ≈ '+money(px(a)*a.mult*a.mg))+'/contrato'} · valor do contrato ${money(px(a)*a.mult)}`:a.mk==='crypto'?'Mercado 24/7 · comissão 0,40% taker / 0,25% maker':'Comissão 0,1% (mín. US$ 1)');
   setH($('refTxt'),a.mk==='crypto'&&liveSt==='on'?'Preços reais da Binance, em tempo real (par contra USDT). Os outros mercados continuam simulados à velocidade escolhida.':'Preços de partida reais: ações, ETF e futuros ao fecho de 18/12/2026; crypto a 20/12/2026. A partir daí o movimento é simulado (volatilidade de cada ativo, caudas gordas, períodos de pânico e calma, correlação entre mercados). Não prevê o futuro.');
   $('liveBtn').classList.toggle('on',!!S.live);$('tvBtn').classList.toggle('on',!!S.tv);
   $('tBid').textContent=fp(a,bid(a));$('tAsk').textContent=fp(a,ask(a));
@@ -1072,22 +1149,24 @@ const LN=i=>(S.mode==='futures'?FLVN:LVN)[i];
 const LU=i=>(S.mode==='futures'?FLVU:LVU)[i];
 const LVU={2:'Crypto desbloqueado. Mexe 3 a 5 vezes mais do que o S&P 500: usa posições mais pequenas para o mesmo risco.',3:'Futuros desbloqueados. Começa pelo MES (micro): cada ponto vale US$ 5, no ES vale US$ 50.',4:'Fase final: disciplina e expectativa positiva em muitas operações.',5:'Completaste o programa. Agora o objetivo é manter a expectativa positiva ao longo do tempo.'};
 function lvl(){let L=1;for(const g of [1,2,3,4]){if(ML().every((m,i)=>m[3]!==g||S.done.includes(i)))L=g+1;else break}return L}
-const unlocked=mk=>S.mode==='futures'?!['stock','crypto'].includes(mk):S.free||mk==='stock'||(mk==='crypto'&&lvl()>=2)||(mk==='fut'&&lvl()>=3)||!['crypto','fut'].includes(mk);
+const fmode=()=>S.mode==='futures'||S.mode==='prop';
+const unlocked=mk=>fmode()?!['stock','crypto'].includes(mk):S.free||mk==='stock'||(mk==='crypto'&&lvl()>=2)||(mk==='fut'&&lvl()>=3)||!['crypto','fut'].includes(mk);
 function nextMiss(){return ML().findIndex((m,i)=>!S.done.includes(i))}
 function missHTML(){const L=lvl(),nx=nextMiss(),fm=S.mode==='futures';let h='',g=0;ML().forEach((m,i)=>{if(m[3]!==g){g=m[3];h+=`<div class="lvh" style="background:none;padding:0;display:block">${fm?'Trilho de futuros · ':'Nível '+g+' · '}${LN(g)}${g>L?' (bloqueado)':''}${!fm&&g>1&&g<4?' · '+(g===2?'desbloqueia Crypto':'desbloqueia Futuros'):''}</div>`}
   const ok=S.done.includes(i);h+=`<div class="${ok?'ok':i===nx?'nx':''}" style="${m[3]>L?'opacity:.45':''}"><i>${ok?'✓':i+1}</i><span><b>${m[0]}</b> <span class="mut">+${100*m[3]} XP</span><br><span class="mut">${m[1]}</span></span></div>`});return h}
-function checkMissions(){if(!S.cap||tutOn||S.mode==='free')return;const before=lvl(),nw=[];ML().forEach((m,i)=>{if(!S.done.includes(i)&&m[2]()){S.done.push(i);S.xp+=100*m[3];nw.push(m)}});if(!nw.length)return;
+function checkMissions(){if(!S.cap||tutOn||S.mode==='free'||S.mode==='prop')return;const before=lvl(),nw=[];ML().forEach((m,i)=>{if(!S.done.includes(i)&&m[2]()){S.done.push(i);S.xp+=100*m[3];nw.push(m)}});if(!nw.length)return;
   const after=lvl(),nx=nextMiss();let x=nw.map(m=>`<p style="margin:4px 0"><b class="up">✓ ${m[0]}</b> · +${100*m[3]} XP</p>`).join('');
   if(after>before)x+=`<p style="margin:12px 0 4px;font-size:17px"><b>Subiste ao nível ${after}: ${LN(after)}</b></p><p style="margin:0">${LU(after)||''}</p>`;
   if(nx>=0)x+=`<p class="mut" style="margin-top:12px"><b>Próxima missão:</b> ${ML()[nx][0]}. ${ML()[nx][1]}</p>`;
   renderHud();renderTip();if(after>before&&S.mode==='career')renderBot(true);modal(after>before?'Nível '+after+'!':'Missão cumprida!',x,[['Continuar','btn',()=>{}]]);save();lastSave=0;save()}
-function renderHud(){const L=lvl(),nx=nextMiss();const fr=S.mode==='free',fm=S.mode==='futures';['stock','crypto'].forEach(v=>{const b=document.querySelector('#nav [data-v='+v+']');if(b&&b.hidden!==fm)b.hidden=fm});$('hMiss').hidden=fr;document.querySelector('#hud .xp').style.display=fr?'none':'';$('hXpT').hidden=fr;
+function renderHud(){const L=lvl(),nx=nextMiss();const fr=S.mode==='free',fm=fmode();['stock','crypto'].forEach(v=>{const b=document.querySelector('#nav [data-v='+v+']');if(b&&b.hidden!==fm)b.hidden=fm});$('hMiss').hidden=fr;document.querySelector('#hud .xp').style.display=fr?'none':'';$('hXpT').hidden=fr;
+  if(S.mode==='prop'){$('hMiss').hidden=true;document.querySelector('#hud .xp').style.display='none';$('hXpT').hidden=true;const P=S.prop;if(P){const z=PZ[P.size],eq=equity();$('hLv').textContent=`Avaliação ${P.size/1000}K · ${P.phase==='eval'?'fase de avaliação':P.phase==='funded'?'conta financiada (simulada)':'conta violada'}`;$('hMis').innerHTML=P.phase==='eval'?`<b>Alvo:</b> ${money(Math.max(0,eq-P.start))} de ${money(z.t)} · liquidação em ${money(P.thr)}`:P.phase==='funded'?`<b>Levantamentos:</b> ${P.payouts.length}/5 · liquidação em ${money(P.thr)}`:'<b>Faz reset da avaliação no painel (Carteira).</b>'}document.querySelectorAll('#nav [data-v=crypto],#nav [data-v=fut]').forEach(b=>{b.classList.remove('lock');setH(b,b.dataset.v==='crypto'?ic('coin','Criptomoedas')+'Crypto':ic('layers','Futuros')+'Futuros')});return}
   if(fr){$('hLv').textContent='Simulação livre';$('hMis').textContent='Todos os mercados abertos. Conta separada da carreira.';document.querySelectorAll('#nav [data-v=crypto],#nav [data-v=fut]').forEach(b=>{b.classList.remove('lock');setH(b,b.dataset.v==='crypto'?ic('coin','Criptomoedas')+'Crypto':ic('layers','Futuros')+'Futuros')});return}$('hLv').textContent=fm?`Treino de futuros · ${LN(Math.min(L,5))}`:`Nível ${Math.min(L,5)} · ${LVN[Math.min(L,5)]}`;
   const tot=ML().reduce((s,m)=>s+100*m[3],0);$('hXp').style.width=(S.xp/tot*100)+'%';$('hXpT').textContent=S.xp+' XP';
   $('hMis').innerHTML=nx>=0?`<b>Missão ${nx+1}:</b> ${ML()[nx][0]}`:'<b>Todas as missões cumpridas.</b>';
   document.querySelectorAll('#nav [data-v]').forEach(b=>{const v=b.dataset.v;if(v!=='crypto'&&v!=='fut')return;const ok=unlocked(v);b.classList.toggle('lock',!ok);setH(b,(v==='crypto'?ic('coin','Criptomoedas')+'Crypto':ic('layers','Futuros')+'Futuros')+(ok?'':`<small>Nv ${v==='crypto'?2:3}</small>`))})}
 const TIPS=['Antes de cada compra pergunta: onde é que estou errado? Esse é o teu stop.','Opera a favor da tendência: EMA 20 acima da EMA 50 e preço acima das duas = só procurar compras.','Compra perto do suporte, não depois de 5 velas verdes seguidas. Perseguir o preço é pagar caro.','Um padrão de vela só conta numa zona importante (suporte, resistência, EMA).','Usa o "Pausa" e o "+1 vela": treinar devagar ensina mais do que ver correr a 16×.','Se não sabes o que fazer, não faças nada. Estar fora do mercado também é uma posição.','Resultado de um trade isolado não diz nada. Avalia por blocos de 20 operações.','Depois de um grande ganho o risco é o excesso de confiança. Mantém o mesmo tamanho.','Nunca alargues o stop para "dar espaço". Se o preço lá chegou, a tua ideia estava errada.','No 1m o spread e as comissões pesam muito mais. Começa no 15m ou 1h.','Crypto mexe 3 a 5 vezes mais do que o S&P 500. Usa posições mais pequenas para o mesmo risco.','Escreve no papel porque entraste. Se não consegues explicar numa frase, não entres.'];
-function renderTip(){const i=S.mode==='free'?-1:nextMiss();const t=$('tip');
+function renderTip(){const i=S.mode==='free'||S.mode==='prop'?-1:nextMiss();const t=$('tip');
   if(!S.cap){t.innerHTML='<b>Começa:</b><span>define o capital inicial.</span>';return}
   t.innerHTML=i>=0?`<b>Próximo passo ${i+1}/${ML().length}:</b><span>${ML()[i][1]}</span>`:`<b>Dica:</b><span>${TIPS[Math.floor(S.candles/8)%TIPS.length]}</span>`}
 function renderRead(a){
@@ -1104,7 +1183,17 @@ function renderRead(a){
   if(pat)g+=` A última vela fechada é um <b>${pat[0]}</b>${vr>1.3?' com volume acima da média (mais relevante)':''}.`;
   $('read').innerHTML=`<div><span>Tendência (EMA 20/50)</span><b class="${tr[1]}">${tr[0]}</b></div><div><span>Até à resistência</span><b>${dR.toFixed(2)}%</b></div><div><span>Até ao suporte</span><b>${dS.toFixed(2)}%</b></div><div><span>Volatilidade (ATR)</span><b>${ap.toFixed(2)}% por vela</b></div><div><span>Volume última vela</span><b>${vr.toFixed(1)}× a média</b></div><div><span>RSI 14</span><b class="${rs>70?'dn':rs<30?'up':''}">${rs.toFixed(0)}${rs>70?' sobrecomprado':rs<30?' sobrevendido':''}</b></div><div><span>Força da tendência (ADX)</span><b>${adv?adv[0].toFixed(0)+(adv[0]>25?' forte':adv[0]<20?' fraca':' moderada'):'—'}</b></div>
   <p><b>Leitura do gráfico:</b> ${g}<br><span class="mut" style="font-size:12px">Stop típico (1,5× ATR) ≈ ${fp(a,at*1.5)} de distância. Isto treina o olho, não é sinal de compra.</span></p>`}
-function renderWallet(){
+function renderPropDash(){const on=isProp();$('propDashW').hidden=!on;$('wH1').hidden=on;if(!on)return;const P=S.prop,z=PZ[P.size],eq=equity(),prof=eq-P.start,best=Math.max(0,...Object.values(P.days)),cons=prof>0?best/prof:0;
+  $('pdTitle').textContent=`Conta ${P.size/1000}K · ${P.phase==='eval'?'em avaliação':P.phase==='funded'?'financiada (simulada)':'violada'}${P.resets?` · ${P.resets} ${P.resets>1?'resets':'reset'}`:''}`;
+  const K=[['big','Saldo',money(eq),P.phase==='eval'?`Faltam ${money(Math.max(0,z.t-prof))} para o alvo`:'Conta financiada'],['','Lucro',`<span class="${sg(prof)}">${money(prof)}</span>`,P.phase==='eval'?`${Math.max(0,prof/z.t*100).toFixed(0)}% do alvo`:''],['','Limite de liquidação',money(P.thr),P.locked?'Bloqueado (já não sobe)':'Sobe com o máximo no fecho do dia'],['','Distância à violação',`<span class="${eq-P.thr<z.m*.3?'dn':''}">${money(eq-P.thr)}</span>`,'Se chegar a 0, a conta termina'],['','Consistência',`${(cons*100).toFixed(0)}%`,`Melhor dia ${money(best)} · máximo ${PCONS*100}%${P.phase==='funded'?' (não se aplica na financiada)':''}`],['','Dias negociados',String(Object.keys(P.days).length),'Sem mínimo de dias na avaliação']];
+  $('pdKpi').innerHTML=K.map(k=>`<div class="${k[0]}"><span>${k[1]}</span><b>${k[2]}</b><small>${k[3]}</small></div>`).join('');
+  $('pdRules').innerHTML=`<ul style="margin:0;padding-left:18px"><li>Alvo de lucro: <b>${money(z.t)}</b>${P.phase==='funded'?' (já cumprido)':''}</li><li>Perda máxima (trailing no fecho do dia): <b>${money(z.m)}</b>; bloqueia em ${money(P.start+100)} quando o saldo máximo passa ${money(P.start+z.m+100)}</li><li>Perda diária: <b>${S.dll?money(S.dll):'desligada'}</b></li><li>Consistência: melhor dia ≤ <b>40%</b> do lucro${P.phase==='funded'?' (só na avaliação)':''}</li><li>Contratos máximos agora: <b>${P.maxMini} minis / ${P.maxMini*10} micros</b>${P.phase==='funded'?' (plano de escala pelo lucro)':''}</li><li>Fecho obrigatório às <b>21:45</b> (Lisboa); reabre às 23:00</li><li>Notícias permitidas</li></ul>`;
+  const D=Object.entries(P.days).slice(-12).reverse();$('pdDays').innerHTML=D.length?`<table><thead><tr><th>Dia</th><th>Resultado</th></tr></thead><tbody>${D.map(([d,v])=>`<tr><td>${d}</td><td class="${sg(v)}">${money(v)}${v===best&&best>0?' <span class="mut">(melhor)</span>':''}</td></tr>`).join('')}</tbody></table>`:'<p class="mut" style="margin:0">Ainda não fechaste nenhum dia de negociação. Os dias contam ao fecho (23:00 em Lisboa).</p>';
+  const pi=propPayInfo();$('pdPay').innerHTML=P.phase!=='funded'?'<p class="mut" style="margin:0">Os levantamentos só existem depois de passares a avaliação.</p>':`<p style="margin:0 0 6px">Dias com pelo menos ${money(z.md)} de lucro neste ciclo: <b>${pi.days}/5</b> · resultado do ciclo: <b class="${sg(pi.net)}">${money(pi.net)}</b> · disponível: <b>${money(Math.max(0,pi.amt))}</b> (50% do lucro, máximo ${money(z.cap)}, mínimo US$ 500)</p>${P.payouts.length?`<p class="mut" style="margin:0">Recebido até agora: ${money(P.payouts.reduce((s,x)=>s+x.you,0))} em ${P.payouts.length} ${P.payouts.length>1?'levantamentos':'levantamento'}.</p>`:''}`;
+  $('propPayBtn').hidden=P.phase!=='funded';$('propPayBtn').disabled=!(pi&&pi.ok);$('propResetBtn').textContent=P.phase==='failed'?'Reset da avaliação':'Recomeçar a avaliação'}
+$('propPayBtn').addEventListener('click',propPayout);
+$('propResetBtn').addEventListener('click',()=>modal('Recomeçar a avaliação?','<p>A conta volta ao saldo inicial e a avaliação recomeça do zero.</p>',[['Cancelar','btn2',()=>{}],['Recomeçar','btn2 danger',()=>propReset()]]));
+function renderWallet(){renderPropDash();
   const eq=equity(),pl=eq-S.cap;let spot=0,mg=0,ur=0;const by={};
   for(const p of S.pos){const a=AM[p.a],u=upnl(p);ur+=u;if(a.mk==='fut'){mg+=p.m;by[a.id]=(by[a.id]||0)+p.m+u}else{const v=p.q*bid(a);spot+=v;by[a.id]=(by[a.id]||0)+v}}
   const real=S.hist.reduce((s,h)=>s+h.net,0),fees=S.hist.reduce((s,h)=>s+h.fees,0)+S.pos.reduce((s,p)=>s+p.fee,0);
@@ -1126,7 +1215,7 @@ function modal(t,html,btns){$('mT').textContent=t;$('mX').innerHTML=html;const B
 $('hMiss').addEventListener('click',()=>modal('Missões',`<div class="miss" style="padding:0">${missHTML()}</div>`,[['Fechar','btn',()=>{}]]));
 $('hTut').addEventListener('click',()=>S.mode==='futures'?gpStart('futfull'):startTut());$('tutAgain').addEventListener('click',()=>startTut());
 $('freeMode').addEventListener('click',openMenu);$('toMenu').addEventListener('click',openMenu);
-$('resetAll').addEventListener('click',()=>modal(S.mode==='free'?'Reiniciar a simulação livre?':'Reiniciar a carreira?','<p>Apaga capital, posições, histórico'+(S.mode==='free'?'':', missões e XP')+' deste modo. Os preços voltam aos valores de referência. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, reiniciar','btn2 danger',()=>{const m=S.mode;try{localStorage.removeItem(MK[m])}catch(e){}S=DEF();S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures')S.view='fut';buildHist();setView();$('toast').innerHTML='';askCap();lastSave=0;save()}]]));
+$('resetAll').addEventListener('click',()=>modal(S.mode==='free'?'Reiniciar a simulação livre?':'Reiniciar a carreira?','<p>Apaga capital, posições, histórico'+(S.mode==='free'?'':', missões e XP')+' deste modo. Os preços voltam aos valores de referência. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, reiniciar','btn2 danger',()=>{const m=S.mode;try{localStorage.removeItem(MK[m])}catch(e){}S=DEF();S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures'||m==='prop')S.view='fut';buildHist();setView();$('toast').innerHTML='';askCap();lastSave=0;save()}]]));
 
 // ---------- dados reais (Binance) ----------
 const BIN={BTC:'BTCUSDT',ETH:'ETHUSDT',SOL:'SOLUSDT',XRP:'XRPUSDT'},BTF={'1m':'1m','15m':'15m','1h':'1h','1D':'1d'};
@@ -1175,7 +1264,7 @@ function decorate(){const L=[
  ['#tools [data-sk="1"]','step','Avançar 1 vela'],['#tools [data-sk="20"]','step','Avançar 20 velas'],
  ['#tools [data-t=ema]','wave','Médias móveis exponenciais de 20 e 50'],['#tools [data-t=bb]','wave','Bandas de Bollinger'],['#tools [data-t=vw]','wave','Preço médio ponderado pelo volume (VWAP)'],['#tools [data-t=sr]','levels','Linhas de suporte e resistência'],['#tools [data-t=pat]','candle','Marcar padrões de velas'],
  ['#liveBtn','live','Ligar cotações reais de crypto em tempo real (Binance)'],['#tvBtn','eye','Mostrar o gráfico real da TradingView'],
- ['#tB','up','Comprar'],['#howBtn','help','Como funciona comprar e vender'],['#futTutBtn','school','Tutorial de futuros passo a passo'],['#tAuto','spark','Sugerir stop-loss e take-profit pela volatilidade'],['#tSize','calc','Calcular a quantidade pelo risco definido'],['#ipde summary','check','Checklist IPDE antes de entrar'],
+ ['#tB','up','Comprar'],['#rTabs [data-rt=dom]','list','Escada de preços (DOM)'],['#rTabs [data-rt=tk]','clip','Boletim de ordem'],['#howBtn','help','Como funciona comprar e vender'],['#futTutBtn','school','Tutorial de futuros passo a passo'],['#tAuto','spark','Sugerir stop-loss e take-profit pela volatilidade'],['#tSize','calc','Calcular a quantidade pelo risco definido'],['#ipde summary','check','Checklist IPDE antes de entrar'],
  ['#btabs [data-b=pos]','list','Posições abertas'],['#btabs [data-b=ord]','clock','Ordens pendentes'],['#btabs [data-b=hist]','list','Histórico de operações'],['#btabs [data-b=stats]','stats','Estatísticas de desempenho'],['#btabs [data-b=coach]','chat','Comentários do treinador'],['#btabs [data-b=miss]','target','Missões'],['#btabs [data-b=reset]','coin','Começar com novo capital'],
  ['#freeMode','home','Voltar ao menu inicial'],['#tutAgain','help','Repetir o tutorial'],['#resetAll','reset','Reiniciar este modo'],['#wReset','reset','Recomeçar com novo capital'],
  ['#menu [data-m=futtut]','layers','Tutorial de futuros passo a passo'],['#menu [data-m=tut]','help','Ver o tutorial'],['#menu [data-m=howto]','up','Aprender a comprar e vender'],['#menu [data-m=reset]','reset','Apagar todo o progresso'],['#setupF .btn','play','Começar a simular']];
@@ -1183,28 +1272,30 @@ function decorate(){const L=[
  [['#tools [data-z="-1"]','minus','Afastar o zoom do gráfico'],['#tools [data-z="1"]','plus','Aproximar o zoom do gráfico']].forEach(([sel,n,l])=>{const el=document.querySelector(sel);el.innerHTML=ic(n,l);el.setAttribute('aria-label',l);el.title=l});
  [['1m','1 minuto'],['15m','15 minutos'],['1h','1 hora'],['1D','1 dia']].forEach(([k,l])=>{const el=document.querySelector(`#tools [data-tf="${k}"]`);el.title='Cada vela representa '+l;el.setAttribute('aria-label','Velas de '+l)});
  $('toMenu').setAttribute('aria-label','Simulador Pro, voltar ao menu inicial');$('ctSel').title='Tipo de gráfico';$('subSel').title='Indicador no painel por baixo do gráfico';$('tS').title='Vender';$('tGo').title='Enviar a ordem';
- [['career','trend','Carreira por níveis'],['free','live','Simulação livre'],['futures','layers','Treino de futuros'],['futschool','school','Escola de futuros'],['learn','candle','Aprender a ler velas'],['plan','clip','Plano e regras']].forEach(([m,n,l])=>{const el=document.querySelector(`#menu .mc[data-m=${m}]`);if(el&&!el.querySelector('svg.ic'))el.insertAdjacentHTML('afterbegin',`<span class="mci">${ic(n,l)}</span>`)})}
+ [['career','trend','Carreira por níveis'],['free','live','Simulação livre'],['futures','layers','Treino de futuros'],['prop','target','Avaliação prop'],['futschool','school','Escola de futuros'],['learn','candle','Aprender a ler velas'],['plan','clip','Plano e regras']].forEach(([m,n,l])=>{const el=document.querySelector(`#menu .mc[data-m=${m}]`);if(el&&!el.querySelector('svg.ic'))el.insertAdjacentHTML('afterbegin',`<span class="mci">${ic(n,l)}</span>`)})}
 
 // ---------- menu ----------
-const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut'};
+const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut',prop:'simpro-prop'};
 function loadMode(m){if(ALL[m])return ALL[m];try{const t=localStorage.getItem(MK[m]);if(t)return JSON.parse(t)}catch(e){}return null}
-function askCap(){$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
-function switchMode(m){if(S.mode===m)return;ALL[S.mode]=snap();lastSave=0;save();const d=loadMode(m);S=Object.assign(DEF(),d||{});S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures')S.view='fut';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];ALL[m]=null;buildHist();wlKey='';tvKey='';if(S.live)liveStart()}
+function askCap(){const pr=S.mode==='prop';$('propOpts').hidden=!pr;$('capL').hidden=pr;$('capChips').hidden=pr;$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':S.mode==='prop'?'Nova avaliação prop':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
+function switchMode(m){domMode=null;if(m!=='prop')$('propOpts').hidden=true;if(S.mode===m)return;ALL[S.mode]=snap();lastSave=0;save();const d=loadMode(m);S=Object.assign(DEF(),d||{});S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures'||m==='prop')S.view='fut';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];ALL[m]=null;buildHist();wlKey='';tvKey='';if(S.live)liveStart()}
 function openMenu(){menuOn=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0}
 function closeMenu(){menuOn=false;$('menu').classList.remove('on');loop()}
 function menuInfo(){const car=S.mode==='career'?snap():loadMode('career'),fr=S.mode==='free'?snap():loadMode('free');
   const eqOf=d=>{if(!d||!d.cap)return null;if(d===S||d.mode===S.mode)return equity();return d.lastEq??d.cash};
   if(car&&car.cap){const keep=S;S=Object.assign(DEF(),car);const L=lvl(),xp=S.xp;S=keep;$('mCar').textContent=`Continuar · Nível ${Math.min(L,5)} ${LVN[Math.min(L,5)]} · ${xp} XP · ${money(eqOf(car)??car.cap)}`}else $('mCar').textContent='Novo jogo';
   $('mFree').textContent=fr&&fr.cap?`Continuar · ${money(eqOf(fr)??fr.cap)}`:'Nova conta';
+  const pp=S.mode==='prop'?snap():loadMode('prop');$('mProp').textContent=pp&&pp.prop?`Continuar · ${pp.prop.size/1000}K · ${pp.prop.phase==='eval'?'em avaliação':pp.prop.phase==='funded'?'financiada':'violada'} · ${money(eqOf(pp)??pp.cap)}`:'Nova avaliação';
   const fu=S.mode==='futures'?snap():loadMode('futures');$('mFut').textContent=fu&&fu.cap?`Continuar · ${(fu.done||[]).length}/${FMISS.length} missões · ${money(eqOf(fu)??fu.cap)}`:'Nova conta'}
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
   if(m==='career'||m==='free'){switchMode(m);if(!unlocked(S.view)||['learn','plan','wallet'].includes(S.view))S.view=m==='free'?(S.view==='wallet'?'wallet':'stock'):'stock';setView();closeMenu();if(!S.cap)askCap();else if(m==='career'&&!S.tutDone)startTut();lastSave=0;save()}
+  if(m==='prop'){switchMode('prop');S.view='fut';setView();closeMenu();if(!S.cap||!S.prop)askCap();lastSave=0;save()}
   if(m==='futures'){switchMode('futures');S.view='fut';setView();closeMenu();if(!S.cap)askCap();else if(!S.f.futWelcome)futWelcome();lastSave=0;save()}
   if(m==='learn'||m==='plan'||m==='futschool'){S.view=m;setView();closeMenu()}
   if(m==='futtut'){if(S.mode!=='futures'&&!unlocked('fut'))switchMode('futures');S.view='fut';setView();closeMenu();lastSave=0;save();gpStart('futfull');return}
   if(m==='howto'){if(!S.cap&&S.mode==='career'&&!loadMode('career')?.cap){}closeMenu();if(!['stock','crypto','fut'].includes(S.view))S.view=unlocked('fut')?'fut':'stock';setView();if(!S.cap)askCap();else howModal()}
   if(m==='tut'){switchMode('career');setView();closeMenu();if(!S.cap)askCap();else startTut()}
-  if(m==='reset')modal('Apagar todo o progresso?','<p>Apaga a carreira (missões, XP, contas), o treino de futuros e a simulação livre. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, apagar tudo','btn2 danger',()=>{try{localStorage.removeItem('simpro-v1');localStorage.removeItem('simpro-free');localStorage.removeItem('simpro-fut')}catch(e){}ALL={career:null,free:null,futures:null};S=DEF();buildHist();setView();menuInfo();toast('Progresso apagado. Escolhe um modo para começar.','i')}]])});
+  if(m==='reset')modal('Apagar todo o progresso?','<p>Apaga a carreira (missões, XP, contas), o treino de futuros e a simulação livre. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, apagar tudo','btn2 danger',()=>{try{localStorage.removeItem('simpro-v1');localStorage.removeItem('simpro-free');localStorage.removeItem('simpro-fut');localStorage.removeItem('simpro-prop')}catch(e){}ALL={career:null,free:null,futures:null,prop:null};S=DEF();buildHist();setView();menuInfo();toast('Progresso apagado. Escolhe um modo para começar.','i')}]])});
 {const svg=$('menuBg'),W=1200,H=700;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);let p=420,h='';for(let i=0;i<70;i++){const o=p,c=o+(Math.random()-.47)*38,hi=Math.max(o,c)+Math.random()*18,lo=Math.min(o,c)-Math.random()*18;p=c;const x=i*17+8,col=c<o?'#2ec28b':'#f6465d';h+=`<line x1="${x}" x2="${x}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="2"/><rect x="${x-5}" y="${Math.min(o,c)}" width="10" height="${Math.max(2,Math.abs(c-o))}" fill="${col}"/>`}svg.innerHTML=h}
 
 // ---------- tutorial ----------
@@ -1247,7 +1338,7 @@ $('tutSkip').addEventListener('click',endTut);
 addEventListener('resize',()=>tutOn&&placeTut());addEventListener('scroll',()=>tutOn&&placeTut(),{passive:true});
 
 // ---------- eventos ----------
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!unlocked(b.dataset.v)){if(S.mode==='futures')return toast('No treino de futuros só negoceias futuros. Para ações e crypto usa a carreira ou a simulação livre.','w');const n=b.dataset.v==='crypto'?2:3;return toast(`${b.dataset.v==='crypto'?'Crypto':'Futuros'} desbloqueia no nível ${n}. Completa as missões do nível ${n-1} (botão Missões).`,'w')}S.view=b.dataset.v;setView();save()});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!unlocked(b.dataset.v)){if(fmode())return toast('Neste modo só negoceias futuros. Para ações e crypto usa a carreira ou a simulação livre.','w');const n=b.dataset.v==='crypto'?2:3;return toast(`${b.dataset.v==='crypto'?'Crypto':'Futuros'} desbloqueia no nível ${n}. Completa as missões do nível ${n-1} (botão Missões).`,'w')}S.view=b.dataset.v;setView();save()});
 function setView(){wlKey='';botSig='';readKey='';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));const tr=['stock','crypto','fut'].includes(S.view);$('trade').style.display=tr?'':'none';$('learn').classList.toggle('on',S.view==='learn');$('futschool').classList.toggle('on',S.view==='futschool');if(S.view==='futschool'&&window.futSchoolRefresh)futSchoolRefresh();$('plan').classList.toggle('on',S.view==='plan');$('wallet').classList.toggle('on',S.view==='wallet');S.pan=0;clearTicket();render()}
 $('wl').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.sel[S.view]=b.dataset.a;S.pan=0;clearTicket();render();save()});
 $('ctSel').addEventListener('change',e=>{S.ct=e.target.value;draw();save()});$('subSel').addEventListener('change',e=>{S.sub=e.target.value;draw();save()});
@@ -1299,11 +1390,11 @@ $('bbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.cancel){S.ord=S.ord.filter(o=>o.id!=b.dataset.cancel);save();render()}});
 $('capChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('capIn').value=b.textContent});
 $('setupX').addEventListener('click',()=>$('setup').classList.remove('on'));
-$('setupF').addEventListener('submit',e=>{e.preventDefault();const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=Math.round(c*.02);S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(pendingTut){const k=pendingTut;pendingTut=null;S.f.futWelcome=1;setTimeout(()=>gpStart(k),200)}else if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
+$('setupF').addEventListener('submit',e=>{e.preventDefault();if(S.mode==='prop'){propInit(+$('propSize').value,$('propDll').checked);buildHist();S.view='fut';$('setup').classList.remove('on');setView();save();const z=PZ[S.prop.size];setTimeout(()=>modal(`Avaliação ${S.prop.size/1000}K`,`<p>Regras desta conta (inspiradas na LucidFlex):</p><ul><li><b>Alvo de lucro:</b> ${money(z.t)}.</li><li><b>Perda máxima:</b> ${money(z.m)}, com trailing no fecho do dia: o limite de liquidação começa em ${money(S.prop.thr)} e sobe com o teu saldo máximo no fecho de cada dia, até ficar bloqueado em ${money(S.prop.start+100)}. Se o saldo lhe tocar, mesmo a meio do dia, a conta é violada.</li>${S.dll?`<li><b>Perda diária:</b> ${money(S.dll)}. Atingida, paras até ao dia seguinte (não viola a conta).</li>`:''}<li><b>Consistência:</b> o melhor dia não pode passar de 40% do lucro total.</li><li><b>Contratos máximos:</b> ${z.mx} minis ou ${z.mx*10} micros.</li><li><b>Fecho obrigatório:</b> 21:45 em Lisboa; reabre às 23:00. Notícias permitidas.</li></ul><p class="mut">O DOM (escada de preços) é a forma mais rápida de negociar. O painel completo está em Carteira.</p>`,[['Começar','btn',()=>{}]]),100);return}const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=Math.round(c*.02);S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(pendingTut){const k=pendingTut;pendingTut=null;S.f.futWelcome=1;setTimeout(()=>gpStart(k),200)}else if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
 function futWelcome(){S.f.futWelcome=1;save();modal('Treino de futuros',`<p>Aqui só negoceias futuros, como uma mesa profissional:</p><ul><li><b>Contratos reais:</b> micros (MES, MNQ, MGC) e minis (ES, NQ, GC). No MES cada tick de 0,25 vale US$ 1,25.</li><li><b>Limite de perda diária:</b> ${money(S.dll)} (2% da conta). Se o atingires, os futuros ficam bloqueados até ao dia seguinte.</li><li><b>Sessões:</b> a hora simulada aparece no topo. A abertura americana (14:30 em Lisboa) é a mais volátil.</li><li><b>Notícias:</b> CPI, NFP, FOMC e EIA aparecem com aviso. Os stops podem ter slippage grande.</li><li><b>Margem:</b> escolhe overnight (bolsa) ou intradiária (corretora) no boletim de ordem.</li></ul><p class="mut">Começa pela Escola de futuros: o quiz é a primeira missão.</p>`,[['Começar a negociar','btn2',()=>{}],['Escola de futuros','btn2',()=>{S.view='futschool';setView();scrollTo(0,0)}],['Fazer o tutorial (recomendado)','btn',()=>gpStart('futfull')]])}
 
 // ---------- loop ----------
-function tick(silent){if(menuOn&&!silent)return;const sh=shocks();let nc=false;for(const k in ENG){if(E[k].real)continue;nc=stepEng(k,E[k],sh)||nc}checkTick();if(nc){S.candles++;if(S.cap){evTick();dayTick()}if(S.cap){S.eqh.push(+equity().toFixed(2));if(S.eqh.length>3000)S.eqh.splice(0,S.eqh.length-3000)}}if(!silent)req();if(nc)save()}
+function tick(silent){if(menuOn&&!silent)return;const sh=shocks();let nc=false;for(const k in ENG){if(E[k].real)continue;nc=stepEng(k,E[k],sh)||nc}checkTick();if(nc){S.candles++;if(S.cap){evTick();propFlat();dayTick()}if(S.cap){S.eqh.push(+equity().toFixed(2));if(S.eqh.length>3000)S.eqh.splice(0,S.eqh.length-3000)}}if(!silent)req();if(nc)save()}
 let rq=0;function req(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 let timer=null;function loop(){clearInterval(timer);if(S.sp>0)timer=setInterval(()=>tick(false),Math.max(30,480/S.sp))}
 
@@ -1407,7 +1498,45 @@ $('learn').addEventListener('click',e=>{const b=e.target.closest('[data-ct],[dat
  $('fqRe').addEventListener('click',renderQ);
  window.futSchoolRefresh=()=>{if(!E.SPX)return;spec();calcs()};renderQ()}
 
-window.__sim={get S(){return S},curDay:()=>curDay()};
+window.__sim={get S(){return S},curDay:()=>curDay(),propEOD:d=>propEOD(d),equity:()=>equity(),tick:()=>tick(true)};
+// ---------- DOM (escada de preços) ----------
+const DOMN=81;let domC=null,domSym='',domMode=null,domUser=false,domPS='';
+(function(){const L=$('ladder');L.innerHTML=Array.from({length:DOMN},(_,i)=>`<div class="lr" data-i="${i}"><span class="lb" role="button" aria-label="Comprar a este preço"></span><span class="lbs"></span><span class="lp"></span><span class="las"></span><span class="ls" role="button" aria-label="Vender a este preço"></span></div>`).join('')})();
+function domQ(){return Math.max(1,Math.floor(num('domQ')||1))}
+function domAtm(a,d,ref){const t=+$('domAtm').value;if(!t)return {sl:null,tp:null};return {sl:roundT(a,ref-d*t*a.tick),tp:roundT(a,ref+d*2*t*a.tick)}}
+function setRT(m,keep){domMode=m;$('ticket').classList.toggle('domOn',m==='dom');$('dom').hidden=m!=='dom';document.querySelectorAll('#rTabs [data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===m));if(keep)try{localStorage.setItem('simpro-rt',m)}catch(e){}}
+const sizeAt=(p,k)=>{let h=Math.floor(p*1000)%9973+Math.floor(Date.now()/1800)*7+k*131;h=(h*2654435761>>>0)%1000;return 3+Math.floor(h/1000*60)};
+function renderDom(a){const isF=a.mk==='fut';$('rTabs').hidden=!isF;if(!isF){if(domMode==='dom'){$('ticket').classList.remove('domOn');$('dom').hidden=true}return}
+  if(!domUser){let m=null;try{m=localStorage.getItem('simpro-rt')}catch(e){}const want=m||(isProp()?'dom':'tk');if(domMode!==want)setRT(want)}else{$('ticket').classList.toggle('domOn',domMode==='dom');$('dom').hidden=domMode!=='dom'}
+  if(domMode!=='dom')return;
+  const last=px(a),b=bid(a),k=ask(a),t=a.tick,half=Math.floor(DOMN/2);
+  const psig=S.pos.filter(p=>p.a===a.id).map(p=>p.id).join(',');let rec=false;if(domSym!==a.id||domC==null||psig!==domPS||Math.abs(last-domC)/t>half-6){domC=roundT(a,last);domSym=a.id;domPS=psig;rec=true}
+  const ps=S.pos.filter(p=>p.a===a.id),net=ps.reduce((s,p)=>s+p.q*p.d,0),avg=ps.length?ps.reduce((s,p)=>s+p.en*p.q,0)/ps.reduce((s,p)=>s+p.q,0):null,u=ps.reduce((s,p)=>s+upnl(p),0);
+  $('domSym').textContent=`${a.id} ${a.cc||''} · ${fp(a,last)}`;$('domPos').innerHTML=net?`<b class="${net>0?'up':'dn'}">${net>0?'Long':'Short'} ${Math.abs(net)}</b> @ ${fp(a,avg)} · <b class="${sg(u)}">${money(u)}</b>`:'Sem posição';
+  const os=S.ord.filter(o=>o.a===a.id),sls=ps.map(p=>p.sl).filter(Boolean),tps=ps.map(p=>p.tp).filter(Boolean);
+  document.querySelectorAll('#ladder .lr').forEach((r,i)=>{const p=roundT(a,domC+(half-i)*t);r.dataset.p=p;const c=r.children;
+    const bo=os.filter(o=>o.d>0&&Math.abs(o.l-p)<t/2).reduce((s,o)=>s+o.q,0),so=os.filter(o=>o.d<0&&Math.abs(o.l-p)<t/2).reduce((s,o)=>s+o.q,0);
+    c[0].textContent=bo?'C '+bo:'';c[4].textContent=so?'V '+so:'';
+    c[1].textContent=p<=b+1e-9?sizeAt(p,1):'';c[3].textContent=p>=k-1e-9?sizeAt(p,2):'';
+    let tag='';if(sls.some(v=>Math.abs(v-p)<t/2))tag+='<span class="tag" style="background:var(--dn)">SL</span>';if(tps.some(v=>Math.abs(v-p)<t/2))tag+='<span class="tag" style="background:var(--up)">TP</span>';
+    const h=fp(a,p)+tag;if(c[2]._h!==h){c[2].innerHTML=h;c[2]._h=h}
+    r.classList.toggle('last',Math.abs(p-roundT(a,last))<t/2);r.classList.toggle('avg',avg!=null&&Math.abs(p-roundT(a,avg))<t/2)});
+  if(rec){const L=$('ladder'),row=L.children[half];if(row)L.scrollTop=row.offsetTop-L.clientHeight/2+row.offsetHeight/2}}
+$('rTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b){domUser=true;setRT(b.dataset.rt,1);req()}});
+$('domQty').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;$('domQ').value=b.dataset.dq;document.querySelectorAll('#domQty [data-dq]').forEach(x=>x.classList.toggle('on',x===b))});
+function domMarket(d,q){const a=AM[S.sel[S.view]];const ref=d>0?ask(a):bid(a),closing=oppQty(a,d)>0,{sl,tp}=domAtm(a,d,ref);placeFut(a,d,q,roundT(a,ref+d*slip(a)),{sl:closing?null:sl,tp:closing?null:tp,ipde:false},false)}
+$('domBtns').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const a=AM[S.sel[S.view]],m=b.dataset.dm;
+  if(m==='buy')domMarket(1,domQ());if(m==='sell')domMarket(-1,domQ());
+  if(m==='flat'){const ps=S.pos.filter(p=>p.a===a.id);S.ord=S.ord.filter(o=>o.a!==a.id);if(!ps.length)toast('Não tens posição neste contrato.','i');for(const p of ps)closePos(p,'Manual');save();render()}
+  if(m==='rev'){const net=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+p.q*p.d,0);if(!net)return toast('Sem posição para inverter.','i');domMarket(net>0?-1:1,Math.abs(net)*2)}
+  if(m==='cxl'){const n=S.ord.filter(o=>o.a===a.id).length;S.ord=S.ord.filter(o=>o.a!==a.id);toast(n?`${n} ${n>1?'ordens canceladas':'ordem cancelada'}.`:'Não há ordens pendentes.','i');save();render()}
+  if(m==='ctr'){domC=null;req()}});
+$('ladder').addEventListener('click',e=>{const cell=e.target.closest('.lb,.ls');if(!cell)return;const r=cell.parentElement,p=+r.dataset.p,a=AM[S.sel[S.view]],d=cell.classList.contains('lb')?1:-1,q=domQ();
+  const mine=S.ord.filter(o=>o.a===a.id&&o.d===d&&Math.abs(o.l-p)<a.tick/2);if(mine.length){S.ord=S.ord.filter(o=>!mine.includes(o));toast('Ordem cancelada.','i');save();render();return}
+  const mk=d>0?ask(a):bid(a);if((d>0&&p>=mk)||(d<0&&p<=mk)){domMarket(d,q);return}
+  if(isProp()&&S.prop.phase==='failed')return toast('A conta foi violada. Faz reset da avaliação no painel (Carteira).','b');
+  const closing=oppQty(a,d)>0,{sl,tp}=domAtm(a,d,p);S.ord.push({id:S.nid++,a:a.id,d,q,l:p,sl:closing?null:sl,tp:closing?null:tp,ipde:false});toast(`Ordem limite de ${d>0?'compra':'venda'}: ${q} ${a.id} a ${fp(a,p)}.`,'i');save();render()});
+
 // ---------- comprar e vender: explicação e prática guiada ----------
 function howSVG(long){const up=long;const pts=up?'20,110 80,95 140,100 200,60 260,40':'20,40 80,55 140,50 200,90 260,110';const c1=up?'var(--up)':'var(--dn)';
   const a=up?[20,110]:[20,40],b=up?[260,40]:[260,110];
@@ -1493,7 +1622,7 @@ $('gpQ').addEventListener('click',()=>gpEnd(false));
 
 // ---------- arranque ----------
 function start(d){
-  if(d&&d.cur){ALL=Object.assign({career:null,free:null,futures:null},d.other||{});d=d.cur}
+  if(d&&d.cur){ALL=Object.assign({career:null,free:null,futures:null,prop:null},d.other||{});d=d.cur}
   let saved=d&&d.cap!=null?d:null;
   if(!saved){try{const t=localStorage.getItem('simpro-v1');if(t)saved=JSON.parse(t)}catch(e){}}
   if(saved)Object.assign(S,saved,{sp:saved.sp??1});S.mode=S.mode||'career';S.free=S.mode==='free';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];S.xp=S.xp||0;if(S.sr==null)S.sr=true;S.ct=S.ct||'candle';S.sub=S.sub||'none';
