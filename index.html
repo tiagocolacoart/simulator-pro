@@ -2216,8 +2216,8 @@ tcv.addEventListener('pointerdown',e=>{const q=tPt(e);if(!q)return;tcv.setPointe
     else{tNew.d.pts[tNew.placed]={t:q.t,p:q.p};tNew.placed++;if(tNew.placed>=np){tFinish();return}}
     req();return}
   // cursores
-  const hit=tHits.find(h=>h.k==='rmInd'&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h)||!tHide.pos&&tHits.find(h=>q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h&&!h.k.startsWith('drag'));
-  if(hit){const p=S.pos.find(x=>x.id===hit.id);if(hit.k==='close'&&p){closePos(p,'Manual');save()}if(hit.k==='rmsl'&&p){p.sl=null;toast('Stop-loss removido: esta posição já não tem limite de perda.','w')}if(hit.k==='rmtp'&&p){p.tp=null;toast('Take-profit removido.','i')}if(hit.k==='rmInd'){indToggle(hit.id,false);return}if(hit.k==='plus'){tPlusMenu(e,hit.p);return}if(hit.k==='rev'){tAction('rev',a);return}if((hit.k==='addSL'||hit.k==='addTP')&&p){const B=TB(),k=hit.k==='addSL'?'sl':'tp';p[k]=roundT(a,p.en+(k==='sl'?-1:1)*p.d*(k==='sl'?B.sl:B.tp)*a.tick);tDrag={k:k==='sl'?'dragSL':'dragTP',id:p.id};req();return}if(hit.k==='cxl'){S.ord=S.ord.filter(o=>o.id!==hit.id);toast('Ordem cancelada.','i')}save();req();return}
+  const onGrip=tHits.some(h=>h.k.startsWith('drag')&&h.w<30&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h);const hit=tHits.find(h=>h.k==='rmInd'&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h)||!tHide.pos&&tHits.find(h=>!(onGrip&&h.k==='plus')&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h&&!h.k.startsWith('drag'));
+  if(hit){const p=S.pos.find(x=>x.id===hit.id);if(hit.k==='close'&&p){closePos(p,'Manual');save()}if(hit.k==='rmsl'&&p){p.sl=null;toast('Stop-loss removido: esta posição já não tem limite de perda.','w')}if(hit.k==='rmtp'&&p){p.tp=null;toast('Take-profit removido.','i')}if(hit.k==='rmInd'){indToggle(hit.id,false);return}if(hit.k==='plus'){tPlusMenu(e,hit.p);return}if(hit.k==='rev'){tAction('rev',a);return}if((hit.k==='addSL'||hit.k==='addTP')&&p){const B=TB(),k=hit.k==='addSL'?'sl':'tp';const cur=p.d>0?bid(a):ask(a),base=k==='sl'?(p.d>0?Math.min(p.en,cur):Math.max(p.en,cur)):(p.d>0?Math.max(p.en,cur):Math.min(p.en,cur));p[k]=roundT(a,base+(k==='sl'?-1:1)*p.d*(k==='sl'?B.sl:B.tp)*a.tick);tDrag={k:k==='sl'?'dragSL':'dragTP',id:p.id};req();return}if(hit.k==='cxl'){S.ord=S.ord.filter(o=>o.id!==hit.id);toast('Ordem cancelada.','i')}save();req();return}
   const hh=tHitH(q);if(hh&&tTool!=='eraser'){tSnap(a);tDrag={k:'h',set:hh.G.hs[hh.i].set};return}
   const dh=!tHide.pos&&tHits.find(h=>h.k.startsWith('drag')&&q.y>=h.y&&q.y<=h.y+h.h);
   const G=tHitD(q);
@@ -2233,7 +2233,7 @@ tcv.addEventListener('pointermove',e=>{const q=tPt(e);if(!q)return;tHover=q;cons
   if(tDrag){if(tDrag.k==='pan')S.tpan=Math.max(0,tDrag.p0+Math.round((q.x-tDrag.x)/TG.cw));
     else if(tDrag.k==='h')tDrag.set(q);
     else if(tDrag.k==='mv'){const dt=q.t-tDrag.q0.t,dp=q.p-tDrag.q0.p,o=tDrag.orig,d=tDrag.d;d.pts=o.pts.map(x=>({t:x.t+dt,p:roundT(a,x.p+dp)}));if(o.sl!=null){d.sl=roundT(a,o.sl+dp);d.tp=roundT(a,o.tp+dp)}}
-    else{tDrag.p=q.p;if(tDrag.k==='dragSL'||tDrag.k==='dragTP'){const p=S.pos.find(x=>x.id===tDrag.id);if(p)p[tDrag.k==='dragSL'?'sl':'tp']=q.p}if(tDrag.k==='dragO'){const o=S.ord.find(x=>x.id===tDrag.id);if(o){const sh=q.p-o.l;o.l=q.p;if(o.sl)o.sl=roundT(a,o.sl+sh);if(o.tp)o.tp=roundT(a,o.tp+sh)}}}}
+    else tDrag.p=roundT(a,q.p);}
   else if(isCur(tTool)){const onH=tHitH(q),onD=tHitD(q),dh=!tHide.pos&&tHits.find(h=>h.k.startsWith('drag')&&q.y>=h.y&&q.y<=h.y+h.h);tcv.style.cursor=tTool==='eraser'?(onD?'pointer':'not-allowed'):onH?'move':onD?'pointer':dh?'ns-resize':tTool==='arrow'?'default':tTool==='dot'?'none':'crosshair'}
   else tcv.style.cursor='crosshair';
   req()});
@@ -2242,9 +2242,10 @@ tcv.addEventListener('pointerup',e=>{const a=TG&&TG.a;const q=tPt(e);
   if(tZoom){const i0=Math.min(tZoom.x0,tZoom.x1),i1=Math.max(tZoom.x0,tZoom.x1);if(i1-i0>8){const all=candles(a),g0=TG.st+Math.floor(i0/TG.cw),g1=TG.st+Math.floor(i1/TG.cw);S.tz=Math.max(20,g1-g0+1);S.tpan=Math.max(0,all.length-1-g1)}tZoom=null;if(!tKeep)setTool(tCur);req()}
   if(tNew){if(tNew.free){tFinish();return}if(TD[tNew.d.k][1]===2&&tNew.placed===1&&q&&Math.hypot(q.x-tNew.x,q.y-tNew.y)>6){tNew.d.pts[1]={t:q.t,p:q.p};tFinish();return}req()}
   if(!tDrag)return;
-  if(tDrag.k==='dragSL'||tDrag.k==='dragTP'){const p=S.pos.find(x=>x.id===tDrag.id);if(p){const k=tDrag.k==='dragSL'?'sl':'tp',v=p[k],cur=p.d>0?bid(a):ask(a),bad=k==='sl'?(p.d>0?v>=cur:v<=cur):(p.d>0?v<=cur:v>=cur);
-    if(bad){closePos(p,k==='sl'?'Stop':'TP');toast(k==='sl'?'Arrastaste o stop para lá do preço: a posição foi fechada.':'Arrastaste o alvo para lá do preço: lucro realizado.','i')}else toast(`${k==='sl'?'Stop-loss':'Take-profit'} movido para ${fp(a,v)}.`,'i');save()}}
-  if(tDrag.k==='dragO'){toast('Ordem movida.','i');save()}
+  if(tDrag.k==='dragSL'||tDrag.k==='dragTP'){const p=S.pos.find(x=>x.id===tDrag.id);if(p&&tDrag.p!=null){const k=tDrag.k==='dragSL'?'sl':'tp',v=tDrag.p,cur=p.d>0?bid(a):ask(a),bad=k==='sl'?(p.d>0?v>=cur:v<=cur):(p.d>0?v<=cur:v>=cur);
+    if(bad){toast(k==='sl'?`O stop de um ${p.d>0?'long':'short'} tem de ficar ${p.d>0?'abaixo':'acima'} do preço atual (${fp(a,cur)}). Ficou onde estava${p.sl?' ('+fp(a,p.sl)+')':''}.`:`O alvo de um ${p.d>0?'long':'short'} tem de ficar ${p.d>0?'acima':'abaixo'} do preço atual (${fp(a,cur)}). Ficou onde estava${p.tp?' ('+fp(a,p.tp)+')':''}.`,'w')}
+    else{p[k]=v;const r=(v-p.en)*p.d*p.q*a.mult;toast(`${k==='sl'?'Stop-loss':'Take-profit'} em ${fp(a,v)} (${r>=0?'+':'−'}${money(Math.abs(r))} se for atingido).`,'i')}save()}}
+  if(tDrag.k==='dragO'){const o=S.ord.find(x=>x.id===tDrag.id);if(o&&tDrag.p!=null&&tDrag.p!==o.l){const sh=tDrag.p-o.l,mk=o.d>0?ask(a):bid(a),st=o.d>0?tDrag.p>mk:tDrag.p<mk;o.l=tDrag.p;if(o.sl)o.sl=roundT(a,o.sl+sh);if(o.tp)o.tp=roundT(a,o.tp+sh);const ch=st!==!!o.st;o.st=st;toast(`Ordem movida para ${fp(a,o.l)}${ch?(st?' — passou a ordem stop (executa quando o preço lá chegar)':' — passou a ordem limite'):''}.`,'i');save()}}
   if(tDrag.k==='h'||tDrag.k==='mv'){save();tFT()}
   tDrag=null;req()});
 tcv.addEventListener('pointerleave',()=>{tHover=null;req()});
@@ -2360,9 +2361,9 @@ function drawTerm(a){const w=tcv.clientWidth,h=tcv.clientHeight;if(!w||!h)return
   const grp=(xr,y,segs,col,dash)=>{c.font='600 12.5px Inter,system-ui';const ws=segs.map(s=>Math.max(s.min||0,c.measureText(s.t).width+16)),tot=ws.reduce((s,v)=>s+v,0),x0=xr-tot,H=22,yt=y-H/2;
     RR(x0,yt,tot,H,5);c.fillStyle='#0b0c0f';c.fill();let xx=x0;segs.forEach((s,i)=>{if(s.bg){c.save();RR(x0,yt,tot,H,5);c.clip();c.fillStyle=s.bg;c.fillRect(xx,yt,ws[i],H);c.restore()}c.fillStyle=s.fg||col;c.textAlign='center';c.fillText(s.t,xx+ws[i]/2,y+4.5);c.textAlign='left';if(i){c.strokeStyle=col;c.beginPath();c.moveTo(Math.round(xx)+.5,yt);c.lineTo(Math.round(xx)+.5,yt+H);c.stroke()}if(s.act)tHits.push({x:xx,y:yt,w:ws[i],h:H,...s.act});xx+=ws[i]});
     c.strokeStyle=col;c.lineWidth=1.2;if(dash)c.setLineDash([3,2.5]);RR(x0+.5,yt+.5,tot-1,H-1,5);c.stroke();c.setLineDash([]);c.lineWidth=1;c.font='11px Inter,system-ui';return x0};
-  const usd=v=>`${v>=0?'+':'−'}${Math.abs(v).toFixed(2)} USD`,RX=W0-34,CX=W0-17;
-  for(const o of tHide.pos?[]:S.ord.filter(o=>o.a===a.id)){const col=o.d>0?'#2962ff':'#f23645',y=hl(o.l,col,[6,4]);grp(RX,y,[{t:`${o.d>0?'BUY':'SELL'} ${o.st?'STP':'LMT'}`,fg:col},{t:String(o.q),fg:'#fff',bg:col,min:28},{t:'×',fg:col,act:{k:'cxl',id:o.id},min:26}],col);tHits.push({x:0,y:y-5,w:W0,h:10,k:'dragO',id:o.id})}
-  for(const p of tHide.pos?[]:S.pos.filter(p=>p.a===a.id)){const u=upnl(p),EC='#2962ff',ye=Math.round(Y(p.en))+.5;
+  const usd=v=>`${v>=0?'+':'−'}${Math.abs(v).toFixed(2)} USD`,RX=W0-58,CX=W0-42;
+  for(const o0 of tHide.pos?[]:S.ord.filter(o=>o.a===a.id)){const o=tDrag&&tDrag.k==='dragO'&&tDrag.id===o0.id&&tDrag.p!=null?{...o0,l:tDrag.p}:o0,col=o.d>0?'#2962ff':'#f23645',y=hl(o.l,col,[6,4]);grp(RX,y,[{t:`${o.d>0?'BUY':'SELL'} ${o.st?'STP':'LMT'}`,fg:col},{t:String(o.q),fg:'#fff',bg:col,min:28},{t:'×',fg:col,act:{k:'cxl',id:o.id},min:26}],col);tHits.push({x:0,y:y-5,w:W0,h:10,k:'dragO',id:o.id})}
+  for(const p0 of tHide.pos?[]:S.pos.filter(p=>p.a===a.id)){const p=tDrag&&tDrag.id===p0.id&&tDrag.p!=null&&(tDrag.k==='dragSL'||tDrag.k==='dragTP')?{...p0,[tDrag.k==='dragSL'?'sl':'tp']:tDrag.p}:p0,u=upnl(p0),EC='#2962ff',ye=Math.round(Y(p.en))+.5;
     hl(p.en,EC);if(p.sl)hl(p.sl,'#f23645');if(p.tp)hl(p.tp,'#089981');
     for(const [v,kind] of [[p.sl,'dragSL'],[p.tp,'dragTP']]){if(!v)continue;const y=Math.round(Y(v))+.5;tHits.push({x:0,y:y-5,w:W0,h:10,k:kind,id:p.id});c.strokeStyle=EC;c.lineWidth=1.3;c.beginPath();c.moveTo(CX,ye);c.lineTo(CX,y);c.stroke();c.lineWidth=1.5;c.beginPath();c.arc(CX,y,4,0,7);c.fillStyle='#0b0c0f';c.fill();c.strokeStyle=EC;c.stroke();c.lineWidth=1;tHits.push({x:CX-8,y:y-8,w:16,h:16,k:kind,id:p.id})}
     let x0=grp(RX,ye,[{t:String(p.q),fg:'#fff',bg:EC,min:28},{t:usd(u),fg:u>=0?'#26a69a':'#f23645'},{t:'×',fg:EC,act:{k:'close',id:p.id},min:26}],EC);
