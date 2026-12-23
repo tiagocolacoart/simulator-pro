@@ -272,6 +272,9 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 #term.layWide .tBody{grid-template-columns:54px minmax(0,1fr)!important}#term.layWide .tSide{display:none}
 #term.layLeft .tSide{order:-1;border-left:0;border-right:1px solid var(--tl)}#term.layLeft .tBody{grid-template-columns:300px 54px minmax(0,1fr)!important}
 @media(max-width:900px){#term.layLeft .tBody,#term.layWide .tBody{grid-template-columns:minmax(0,1fr)!important}#term.layLeft .tSide{order:0}}
+.tLive{font-weight:700;font-size:12px!important;letter-spacing:.04em;border:1px solid #2e3038!important}.tLive i{width:8px;height:8px;border-radius:50%;background:#787b86;display:inline-block}
+.tLive.on{color:#26a69a!important;border-color:#1b5e57!important}.tLive.on i{background:#26a69a;box-shadow:0 0 0 3px rgba(38,166,154,.25);animation:lvP 1.6s infinite}.tLive.sim{color:#ff9800!important}.tLive.sim i{background:#ff9800}.tLive.conn i{background:#2962ff;animation:lvP .8s infinite}
+@keyframes lvP{50%{opacity:.35}}.lvB{font-size:11px;color:#26a69a;font-weight:600;margin-left:6px}.lvT{font-style:normal;color:#26a69a;font-weight:700}
 #tOrder .tk{padding:0}#tOrder #ticket{background:transparent}
 @media(max-width:900px){#term{height:auto;min-height:100vh;grid-template-rows:auto auto}.tTop{height:44px}.tBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}.tTools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--tl)}.tTools .sep{width:1px;height:auto;margin:2px 4px}.tMain{grid-template-rows:38px 380px 30px}.tSide{border-left:0;border-top:1px solid var(--tl);grid-template-rows:40px auto auto}#tdL{max-height:420px}#tIndMenu{left:8px;top:80px}}
 </style>
@@ -309,7 +312,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
         <button id="tUndo" type="button" class="tbb" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="tRedo" type="button" class="tbb" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
         <span class="tsp"></span>
         
-        <span style="color:var(--tm);font-size:12px">Sim</span><button data-tsp="0" type="button">Pausa</button><button data-tsp="1" type="button">1×</button><button data-tsp="4" type="button">4×</button><button data-tsp="16" type="button">16×</button>
+        <button id="tLive" type="button" class="tbb tLive off"><i></i>SIM</button><span style="color:var(--tm);font-size:12px">Sim</span><button data-tsp="0" type="button">Pausa</button><button data-tsp="1" type="button">1×</button><button data-tsp="4" type="button">4×</button><button data-tsp="16" type="button">16×</button>
       </div>
       <div class="tChart" id="tChartW"><canvas id="tcv" aria-label="Gráfico de velas com as tuas posições"></canvas><div id="tFt" hidden role="toolbar" aria-label="Opções do desenho selecionado"></div><div id="tIndMenu" hidden></div></div>
       <div class="tFoot"><button data-rg="30" type="button">5y</button><button data-rg="250" type="button">1y</button><button data-rg="160" type="button">6m</button><button data-rg="110" type="button">3m</button><button data-rg="70" type="button">1m</button><button data-rg="45" type="button">5d</button><button data-rg="25" type="button">1d</button><span class="tsp"></span><span id="tClock"></span><span>· ETH</span><button id="tPct" type="button">%</button><button id="tLogSc" type="button">log</button><button id="tAutoSc" type="button" class="on">auto</button></div>
@@ -853,7 +856,9 @@ const A=[
  {id:'NQ',n:'E-mini Nasdaq-100',mk:'fut',e:'NDX',p0:27826.75,mult:20,tick:.25,mg:.08,cm:2.5,dm:1500,cc:'H27'},
  {id:'MGC',n:'Micro Ouro (10 oz)',mk:'fut',e:'GOLD',p0:3654.5,mult:10,tick:.1,mg:.09,cm:.85,dm:100,cc:'G27'},
  {id:'GC',n:'Ouro (100 oz)',mk:'fut',e:'GOLD',p0:3654.5,mult:100,tick:.1,mg:.09,cm:2.5,dm:1000,cc:'G27'},
- {id:'BZ',n:'Petróleo Brent (1000 barris)',mk:'fut',e:'BRENT',p0:90.02,mult:1000,tick:.01,mg:.12,cm:2.5,dm:1500,cc:''}];
+ {id:'BZ',n:'Petróleo Brent (1000 barris)',mk:'fut',e:'BRENT',p0:90.02,mult:1000,tick:.01,mg:.12,cm:2.5,dm:1500,cc:''},
+ {id:'MBT',n:'Micro Bitcoin (0,1 BTC)',mk:'fut',e:'BTC',p0:46522,mult:.1,tick:5,mg:.3,cm:2.5,dm:500,cc:'F27',live:'BTCUSDT'},
+ {id:'MET',n:'Micro Ether (0,1 ETH)',mk:'fut',e:'ETH',p0:1556,mult:.1,tick:.5,mg:.3,cm:.5,dm:100,cc:'F27',live:'ETHUSDT'}];
 const AM=Object.fromEntries(A.map(a=>[a.id,a]));
 const MKN={stock:'Ações e ETF',crypto:'Crypto (spot)',fut:'Futuros'};
 
@@ -997,14 +1002,15 @@ function propPayInfo(){const P=S.prop,z=PZ[P.size];if(!P||P.phase!=='funded')ret
 function propPayout(){const P=S.prop,i=propPayInfo();if(!i||!i.ok)return toast('Ainda não cumpres as condições de levantamento (vê o painel).','w');
   S.cash-=i.amt;P.payouts.push({amt:+i.amt.toFixed(2),you:+(i.amt*.9).toFixed(2),day:curDay()});P.cycStart=curDay();P.locked=true;P.thr=P.start+100;P.dayStart=equity();P.peak=Math.max(P.start,equity());
   modal('Levantamento aprovado',`<p>Pediste ${money(i.amt)}. Recebes <b>${money(i.amt*.9)}</b> (90%).</p><p>O limite de liquidação passa para ${money(P.thr)} (bloqueado). ${P.payouts.length>=5?'Fizeste 5 levantamentos: numa prop firm real a conta entra agora em revisão para passar a conta real.':''}</p>`,[['OK','btn',()=>{}]]);save();req()}
-function curDay(){const e=E.SPX;return fmtDay.format((e&&e.cur?e.cur.t:Date.now())+3600000)}
+function clkEng(){const f=isProp()&&AM[S.sel.fut];return f&&E[f.e]&&E[f.e].real?E[f.e]:E.SPX}
+function curDay(){const e=clkEng();return fmtDay.format((e&&e.cur?e.cur.t:Date.now())+3600000)}
 function dayPnl(){let s=0;for(const h of S.hist){if(h.day&&h.day<S.day)break;if(h.mk==='fut'&&h.day===S.day)s+=h.net}for(const p of S.pos)if(AM[p.a].mk==='fut')s+=upnl(p);return s}
 function dayTick(){const d=curDay();if(!S.day){S.day=d;if(isProp())S.prop.dayStart=equity();return}if(d===S.day)return;
   if(isProp()){for(const p of S.pos.filter(x=>AM[x.a].mk==='fut'))closePos(p,'Fecho de sessão');propEOD(S.day)}
   const tr=S.hist.filter(h=>h.mk==='fut'&&h.day===S.day).length;if(tr>0&&!S.dayHit)S.f.clean=(S.f.clean||0)+1;
   if(S.mm==='day'){const fo=S.pos.filter(p=>AM[p.a].mk==='fut');if(fo.length){for(const p of fo)closePos(p,'Fim da sessão');coach('Fim do dia de negociação: com margem intradiária a corretora fecha as posições (ou exige a margem completa). As tuas posições de futuros foram fechadas.','w')}}
   S.day=d;S.dayHit=false;if(tr>0&&S.view==='fut')toast('Nova sessão de futuros: o limite de perda diária recomeça.','i')}
-function inFlatWin(){const e=E.SPX;if(!e||!e.cur||S.tf==='1D')return false;const h=lisH(e.cur.t);return h>=21.75&&h<23}
+function inFlatWin(){const e=clkEng();if(!e||!e.cur||S.tf==='1D')return false;const h=lisH(e.cur.t);return h>=21.75&&h<23}
 function propFlat(){if(!isProp()||!inFlatWin())return;const fo=S.pos.filter(x=>AM[x.a].mk==='fut');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');if(fo.length){for(const p of fo)closePos(p,'Fecho 21:45');coach('21:45 em Lisboa (16:45 em Nova Iorque): as regras da avaliação obrigam a fechar tudo. As posições foram fechadas. Reabre às 23:00.','w')}}
 function evTick(){if(!S.ev||S.candles>=S.ev.at+3){const p=EVS[Math.floor(Math.random()*EVS.length)];S.ev={n:p[0],eng:p[1],at:S.candles+60+Math.floor(Math.random()*80),j:{},dir:Math.random()<.5?-1:1}}
   const v=S.ev,dt=v.at-S.candles;
@@ -1279,7 +1285,7 @@ const MISS=[
 const LVN=['','Aprendiz','Operador','Trader','Profissional','Graduado'];
 const FLVN=['','Fundamentos','Disciplina','Consistência','Graduado em futuros','Graduado em futuros'];
 const FLVU={2:'Agora a disciplina: notícias, shorts e o limite de perda diária.',3:'Fase final: consistência em muitas operações, só com micros.',4:'Terminaste o trilho de futuros. Antes de dinheiro real: mantém a expectativa positiva mais 30 operações e começa com 1 micro.'};
-const isMicro=id=>['MES','MNQ','MGC'].includes(id);
+const isMicro=id=>['MES','MNQ','MGC','MBT','MET'].includes(id);
 const futH=()=>S.hist.filter(h=>h.mk==='fut');
 const fqPassed=()=>{try{return localStorage.getItem('simpro-fq')==='1'}catch(e){return false}};
 const FMISS=[
@@ -1375,8 +1381,9 @@ async function liveStart(){if(!S.live)return;const gen=++liveGen;liveSt='conn';w
   try{const res=await Promise.all(Object.keys(BIN).map(k=>getJSON(`/api/v3/klines?symbol=${BIN[k]}&interval=${BTF[S.tf]}&limit=500`)));
     if(gen!==liveGen||!S.live)return;
     Object.keys(BIN).forEach((k,i)=>{const a=engAsset(k),rows=res[i];if(!Array.isArray(rows)||rows.length<30)throw new Error('dados');const e=E[k];e.c=rows.slice(0,-1).map(r=>kl(r,a.p0));e.cur=kl(rows[rows.length-1],a.p0);e.L=e.cur.c;e.real=true;e.ver=++EV});
-    netOK=true;liveSt='on';wlKey='';readKey='';S.pan=0;openWS(gen);toast('Crypto ao vivo: preços reais da Binance.','g');req()}
+    netOK=true;liveSt='on';wlKey='';readKey='';S.pan=0;S.tpan=0;if(isProp()&&!S.tLiveSel){S.tLiveSel=1;S.sel.fut='MBT';tDC=null;if(typeof tBarUI==='function')tBarUI()}openWS(gen);toast(isProp()?'Terminal ao vivo: MBT e MET com preços e livro de ordens reais (Binance).':'Crypto ao vivo: preços reais da Binance.','g');req()}
   catch(err){if(gen!==liveGen)return;netOK=false;liveSt='off';S.live=false;for(const k in BIN)if(E[k])E[k].real=false;wlKey='';
+    if(isProp()){tLiveFail=true;toast(location.protocol==='file:'?'Não consegui ligar aos dados reais. Verifica a internet e toca em SIM na barra do gráfico para tentar de novo.':'Aqui dentro do claude.ai os dados reais estão bloqueados pela página. Abre o link do GitHub ou a app no telemóvel para veres o MBT e o MET ao vivo.','w');req();save();return}
     toast(true?'Não consegui ligar à Binance. Verifica a ligação à internet e tenta de novo.':'Não consegui ligar à Binance. Verifica a ligação à internet e tenta de novo.','w');req();save()}}
 function openWS(gen){try{ws&&ws.close()}catch(e){}
   const st=Object.values(BIN).map(x=>x.toLowerCase()+'@kline_'+BTF[S.tf]).join('/');
@@ -1685,6 +1692,21 @@ $('ladder').addEventListener('click',e=>{const cell=e.target.closest('.lb,.ls');
   const closing=oppQty(a,d)>0,{sl,tp}=domAtm(a,d,p);S.ord.push({id:S.nid++,a:a.id,d,q,l:p,sl:closing?null:sl,tp:closing?null:tp,ipde:false});toast(`Ordem limite de ${d>0?'compra':'venda'}: ${q} ${a.id} a ${fp(a,p)}.`,'i');save();render()});
 
 // ---------- terminal pro (avaliação prop) ----------
+// ---------- terminal ao vivo (Binance) ----------
+let tLiveTried=false,tLiveFail=false,BOOK={};
+const fmtBQ=q=>q>=100?Math.round(q).toString():q>=1?q.toFixed(1).replace('.',','):'<1';
+function tBook(a){const B=a.live&&E[a.e]&&E[a.e].real&&BOOK[a.live];if(!B||Date.now()-B.t>6000)return null;if(B.ag&&B.ag.id===a.id)return B.ag;const b=new Map(),k=new Map();
+  for(const [p,q] of B.bids){const x=roundT(a,Math.floor(+p/a.tick+1e-9)*a.tick);b.set(x,(b.get(x)||0)+ +q)}for(const [p,q] of B.asks){const x=roundT(a,Math.ceil(+p/a.tick-1e-9)*a.tick);k.set(x,(k.get(x)||0)+ +q)}B.ag={id:a.id,b,a:k};return B.ag}
+async function tDepth(){const a=AM[S.sel.fut];if(!termOn()||liveSt!=='on'||!a||!a.live||!E[a.e].real||document.visibilityState==='hidden')return;try{const d=await getJSON(`/api/v3/depth?symbol=${a.live}&limit=1000`);if(d&&d.bids){BOOK[a.live]={bids:d.bids,asks:d.asks,t:Date.now()};req()}}catch(e){}}
+setInterval(tDepth,1500);
+function tLiveEnsure(){if(!termOn())return;if(!S.live&&!tLiveTried){tLiveTried=true;S.live=true;liveStart()}else if(S.live&&liveSt==='off'){liveStart()}}
+function tLiveUI(a){const el=$('tLive');if(!el)return;const real=E[a.e]&&E[a.e].real;let h,c,tt;
+  if(liveSt==='conn'){h='<i></i>A ligar…';c='conn';tt='A ligar aos dados reais da Binance'}
+  else if(real){h='<i></i>LIVE';c='on';tt=`Preço real ${a.live} (Binance), em tempo real. O ${a.id} da CME negocia com um pequeno prémio sobre este preço.`}
+  else if(liveSt==='on'){h='<i></i>SIM';c='sim';tt=`${a.id} é simulado: os dados em tempo real da CME são pagos. Para live escolhe MBT ou MET.`}
+  else{h='<i></i>SIM';c='off';tt=tLiveFail?'Sem dados reais nesta versão. Toca para tentar ligar.':'Toca para ligar os dados reais (MBT e MET).'}
+  if(el._h!==h+c){el.innerHTML=h;el.className='tbb tLive '+c;el._h=h+c}el.title=tt;el.setAttribute('aria-label',tt)}
+
 function setTF(tf){if(tf===S.tf)return;for(const k in ENG)S.L[k]=E[k].L;S.tf=tf;buildHist();S.pan=0;tvKey='';if(S.live)liveStart();req();save()}
 const termOn=()=>isProp()&&S.view==='fut';
 let tTab='dom',tTool='cross',tHits=[],tDrag=null,tHover=null,tUndo=[],tRedo=[],tMagnet=false,tLog=false,tDC=null,tDSym='',tDPS='';
@@ -1977,12 +1999,13 @@ function tSettings(d){const a=AM[S.sel.fut],pos=d.k==='long'||d.k==='short';
 const CTI={candle:['Velas','<path d="M8 3v3M8 17v4M16 3v5M16 16v5"/><rect x="5.5" y="6" width="5" height="11" rx="1"/><rect x="13.5" y="8" width="5" height="8" rx="1"/>'],ha:['Heikin Ashi','<path d="M8 3v4M8 16v5M16 3v5M16 16v5"/><rect x="5.5" y="7" width="5" height="9" rx="1" fill="currentColor"/><rect x="13.5" y="8" width="5" height="8" rx="1"/>'],bar:['Barras','<path d="M8 4v16M5 8h3M8 15h3M16 4v16M13 7h3M16 17h3"/>'],line:['Linha','<path d="M3 17l5-6 4 3 4-7 5 4"/>'],area:['Área','<path d="M3 17l5-6 4 3 4-7 5 4v8H3z" fill="currentColor" fill-opacity=".2"/><path d="M3 17l5-6 4 3 4-7 5 4"/>']};
 function tBarUI(){const a=AM[S.sel.fut];setH($('tSymTx'),a.id);setH($('tTfTx'),S.tf);setH($('tCtBtn'),SV(CTI[S.ct||'candle']?CTI[S.ct||'candle'][1]:CTI.candle[1]));$('tCtBtn').title='Tipo de gráfico: '+(CTI[S.ct]||CTI.candle)[0];$('tCmpBtn').classList.toggle('on',!!(S.cmp&&S.cmp.length))}
 function tLayout(){const t=$('term');t.classList.toggle('layWide',S.tlay==='wide');t.classList.toggle('layLeft',S.tlay==='left');req()}
-function symList(q){q=(q||'').toUpperCase();return A.filter(a=>a.mk==='fut'&&(!q||a.id.includes(q)||a.n.toUpperCase().includes(q))).map(a=>`<button type="button" data-sym="${a.id}" class="${a.id===S.sel.fut?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span><kbd>CME</kbd></button>`).join('')||'<p class="ddE">Sem resultados.</p>'}
+function symList(q){q=(q||'').toUpperCase();return A.filter(a=>a.mk==='fut'&&(!q||a.id.includes(q)||a.n.toUpperCase().includes(q))).map(a=>`<button type="button" data-sym="${a.id}" class="${a.id===S.sel.fut?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span><kbd>${a.live?'<em class="lvT">LIVE</em>':'SIM'}</kbd></button>`).join('')||'<p class="ddE">Sem resultados.</p>'}
 $('tSymBtn').addEventListener('click',e=>{openDd('sym',e.currentTarget,'<h5>PESQUISAR SÍMBOLO</h5><div class="ddQ"><input id="tSymQ" type="search" placeholder="MNQ, ES, Gold..." aria-label="Pesquisar contrato"></div><div id="tSymL">'+symList('')+'</div>')});
 $('tDd').addEventListener('keyup',e=>{if(e.target.id==='tSymQ'){$('tSymL').innerHTML=symList(e.target.value);if(e.key==='Enter'){const f=$('tSymL').querySelector('[data-sym]');if(f)f.click()}}});
 $('tCmpBtn').addEventListener('click',e=>{const C=S.cmp||[];openDd('cmp',e.currentTarget,'<h5>COMPARAR SÍMBOLO</h5>'+A.filter(a=>a.mk==='fut'&&a.id!==S.sel.fut).map(a=>`<button type="button" data-cmp="${a.id}" class="${C.includes(a.id)?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span>${C.includes(a.id)?'<kbd>✓</kbd>':''}</button>`).join('')+(C.length?'<button type="button" data-cmp="">Remover todas as comparações</button>':''))});
 $('tTfBtn').addEventListener('click',e=>openDd('tf',e.currentTarget,'<h5>MINUTES</h5>'+['1m','15m'].map(t=>`<button type="button" data-tf="${t}" class="${S.tf===t?'on':''}">${t==='1m'?'1 minute':'15 minutes'}</button>`).join('')+'<h5>HOURS</h5><button type="button" data-tf="1h" class="'+(S.tf==='1h'?'on':'')+'">1 hour</button><h5>DAYS</h5><button type="button" data-tf="1D" class="'+(S.tf==='1D'?'on':'')+'">1 day</button>'));
 $('tCtBtn').addEventListener('click',e=>openDd('ct',e.currentTarget,'<h5>CHART TYPE</h5>'+Object.entries(CTI).map(([k,v])=>`<button type="button" data-ct="${k}" class="${(S.ct||'candle')===k?'on':''}">${SV(v[1])}<span>${v[0]}</span></button>`).join('')));
+$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
 $('tLayBtn').addEventListener('click',e=>openDd('lay',e.currentTarget,'<h5>LAYOUT</h5>'+[['std','Gráfico + painel à direita'],['left','Gráfico + painel à esquerda'],['wide','Só o gráfico (painel escondido)']].map(([k,n])=>`<button type="button" data-lay="${k}" class="${(S.tlay||'std')===k?'on':''}"><span>${n}</span></button>`).join('')));
 
 function tDel(d){const a=AM[S.sel.fut],D=drw(a),i=D.indexOf(d);if(i<0)return;tSnap(a);D.splice(i,1);if(tSel===d.id)tSel=null;tFT();save();req()}
@@ -2051,7 +2074,7 @@ document.addEventListener('keydown',e=>{if(!termOn()||e.target.closest('input,te
 
 function termView(){const on=termOn();$('term').hidden=!on;document.body.classList.toggle('termOn',on);
   const tk=$('ticket');if(on&&tTab==='order'){if(tk.parentElement!==$('tOrder'))$('tOrder').appendChild(tk)}else if(tk.parentElement!==$('trade'))$('trade').insertBefore(tk,$('trade').querySelector('section.bot'));
-  if(on){const fut=A.filter(a=>a.mk==='fut');tBarUI();tLayout();$('tLots').textContent=lots();tRO.observe($('tChartW'))}}
+  if(on){const fut=A.filter(a=>a.mk==='fut');tBarUI();tLayout();tLiveEnsure();$('tLots').textContent=lots();tRO.observe($('tChartW'))}}
 function setTTab(t){tTab=t;document.querySelectorAll('.tTabs [data-tt]').forEach(b=>b.classList.toggle('on',b.dataset.tt===t));$('tScalp').hidden=t!=='scalp';$('tDom').hidden=t!=='dom';$('tOrder').hidden=t!=='order';termView();req()}
 function acctId(){const P=S.prop;return `SIM${P.size/1000}K-${P.phase==='funded'?'FUND':'EVAL'}-${String((P.resets||0)+1).padStart(3,'0')}`}
 function renderTerm(a){const P=S.prop,eq=equity(),u=S.pos.reduce((s,p)=>s+(AM[p.a].mk==='fut'?upnl(p):0),0),bal=eq-u,rp=dayPnl()-u,z=PZ[P.size];
@@ -2059,7 +2082,7 @@ function renderTerm(a){const P=S.prop,eq=equity(),u=S.pos.reduce((s,p)=>s+(AM[p.
   setH($('tRule'),P.phase==='failed'?'<b class="dn">Conta violada</b>':`MLL ${money(P.thr).replace('US$ ','$')} · ${P.phase==='eval'?`alvo ${Math.max(0,(eq-P.start)/z.t*100).toFixed(0)}%`:'financiada'}${S.dll?` · DLL ${money(Math.min(0,dayPnl())).replace('US$ ','$')}/−$${S.dll}`:''}${S.dayHit?' · <b class="dn">bloqueado hoje</b>':''}`);
   document.querySelectorAll('.tBar [data-tsp]').forEach(b=>b.classList.toggle('on',+b.dataset.tsp===S.sp));tToolsUI();
   document.querySelectorAll('.tFoot [data-rg]').forEach(b=>b.classList.toggle('on',+b.dataset.rg===S.tz));$('tLogSc').classList.toggle('on',tLog);
-  const t=E[a.e].cur.t;$('tClock').textContent=`${fmtLis.format(t)} Lisboa (sim.)`;
+  const t=E[a.e].cur.t;$('tClock').textContent=E[a.e].real?`${fmtLis.format(Date.now())} Lisboa · tempo real`:`${fmtLis.format(t)} Lisboa (sim.)`;tLiveUI(a);
   const net=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+p.q*p.d,0),pu=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+upnl(p),0);
   const pl=net?`<b class="${net>0?'up':'dn'}">${net>0?'Long':'Short'} ${Math.abs(net)}</b> ${a.id} · <b class="${sg(pu)}">${money(pu).replace('US$ ','$')}</b>`:`Flat · ${a.id}`;setH($('tPosL'),pl);
   if(tTab==='scalp'){setH($('tScB'),fp(a,bid(a)));setH($('tScA'),fp(a,ask(a)));setH($('tScS'),pl)}
@@ -2067,13 +2090,13 @@ function renderTerm(a){const P=S.prop,eq=equity(),u=S.pos.reduce((s,p)=>s+(AM[p.
 // ----- DOM do terminal -----
 const TDN=81;$('tdL').innerHTML=Array.from({length:TDN},(_,i)=>`<div class="tdG tdR" data-i="${i}"><span class="mb" role="button" aria-label="My Bid: comprar a este preço"></span><span class="bd" role="button" aria-label="Bid: comprar a este preço"></span><span class="pr"></span><span class="ak" role="button" aria-label="Ask: vender a este preço"></span><span class="ma" role="button" aria-label="My Ask: vender a este preço"></span><span class="pl"></span><span class="vo"></span></div>`).join('');
 function volAt(a,p){const cs=candles(a).slice(-120);let v=0;for(const c of cs)if(p>=c.l-1e-9&&p<=c.h+1e-9)v+=c.v/Math.max(1,(c.h-c.l)/a.tick+1);return v}
-function renderTDom(a){const t=a.tick,half=Math.floor(TDN/2),last=px(a),b=bid(a),k=ask(a);
+function renderTDom(a){const RB=tBook(a);const t=a.tick,half=Math.floor(TDN/2),last=px(a),b=bid(a),k=ask(a);
   const ps=S.pos.filter(p=>p.a===a.id),psig=ps.map(p=>p.id).join(',');let rec=false;if(tDSym!==a.id||tDC==null||psig!==tDPS||Math.abs(last-tDC)/t>half-8){tDC=roundT(a,last);tDSym=a.id;tDPS=psig;rec=true}
   const net=ps.reduce((s,p)=>s+p.q*p.d,0),avg=ps.length?ps.reduce((s,p)=>s+p.en*p.q,0)/ps.reduce((s,p)=>s+p.q,0):null,os=S.ord.filter(o=>o.a===a.id),sls=ps.map(p=>p.sl).filter(Boolean),tps=ps.map(p=>p.tp).filter(Boolean);
-  setH($('tDomSym'),`CME:${a.id}`);const rows=$('tdL').children;let vmax=1;const vols=[];for(let i=0;i<TDN;i++){const p=roundT(a,tDC+(half-i)*t);const v=volAt(a,p);vols.push(v);if(v>vmax)vmax=v}
+  setH($('tDomSym'),RB?`${a.id} <span class="lvB">● livro real ${a.live}</span>`:`CME:${a.id}`);const rows=$('tdL').children;let vmax=1;const vols=[];for(let i=0;i<TDN;i++){const p=roundT(a,tDC+(half-i)*t);const v=volAt(a,p);vols.push(v);if(v>vmax)vmax=v}
   for(let i=0;i<TDN;i++){const r=rows[i],p=roundT(a,tDC+(half-i)*t),c=r.children;r.dataset.p=p;
     const mb=os.filter(o=>o.d>0&&Math.abs(o.l-p)<t/2).reduce((s,o)=>s+o.q,0),ma=os.filter(o=>o.d<0&&Math.abs(o.l-p)<t/2).reduce((s,o)=>s+o.q,0);
-    c[0].textContent=mb?mb:'';c[4].textContent=ma?ma:'';c[1].textContent=p<=b+1e-9&&p>=b-8*t?sizeAt(p,1):'';c[3].textContent=p>=k-1e-9&&p<=k+8*t?sizeAt(p,2):'';
+    c[0].textContent=mb?mb:'';c[4].textContent=ma?ma:'';if(RB){const qb=RB.b.get(p),qa=RB.a.get(p);c[1].textContent=p<=b+1e-9&&qb?fmtBQ(qb/a.mult):'';c[3].textContent=p>=k-1e-9&&qa?fmtBQ(qa/a.mult):''}else{c[1].textContent=p<=b+1e-9&&p>=b-8*t?sizeAt(p,1):'';c[3].textContent=p>=k-1e-9&&p<=k+8*t?sizeAt(p,2):''}
     let tg='';if(sls.some(v=>Math.abs(v-p)<t/2))tg='<span class="tg" style="background:var(--td)">SL</span>';if(tps.some(v=>Math.abs(v-p)<t/2))tg='<span class="tg" style="background:var(--tu)">TP</span>';
     const h=fp(a,p)+tg;if(c[2]._h!==h){c[2].innerHTML=h;c[2]._h=h}
     if(net){const v=(p-avg)*net*a.mult;c[5].textContent=(v<0?'-':'')+'$'+Math.abs(v).toFixed(0);c[5].className='pl '+(v>=0?'up':'dn')}else{c[5].textContent='';c[5].className='pl'}
@@ -2160,7 +2183,7 @@ function drawTerm(a){const w=tcv.clientWidth,h=tcv.clientHeight;if(!w||!h)return
     if(p.tp){const yt=hl(p.tp,'#26a69a');const r=(p.tp-p.en)*p.d*p.q*a.mult;box(bx,yt,[{t:'TP',bg:'#1d1f27',fg:'#80cbc4'},{t:String(p.q)},{t:`${r>=0?'+':'−'}${Math.abs(r).toFixed(2)} USD`},{t:'✕',act:{k:'rmtp',id:p.id}}],'#26a69a');tHits.push({x:0,y:yt-5,w:w-AX,h:10,k:'dragTP',id:p.id})}}
   // último preço + contagem
   const lc=all[lastI],ly=Y(lc.c),col=lc.c>=lc.o?U:D;c.strokeStyle=col;c.setLineDash([2,3]);c.beginPath();c.moveTo(0,ly);c.lineTo(w-AX,ly);c.stroke();c.setLineDash([]);
-  const secs=Math.max(0,Math.round((TICKS-E[a.e].n)*TF[S.tf]/TICKS)),cd=S.tf==='1D'?'':(secs>=3600?Math.floor(secs/3600)+':':'')+String(Math.floor(secs%3600/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+  const secs=E[a.e].real?Math.max(0,Math.round((E[a.e].cur.t+TF[S.tf]*1000-Date.now())/1000)):Math.max(0,Math.round((TICKS-E[a.e].n)*TF[S.tf]/TICKS)),cd=S.tf==='1D'?'':(secs>=3600?Math.floor(secs/3600)+':':'')+String(Math.floor(secs%3600/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
   c.fillStyle=col;c.fillRect(w-AX,ly-9,AX,cd?32:18);c.fillStyle='#fff';c.font='bold 11px Inter';c.fillText(fp(a,lc.c),w-AX+5,ly+4);c.font='11px Inter';if(cd)c.fillText(cd,w-AX+5,ly+18);
   // legenda
   const hi=tHover&&tHover.i>=0&&tHover.i<n?tHover.i:n-1,hc=vis[hi],gi=st+hi,pc=all[gi-1],chg=pc?hc.c-pc.c:0;
