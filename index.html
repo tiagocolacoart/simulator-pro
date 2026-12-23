@@ -1373,7 +1373,7 @@ $('resetAll').addEventListener('click',()=>modal(S.mode==='free'?'Reiniciar a si
 // ---------- dados reais (Binance) ----------
 const BIN={BTC:'BTCUSDT',ETH:'ETHUSDT',SOL:'SOLUSDT',XRP:'XRPUSDT'},BTF={'1m':'1m','15m':'15m','1h':'1h','1D':'1d'};
 const HOSTS=['https://api.binance.com','https://data-api.binance.vision'];
-let ws=null,liveSt='off',liveGen=0,netOK=null;
+let ws=null,liveSt='off',liveGen=0,netOK=null,wsHost=0;
 async function getJSON(path){let err;for(const h of HOSTS){try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);const r=await fetch(h+path,{signal:ctl.signal});clearTimeout(to);if(r.ok)return await r.json();err=new Error('HTTP '+r.status)}catch(e){err=e}}throw err}
 const engAsset=k=>A.find(a=>a.e===k&&a.mk==='crypto');
 const kl=(r,p0)=>({o:+r[1]/p0,h:+r[2]/p0,l:+r[3]/p0,c:+r[4]/p0,v:+r[5],t:+r[0]});
@@ -1387,12 +1387,12 @@ async function liveStart(){if(!S.live)return;const gen=++liveGen;liveSt='conn';w
     toast(true?'Não consegui ligar à Binance. Verifica a ligação à internet e tenta de novo.':'Não consegui ligar à Binance. Verifica a ligação à internet e tenta de novo.','w');req();save()}}
 function openWS(gen){try{ws&&ws.close()}catch(e){}
   const st=Object.values(BIN).map(x=>x.toLowerCase()+'@kline_'+BTF[S.tf]).join('/');
-  try{ws=new WebSocket('wss://stream.binance.com:9443/stream?streams='+st)}catch(e){return}
+  const WSH=['wss://stream.binance.com:9443','wss://data-stream.binance.vision'];wsHost=(wsHost||0)%WSH.length;let opened=false;try{ws=new WebSocket(WSH[wsHost]+'/stream?streams='+st)}catch(e){return}ws.onopen=()=>{opened=true};
   ws.onmessage=m=>{if(gen!==liveGen)return;let d;try{d=JSON.parse(m.data);d=d.data||d}catch(e){return}if(!d||!d.k)return;
     const k=Object.keys(BIN).find(x=>BIN[x]===d.s);if(!k||!E[k]||!E[k].real)return;const a=engAsset(k),e=E[k],q=d.k,c={o:+q.o/a.p0,h:+q.h/a.p0,l:+q.l/a.p0,c:+q.c/a.p0,v:+q.v,t:+q.t};
     if(!e.cur||c.t===e.cur.t)e.cur=c;else if(c.t>e.cur.t){e.c.push(e.cur);if(e.c.length>1500)e.c.shift();e.cur=c;if(S.cap&&k==='BTC'){S.candles++;S.eqh.push(+equity().toFixed(2))}}
     e.L=c.c;checkTick();req()};
-  ws.onclose=()=>{if(gen===liveGen&&S.live)setTimeout(()=>{if(gen===liveGen&&S.live)openWS(gen)},3000)};ws.onerror=()=>{}}
+  ws.onclose=()=>{if(!opened)wsHost++;if(gen===liveGen&&S.live)setTimeout(()=>{if(gen===liveGen&&S.live)openWS(gen)},3000)};ws.onerror=()=>{}}
 function liveStop(){liveGen++;try{ws&&ws.close()}catch(e){}ws=null;if(liveSt!=='off')wlKey='';liveSt='off';for(const k in BIN)if(E[k])E[k].real=false}
 
 // ---------- gráfico real (TradingView) ----------
@@ -2005,7 +2005,7 @@ $('tDd').addEventListener('keyup',e=>{if(e.target.id==='tSymQ'){$('tSymL').inner
 $('tCmpBtn').addEventListener('click',e=>{const C=S.cmp||[];openDd('cmp',e.currentTarget,'<h5>COMPARAR SÍMBOLO</h5>'+A.filter(a=>a.mk==='fut'&&a.id!==S.sel.fut).map(a=>`<button type="button" data-cmp="${a.id}" class="${C.includes(a.id)?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span>${C.includes(a.id)?'<kbd>✓</kbd>':''}</button>`).join('')+(C.length?'<button type="button" data-cmp="">Remover todas as comparações</button>':''))});
 $('tTfBtn').addEventListener('click',e=>openDd('tf',e.currentTarget,'<h5>MINUTES</h5>'+['1m','15m'].map(t=>`<button type="button" data-tf="${t}" class="${S.tf===t?'on':''}">${t==='1m'?'1 minute':'15 minutes'}</button>`).join('')+'<h5>HOURS</h5><button type="button" data-tf="1h" class="'+(S.tf==='1h'?'on':'')+'">1 hour</button><h5>DAYS</h5><button type="button" data-tf="1D" class="'+(S.tf==='1D'?'on':'')+'">1 day</button>'));
 $('tCtBtn').addEventListener('click',e=>openDd('ct',e.currentTarget,'<h5>CHART TYPE</h5>'+Object.entries(CTI).map(([k,v])=>`<button type="button" data-ct="${k}" class="${(S.ct||'candle')===k?'on':''}">${SV(v[1])}<span>${v[0]}</span></button>`).join('')));
-$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
+$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}if(tLiveFail&&location.protocol!=='file:'&&!/github\.io/.test(location.host)){modal('Ver o gráfico real','<p>Dentro do claude.ai a página não pode ligar-se a dados externos, por isso aqui o gráfico é sempre simulado.</p><p>Na versão do GitHub (e na app instalada no telemóvel) o MBT e o MET ficam ao vivo, com o livro de ordens real.</p><p><a class="btn" href="https://tiagocolacoart.github.io/simulator-pro/" target="_blank" rel="noopener">Abrir a versão live</a></p><p style="color:var(--mut);font-size:13px">O progresso daqui não passa para lá: cada versão guarda o seu no próprio navegador.</p>',[['Tentar ligar aqui','btn2',()=>{tLiveFail=false;S.live=true;liveStart();req()}],['Fechar','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
 $('tLayBtn').addEventListener('click',e=>openDd('lay',e.currentTarget,'<h5>LAYOUT</h5>'+[['std','Gráfico + painel à direita'],['left','Gráfico + painel à esquerda'],['wide','Só o gráfico (painel escondido)']].map(([k,n])=>`<button type="button" data-lay="${k}" class="${(S.tlay||'std')===k?'on':''}"><span>${n}</span></button>`).join('')));
 
 function tDel(d){const a=AM[S.sel.fut],D=drw(a),i=D.indexOf(d);if(i<0)return;tSnap(a);D.splice(i,1);if(tSel===d.id)tSel=null;tFT();save();req()}
