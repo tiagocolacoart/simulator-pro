@@ -49,10 +49,10 @@ nav button.on{background:var(--acs);color:var(--ink)}
 <header>
   <button class="brand" id="toMenu" title="Menu inicial"><i></i>Simulador Pro</button>
   <nav id="nav">
-    <button data-v="stock" class="on">Ações</button>
-    <button data-v="crypto">Crypto</button>
     <button data-v="fut">Futuros</button>
     <button data-v="futschool">Escola de futuros</button>
+    <button data-v="stock" class="on">Ações</button>
+    <button data-v="crypto">Crypto</button>
     <button data-v="wallet">Carteira</button>
     <button data-v="learn">Ler velas</button>
     <button data-v="plan">Plano e regras</button>
@@ -123,15 +123,16 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
     <h1>Aprende a negociar antes de arriscar um euro.</h1>
     <p class="sub">Ações, crypto e futuros com dinheiro fictício, preços de partida reais e um mercado que se mexe como o verdadeiro.</p>
     <div class="mg">
-      <button class="mc hero" data-m="career"><b>Carreira por níveis</b><span>Aprende passo a passo. Começas com ações; Crypto desbloqueia no nível 2 e Futuros no nível 3. Cada missão ensina um hábito profissional.</span><em id="mCar">Novo jogo</em></button>
+      <button class="mc hero" data-m="futures"><b>Treino de futuros</b><span>Só futuros: micros e minis, ticks, margem, limite de perda diária, notícias e sessões com horário de Lisboa. 8 missões, conta própria.</span><em id="mFut">Nova conta</em></button>
+      <button class="mc" data-m="career"><b>Carreira por níveis</b><span>Aprende passo a passo. Começas com ações; Crypto desbloqueia no nível 2 e Futuros no nível 3. Cada missão ensina um hábito profissional.</span><em id="mCar">Novo jogo</em></button>
       <button class="mc" data-m="free"><b>Simulação livre</b><span>Todos os mercados abertos, sem missões. Conta separada para testares estratégias à vontade.</span><em id="mFree">Nova conta</em></button>
-      <button class="mc" data-m="futures"><b>Treino de futuros</b><span>Só futuros: micros e minis, ticks, margem, limite de perda diária, notícias e sessões com horário de Lisboa. 8 missões, conta própria.</span><em id="mFut">Nova conta</em></button>
+      
       <button class="mc" data-m="futschool"><b>Escola de futuros</b><span>Tudo sobre futuros: contratos, margem, ticks, horários, vencimentos, ordens, estratégias, risco, corretoras e impostos.</span><em>14 lições, calculadoras e quiz</em></button>
       <button class="mc" data-m="learn"><b>Aprender a ler velas</b><span>Anatomia da vela, padrões, tendência, suporte e resistência. Com quiz no fim.</span><em>Lição + quiz</em></button>
       <button class="mc" data-m="plan"><b>Plano e regras</b><span>A matemática do risco, calculadoras, as 12 regras e impostos em Portugal.</span><em>Calculadoras</em></button>
     </div>
     <div class="mrow">
-      <button data-m="tut">Ver tutorial</button><button data-m="howto">Aprender a comprar e vender</button>
+      <button data-m="futtut">Tutorial de futuros (passo a passo)</button><button data-m="tut">Ver tutorial</button><button data-m="howto">Aprender a comprar e vender</button>
       <button data-m="reset" class="danger">Apagar todo o progresso</button>
     </div>
     <p class="disc">Simulador educativo. Dinheiro fictício e movimento de preços simulado a partir de cotações reais de dezembro de 2026. Não é aconselhamento financeiro.</p>
@@ -239,6 +240,7 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
   </style>
   <section class="tk" id="ticket">
     <button class="link" id="howBtn" type="button">Como funciona comprar e vender?</button>
+    <button class="link" id="futTutBtn" type="button" hidden>Tutorial de futuros: faz uma compra e um short passo a passo</button>
     <div class="seg"><button class="b on" data-side="buy" id="tB">Comprar</button><button class="s" data-side="sell" id="tS">Vender</button></div>
     <div class="seg2"><button data-ot="mkt" class="on">Mercado</button><button data-ot="lmt">Limite</button></div>
     <div class="ba"><span>Bid <b class="dn" id="tBid">—</b></span><span>Ask <b class="up" id="tAsk">—</b></span></div>
@@ -938,7 +940,7 @@ function setH(el,h){if(el&&el._h!==h){el.innerHTML=h;el._h=h}}
 function ic(n,l){return `<svg class="ic" role="img" aria-label="${l}" focusable="false"><title>${l}</title><use href="#i-${n}"/></svg>`}
 function renderWl(a){const key=S.view+'|'+a.id+'|'+liveSt;if(key!==wlKey){wlKey=key;$('wl').innerHTML=`<h3>${MKN[S.view]}</h3>`+A.filter(x=>x.mk===S.view).map(x=>`<button data-a="${x.id}" class="${x.id===a.id?'on':''}" title="${esc(x.n)}"><b>${x.mk==='crypto'&&liveSt==='on'?'<span class="dot" role="img" aria-label="Ao vivo"></span>':''}${x.id}</b><span class="r" data-wp></span><small>${esc(x.n)}</small><small class="r" data-wc></small></button>`).join('')}
   for(const b of $('wl').querySelectorAll('[data-a]')){const x=AM[b.dataset.a],cs=E[x.e].c,ref=(cs[Math.max(0,cs.length-24)]?.c||E[x.e].L)*x.p0,ch=(px(x)-ref)/ref*100;b.querySelector('[data-wp]').textContent=fp(x,px(x));const c=b.querySelector('[data-wc]');c.textContent=pct(ch);c.className='r '+sg(ch)}}
-function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;if(!isF)return;
+function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;$('futTutBtn').hidden=!isF;if(!isF)return;
   if(document.activeElement!==$('tDLL'))$('tDLL').value=S.dll||'';if($('tMM').value!==S.mm)$('tMM').value=S.mm;
   const t=E[a.e].cur.t,ss=sessOf(t),dp=dayPnl(),lim=S.dll||0,ev=S.ev,dt=ev?ev.at-S.candles:null;
   setH(fb,`<span>${ic('clock','Hora simulada')}<b>${fmtLis.format(t)}</b> Lisboa · ${S.tf==='1D'?'gráfico diário':ss[0]}</span><span>Resultado do dia: <b class="${sg(dp)}">${money(dp)}</b>${lim?` · limite −${money(lim)} <span class="dlbar" role="img" aria-label="Uso do limite diário"><i style="width:${Math.min(100,Math.max(0,-dp)/lim*100).toFixed(0)}%"></i></span>`:''}${S.dayHit?' <b class="dn">bloqueado até amanhã</b>':''}</span>${ev&&dt!=null&&dt>=0&&dt<=20?`<span class="${dt<=6?'dn':''}">${ic('clock','Próxima notícia')}${esc(ev.n)}: ${dt===0?'<b>agora</b>':`em ${dt} velas`}</span>`:ev&&dt<0&&dt>-3?`<span class="dn"><b>${esc(ev.n)}: volatilidade alta</b></span>`:''}`)}
@@ -1122,7 +1124,7 @@ $('wReset').addEventListener('click',()=>{$('setup').classList.add('on');$('setu
 
 function modal(t,html,btns){$('mT').textContent=t;$('mX').innerHTML=html;const B=$('mB');B.innerHTML='';btns.forEach(([l,c,fn])=>{const b=document.createElement('button');b.className=c;b.textContent=l;b.onclick=()=>{$('modal').classList.remove('on');fn()};B.append(b)});$('modal').classList.add('on')}
 $('hMiss').addEventListener('click',()=>modal('Missões',`<div class="miss" style="padding:0">${missHTML()}</div>`,[['Fechar','btn',()=>{}]]));
-$('hTut').addEventListener('click',()=>startTut());$('tutAgain').addEventListener('click',()=>startTut());
+$('hTut').addEventListener('click',()=>S.mode==='futures'?gpStart('futfull'):startTut());$('tutAgain').addEventListener('click',()=>startTut());
 $('freeMode').addEventListener('click',openMenu);$('toMenu').addEventListener('click',openMenu);
 $('resetAll').addEventListener('click',()=>modal(S.mode==='free'?'Reiniciar a simulação livre?':'Reiniciar a carreira?','<p>Apaga capital, posições, histórico'+(S.mode==='free'?'':', missões e XP')+' deste modo. Os preços voltam aos valores de referência. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, reiniciar','btn2 danger',()=>{const m=S.mode;try{localStorage.removeItem(MK[m])}catch(e){}S=DEF();S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures')S.view='fut';buildHist();setView();$('toast').innerHTML='';askCap();lastSave=0;save()}]]));
 
@@ -1173,10 +1175,10 @@ function decorate(){const L=[
  ['#tools [data-sk="1"]','step','Avançar 1 vela'],['#tools [data-sk="20"]','step','Avançar 20 velas'],
  ['#tools [data-t=ema]','wave','Médias móveis exponenciais de 20 e 50'],['#tools [data-t=bb]','wave','Bandas de Bollinger'],['#tools [data-t=vw]','wave','Preço médio ponderado pelo volume (VWAP)'],['#tools [data-t=sr]','levels','Linhas de suporte e resistência'],['#tools [data-t=pat]','candle','Marcar padrões de velas'],
  ['#liveBtn','live','Ligar cotações reais de crypto em tempo real (Binance)'],['#tvBtn','eye','Mostrar o gráfico real da TradingView'],
- ['#tB','up','Comprar'],['#howBtn','help','Como funciona comprar e vender'],['#tAuto','spark','Sugerir stop-loss e take-profit pela volatilidade'],['#tSize','calc','Calcular a quantidade pelo risco definido'],['#ipde summary','check','Checklist IPDE antes de entrar'],
+ ['#tB','up','Comprar'],['#howBtn','help','Como funciona comprar e vender'],['#futTutBtn','school','Tutorial de futuros passo a passo'],['#tAuto','spark','Sugerir stop-loss e take-profit pela volatilidade'],['#tSize','calc','Calcular a quantidade pelo risco definido'],['#ipde summary','check','Checklist IPDE antes de entrar'],
  ['#btabs [data-b=pos]','list','Posições abertas'],['#btabs [data-b=ord]','clock','Ordens pendentes'],['#btabs [data-b=hist]','list','Histórico de operações'],['#btabs [data-b=stats]','stats','Estatísticas de desempenho'],['#btabs [data-b=coach]','chat','Comentários do treinador'],['#btabs [data-b=miss]','target','Missões'],['#btabs [data-b=reset]','coin','Começar com novo capital'],
  ['#freeMode','home','Voltar ao menu inicial'],['#tutAgain','help','Repetir o tutorial'],['#resetAll','reset','Reiniciar este modo'],['#wReset','reset','Recomeçar com novo capital'],
- ['#menu [data-m=tut]','help','Ver o tutorial'],['#menu [data-m=howto]','up','Aprender a comprar e vender'],['#menu [data-m=reset]','reset','Apagar todo o progresso'],['#setupF .btn','play','Começar a simular']];
+ ['#menu [data-m=futtut]','layers','Tutorial de futuros passo a passo'],['#menu [data-m=tut]','help','Ver o tutorial'],['#menu [data-m=howto]','up','Aprender a comprar e vender'],['#menu [data-m=reset]','reset','Apagar todo o progresso'],['#setupF .btn','play','Começar a simular']];
  for(const [sel,n,l] of L){const el=document.querySelector(sel);if(!el||el.querySelector('svg.ic'))continue;el.insertAdjacentHTML('afterbegin',ic(n,l));el.title=l}
  [['#tools [data-z="-1"]','minus','Afastar o zoom do gráfico'],['#tools [data-z="1"]','plus','Aproximar o zoom do gráfico']].forEach(([sel,n,l])=>{const el=document.querySelector(sel);el.innerHTML=ic(n,l);el.setAttribute('aria-label',l);el.title=l});
  [['1m','1 minuto'],['15m','15 minutos'],['1h','1 hora'],['1D','1 dia']].forEach(([k,l])=>{const el=document.querySelector(`#tools [data-tf="${k}"]`);el.title='Cada vela representa '+l;el.setAttribute('aria-label','Velas de '+l)});
@@ -1199,6 +1201,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!
   if(m==='career'||m==='free'){switchMode(m);if(!unlocked(S.view)||['learn','plan','wallet'].includes(S.view))S.view=m==='free'?(S.view==='wallet'?'wallet':'stock'):'stock';setView();closeMenu();if(!S.cap)askCap();else if(m==='career'&&!S.tutDone)startTut();lastSave=0;save()}
   if(m==='futures'){switchMode('futures');S.view='fut';setView();closeMenu();if(!S.cap)askCap();else if(!S.f.futWelcome)futWelcome();lastSave=0;save()}
   if(m==='learn'||m==='plan'||m==='futschool'){S.view=m;setView();closeMenu()}
+  if(m==='futtut'){if(S.mode!=='futures'&&!unlocked('fut'))switchMode('futures');S.view='fut';setView();closeMenu();lastSave=0;save();gpStart('futfull');return}
   if(m==='howto'){if(!S.cap&&S.mode==='career'&&!loadMode('career')?.cap){}closeMenu();if(!['stock','crypto','fut'].includes(S.view))S.view=unlocked('fut')?'fut':'stock';setView();if(!S.cap)askCap();else howModal()}
   if(m==='tut'){switchMode('career');setView();closeMenu();if(!S.cap)askCap();else startTut()}
   if(m==='reset')modal('Apagar todo o progresso?','<p>Apaga a carreira (missões, XP, contas), o treino de futuros e a simulação livre. Não dá para desfazer.</p>',[['Cancelar','btn2',()=>{}],['Sim, apagar tudo','btn2 danger',()=>{try{localStorage.removeItem('simpro-v1');localStorage.removeItem('simpro-free');localStorage.removeItem('simpro-fut')}catch(e){}ALL={career:null,free:null,futures:null};S=DEF();buildHist();setView();menuInfo();toast('Progresso apagado. Escolhe um modo para começar.','i')}]])});
@@ -1262,7 +1265,7 @@ $('ticket').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.ot){ot=b.dataset.ot;document.querySelectorAll('[data-ot]').forEach(x=>x.classList.toggle('on',x===b));$('lmtL').hidden=ot!=='lmt';if(ot==='lmt'&&!$('tLmt').value){const a=AM[S.sel[S.view]];$('tLmt').value=+fp(a,px(a)).replace(/\s/g,'').replace(',','.')}ticketSum()}
   if(b.dataset.p){const a=AM[S.sel[S.view]],p=+b.dataset.p,q=qtyFor(a,p);$('tQty').value=String(q).replace('.',',');if(a.mk!=='fut'&&side!=='sell')$('tUsd').value=(q*ask(a)).toFixed(2);if(a.mk==='fut'&&!q)toast(`${Math.round(p*100)}% do saldo não chega para 1 contrato ${a.id}. Experimenta um micro, um valor maior ou a margem intradiária.`,'w');ticketSum()}
 });
-$('tSize').addEventListener('click',()=>{S.f.size=1;if(AM[S.sel[S.view]].mk==='fut')S.f.fsize=1;const a=AM[S.sel[S.view]],sl=getSL(),d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
+$('tSize').addEventListener('click',()=>{S.f.size=1;if(gp)gp.sized=1;if(AM[S.sel[S.view]].mk==='fut')S.f.fsize=1;const a=AM[S.sel[S.view]],sl=getSL(),d=side==='buy'?1:-1,en=ot==='lmt'&&num('tLmt')?num('tLmt'):(d>0?ask(a):bid(a));
   if(fieldMode('tSl')==='usd')return toast('Com o stop em dólares, o tamanho já fica definido por ti. Para calcular os contratos pelo risco, escreve o stop em preço, ticks ou %.','w');
   if(!sl)return toast('Define primeiro o stop-loss: o tamanho calcula-se a partir dele.','w');
   if((d>0&&sl>=en)||(d<0&&sl<=en))return toast(d>0?'Numa compra o stop fica abaixo da entrada.':'Num short o stop fica acima da entrada.','w');
@@ -1296,8 +1299,8 @@ $('bbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.cancel){S.ord=S.ord.filter(o=>o.id!=b.dataset.cancel);save();render()}});
 $('capChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('capIn').value=b.textContent});
 $('setupX').addEventListener('click',()=>$('setup').classList.remove('on'));
-$('setupF').addEventListener('submit',e=>{e.preventDefault();const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=Math.round(c*.02);S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
-function futWelcome(){S.f.futWelcome=1;save();modal('Treino de futuros',`<p>Aqui só negoceias futuros, como uma mesa profissional:</p><ul><li><b>Contratos reais:</b> micros (MES, MNQ, MGC) e minis (ES, NQ, GC). No MES cada tick de 0,25 vale US$ 1,25.</li><li><b>Limite de perda diária:</b> ${money(S.dll)} (2% da conta). Se o atingires, os futuros ficam bloqueados até ao dia seguinte.</li><li><b>Sessões:</b> a hora simulada aparece no topo. A abertura americana (14:30 em Lisboa) é a mais volátil.</li><li><b>Notícias:</b> CPI, NFP, FOMC e EIA aparecem com aviso. Os stops podem ter slippage grande.</li><li><b>Margem:</b> escolhe overnight (bolsa) ou intradiária (corretora) no boletim de ordem.</li></ul><p class="mut">Começa pela Escola de futuros: o quiz é a primeira missão.</p>`,[['Começar a negociar','btn2',()=>{}],['Abrir a Escola de futuros','btn',()=>{S.view='futschool';setView();scrollTo(0,0)}]])}
+$('setupF').addEventListener('submit',e=>{e.preventDefault();const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=Math.round(c*.02);S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(pendingTut){const k=pendingTut;pendingTut=null;S.f.futWelcome=1;setTimeout(()=>gpStart(k),200)}else if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
+function futWelcome(){S.f.futWelcome=1;save();modal('Treino de futuros',`<p>Aqui só negoceias futuros, como uma mesa profissional:</p><ul><li><b>Contratos reais:</b> micros (MES, MNQ, MGC) e minis (ES, NQ, GC). No MES cada tick de 0,25 vale US$ 1,25.</li><li><b>Limite de perda diária:</b> ${money(S.dll)} (2% da conta). Se o atingires, os futuros ficam bloqueados até ao dia seguinte.</li><li><b>Sessões:</b> a hora simulada aparece no topo. A abertura americana (14:30 em Lisboa) é a mais volátil.</li><li><b>Notícias:</b> CPI, NFP, FOMC e EIA aparecem com aviso. Os stops podem ter slippage grande.</li><li><b>Margem:</b> escolhe overnight (bolsa) ou intradiária (corretora) no boletim de ordem.</li></ul><p class="mut">Começa pela Escola de futuros: o quiz é a primeira missão.</p>`,[['Começar a negociar','btn2',()=>{}],['Escola de futuros','btn2',()=>{S.view='futschool';setView();scrollTo(0,0)}],['Fazer o tutorial (recomendado)','btn',()=>gpStart('futfull')]])}
 
 // ---------- loop ----------
 function tick(silent){if(menuOn&&!silent)return;const sh=shocks();let nc=false;for(const k in ENG){if(E[k].real)continue;nc=stepEng(k,E[k],sh)||nc}checkTick();if(nc){S.candles++;if(S.cap){evTick();dayTick()}if(S.cap){S.eqh.push(+equity().toFixed(2));if(S.eqh.length>3000)S.eqh.splice(0,S.eqh.length-3000)}}if(!silent)req();if(nc)save()}
@@ -1419,16 +1422,43 @@ function howModal(){const a=AM.MES,p=E.SPX?px(a):7300;
   <table><thead><tr><th></th><th>Para abrir</th><th>Para fechar</th><th>Ganhas se…</th></tr></thead><tbody><tr><td><b>Long</b></td><td>Comprar</td><td>Vender (ou "Fechar")</td><td>o preço sobe</td></tr><tr><td><b>Short</b></td><td>Vender</td><td>Comprar (ou "Fechar")</td><td>o preço desce</td></tr></tbody></table>
   <p><b>Exemplo real com o MES</b> (cada ponto = US$ 5): compras 1 contrato a ${fp(a,p)}. Se subir 10 pontos e vendes, ganhas 10 × 5 = <b class="up">US$ 50</b>. Se descer 10 pontos, perdes <b class="dn">US$ 50</b>. O stop-loss e o take-profit fazem a venda por ti automaticamente.</p>
   <p class="mut" style="margin-bottom:0">Comprar é sempre ao preço <b>Ask</b> (um pouco mais alto) e vender ao <b>Bid</b> (um pouco mais baixo). Essa diferença é o spread: é por isso que cada operação começa ligeiramente negativa.</p></div>`,
-  [['Fechar','btn2',()=>{}],['Praticar short','btn2',()=>gpStart('short')],['Praticar compra','btn',()=>gpStart('long')]])}
-$('howBtn').addEventListener('click',howModal);
+  [['Fechar','btn2',()=>{}],['Praticar short','btn2',()=>gpStart('short')],['Praticar compra','btn2',()=>gpStart('long')],['Tutorial completo de futuros','btn',()=>gpStart('futfull')]])}
+$('howBtn').addEventListener('click',howModal);$('futTutBtn').addEventListener('click',()=>gpStart('futfull'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b)howModal()});
-let gp=null,gpTimer=null,gpEl=null;
+let gp=null,gpTimer=null,gpEl=null,pendingTut=null;
 const gpNewPos=d=>{const p=S.pos.find(x=>x.id>=gp.start&&x.a===gp.asset&&x.d===d);if(p)gp.pid=p.id;return !!p};
 const gpPosClosed=()=>gp.pid!=null&&!S.pos.some(p=>p.id===gp.pid);
 function gpResult(){const a=AM[gp.asset],h=S.hist.find(x=>x.a===gp.asset&&x.t>=gp.t0);if(!h)return 'Não encontrei a operação no Histórico.';
   const pts=(h.ex-h.en)*h.d,gross=pts*h.q*(a.mult||1),u=a.mk==='fut'?`${fp(a,Math.abs(pts))} pontos × US$ ${a.mult}${h.q>1?' × '+h.q:''}`:`${fp(a,Math.abs(pts))} × ${fmtQ(a,h.q)}`;
   return `${h.d>0?`Compraste a <b>${fp(a,h.en)}</b> e vendeste a <b>${fp(a,h.ex)}</b>`:`Vendeste a <b>${fp(a,h.en)}</b> e compraste a <b>${fp(a,h.ex)}</b>`}. O preço ${pts>=0?'andou a teu favor':'andou contra ti'}: ${u} = <b class="${sg(gross)}">${money(gross)}</b>. Depois de comissões: <b class="${sg(h.net)}">${money(h.net)}</b>.<br><br>${h.net>0?(h.d>0?'Compraste barato e vendeste caro.':'Vendeste caro e recompraste barato.'):'Desta vez o preço foi contra ti. Com stop, a perda ficou limitada: é isso que importa.'} Fecho por: ${h.why==='TP'?'alvo atingido':h.why==='Stop'?'stop-loss':'decisão tua'}.`}
-function gpSteps(kind,mk){const fut=mk==='fut',id=fut?'MES':'SPY';
+function gpFutSteps(){const A_=AM.MES,ldone=()=>{const v=getSL();return v>0&&v<ask(A_)},sdone=()=>{const v=getSL();return v>0&&v>bid(A_)};
+  return [
+   {t:'Tutorial de futuros',x:'Vais fazer <b>duas operações completas</b> no MES, como um trader de futuros: uma <b>compra (long)</b> e uma <b>venda (short)</b>. Em cada passo fazes tu a ação; eu só aponto onde. O mercado fica em pausa enquanto preparas cada ordem.',btn:'Começar'},
+   {sel:'#wl',t:'1. Escolhe o contrato',x:'Toca em <b>MES</b> (Micro E-mini S&amp;P 500). É o contrato certo para começar: cada ponto vale só US$ 5.',done:()=>S.sel.fut==='MES'},
+   {sel:'#futBar',t:'2. Antes de entrar, olha para aqui',x:'Esta barra mostra a <b>hora simulada em Lisboa</b> e a sessão, o <b>resultado do dia</b> contra o teu limite de perda diária e a <b>próxima notícia</b>. Regra: não entres se houver notícia nas próximas velas ou se estiveres perto do limite.',btn:'Percebi'},
+   {sel:'#aMeta',t:'3. Conhece o contrato',x:'1 tick = 0,25 pontos = <b>US$ 1,25</b>. 1 ponto = US$ 5. A margem é a garantia bloqueada por contrato, não o custo. O valor real que controlas aparece no fim da linha.',btn:'Percebi'},
+   {sel:'#futRow',t:'4. Margem e limite diário',x:'Deixa a margem em <b>Overnight (bolsa CME)</b>. A intradiária deixa abrir muitos mais contratos e fecha tudo no fim da sessão: é a forma mais rápida de rebentar uma conta. O limite de perda diária já vem a 2% da conta.',btn:'Percebi',go:()=>{if(S.mm!=='on'){S.mm='on';$('tMM').value='on'}}},
+   {sel:'#tB',t:'5. Compra (long)',x:'Vamos apostar que o preço <b>sobe</b>. Toca em <b>Comprar</b>.',done:()=>side==='buy'},
+   {sel:'#tickChips',t:'6. Stop-loss em ticks',x:'Toca em <b>16</b>. O stop fica 16 ticks (4 pontos) <b>abaixo</b> do preço: por contrato perdes no máximo cerca de US$ 20.',done:ldone},
+   {sel:'#tickChips',t:'7. Alvo',x:'Toca em <b>Alvo 2R</b>: o alvo fica <b>acima</b>, ao dobro da distância do stop.',done:()=>getTP()>ask(A_)},
+   {sel:'#riskRow',t:'8. Quantos contratos?',x:'Toca em <b>Calcular tamanho pelo risco</b>. O simulador calcula quantos contratos cabem em 1% da conta e limita pela margem. É assim que os profissionais escolhem o tamanho: pelo stop, nunca pelo palpite.',done:()=>gp.sized&&getQty()>=1},
+   {sel:'#tPlain',t:'9. Lê o que vai acontecer',x:'Esta caixa diz em português o que ganhas e o que perdes, e onde o stop e o alvo fecham. Confirma que faz sentido antes de enviar.',btn:'Percebi'},
+   {sel:'#tGo',t:'10. Envia a ordem',x:'Toca em <b>Comprar MES</b>. Compras ao preço Ask.',done:()=>gpNewPos(1)},
+   {sel:'#cvw',t:'11. Estás comprado',x:'No gráfico: <b>azul</b> = a tua entrada, <b>vermelho</b> = stop, <b>verde</b> = alvo. Vou pôr o mercado a andar a 4×.',btn:'Pôr o mercado a andar',go:()=>{S.sp=4;loop()}},
+   {sel:'#bbody',t:'12. Protege o ganho',x:'Quando a posição estiver em lucro, toca em <b>Stop no 0</b>: o stop vai para a entrada e este trade já não te faz perder. Se o preço for contra ti, não mexas: deixa o stop trabalhar.',done:()=>{const p=S.pos.find(x=>x.id===gp.pid);return !p||p.sl===p.en}},
+   {sel:'#bbody',t:'13. Fecha a compra',x:'Para realizar o resultado <b>vendes o que compraste</b>: toca em <b>Fechar (vender)</b>, ou espera que o stop ou o alvo fechem sozinhos.',done:()=>gpPosClosed()},
+   {t:'Resultado da compra',x:()=>gpResult(),btn:'Agora o short',go:()=>{S.sp=0;loop();clearTicket();setSide('buy');gp.t0=Date.now();gp.start=S.nid;gp.pid=null;gp.sized=0}},
+   {sel:'#tS',t:'14. Venda primeiro (short)',x:'Agora apostas que o preço <b>desce</b>. Toca em <b>Vender (short)</b>. Nos futuros podes vender sem ter o contrato.',done:()=>side==='sell'},
+   {sel:'#tickChips',t:'15. Stop do short',x:'Toca em <b>16</b>. Num short o stop fica <b>acima</b> do preço: se o mercado subir 4 pontos, sais com cerca de US$ 20 de perda por contrato.',done:sdone},
+   {sel:'#tickChips',t:'16. Alvo do short',x:'Toca em <b>Alvo 2R</b>. Num short o alvo fica <b>abaixo</b> do preço.',done:()=>{const v=getTP();return v>0&&v<bid(A_)}},
+   {sel:'#qtyRow',t:'17. Quantidade',x:'Desta vez escreve tu: <b>1</b> contrato.',done:()=>getQty()===1},
+   {sel:'#tGo',t:'18. Envia o short',x:'Toca em <b>Vender (short) MES</b>. Vendes ao preço Bid.',done:()=>gpNewPos(-1)},
+   {sel:'#cvw',t:'19. Estás vendido',x:'Agora ganhas se o preço <b>descer</b>. As linhas são as mesmas, mas o stop está em cima e o alvo em baixo.',btn:'Pôr o mercado a andar',go:()=>{S.sp=4;loop()}},
+   {sel:'#ticket',t:'20. Fecha o short comprando',x:'Para fechar um short <b>compras o mesmo contrato</b>. Toca em <b>Comprar</b>, escreve 1 e envia: a caixa de texto vai dizer "Isto fecha a tua posição". Também podes tocar em <b>Fechar (comprar)</b> em Posições, ou esperar pelo stop ou pelo alvo.',done:()=>gpPosClosed()},
+   {t:'Resultado do short',x:()=>gpResult(),btn:'Continuar'},
+   {sel:'#btabs',t:'21. Revê as operações',x:'Toca em <b>Histórico</b>. Vês as duas operações com o resultado em dólares e em <b>R</b> (quantas vezes o risco ganhaste ou perdeste). É esta coluna que diz se o teu método funciona.',done:()=>bt==='hist'},
+   {t:'Tutorial concluído',x:'Fizeste o ciclo completo de um trader de futuros: escolher o contrato, verificar sessão e notícias, definir stop e alvo em ticks, dimensionar pelo risco, entrar, proteger o ganho e fechar, nos dois sentidos.<br><br><b>Agora:</b> repete este processo em cada operação e segue as missões do Treino de futuros. Sem stop não há operação; com o limite diário atingido, acabou o dia.',btn:'Terminar'}]}
+function gpSteps(kind,mk){if(kind==='futfull')return gpFutSteps();const fut=mk==='fut',id=fut?'MES':'SPY';
   const intro=kind==='long'?{t:'Comprar = apostar que sobe',x:`Uma compra dá lucro assim: <b>compras agora</b> e <b>vendes mais caro depois</b>. Vamos fazer isto com ${fut?'1 contrato MES (cada ponto vale US$ 5)':'1 ação do SPY (o índice S&amp;P 500)'}. O mercado fica em pausa enquanto preparas a ordem.`,btn:'Começar'}
     :{t:'Vender primeiro = apostar que desce',x:'Nos futuros podes <b>vender primeiro</b> sem teres nada (short). Ganhas se o preço descer: vendes agora e <b>compras mais barato depois</b> para fechar. É o inverso de uma compra. O mercado fica em pausa enquanto preparas a ordem.',btn:'Começar'};
   const L=kind==='long';
@@ -1445,17 +1475,19 @@ function gpSteps(kind,mk){const fut=mk==='fut',id=fut?'MES':'SPY';
    {sel:'#bbody',t:L?'Fechar = vender':'Fechar = comprar',x:L?'Para realizar o resultado <b>vendes o que compraste</b>: toca em <b>Fechar (vender)</b> na tua posição, ou escolhe Vender com a mesma quantidade. Também podes esperar que o stop ou o alvo fechem sozinhos.':'Para fechar um short <b>compras o mesmo contrato</b>: toca em <b>Fechar (comprar)</b>, ou escolhe Comprar com 1 contrato. Ou espera que o stop ou o alvo fechem sozinhos.',done:()=>gpPosClosed()},
    {t:'Resultado',x:()=>gpResult(),btn:'Terminar'}].filter(Boolean);
   return st}
-function gpStart(kind){$('modal').classList.remove('on');if(!S.cap){toast('Primeiro cria a conta: escolhe o capital.','w');askCap();return}
+function gpStart(kind){$('modal').classList.remove('on');
+  if(kind==='futfull'&&!unlocked('fut')){switchMode('futures');S.view='fut';setView();if(!S.cap){pendingTut=kind;askCap();return}}
+  if(!S.cap){pendingTut=kind;askCap();return}
   const futOK=unlocked('fut');if(kind==='short'&&!futOK){modal('Short só nos futuros','<p>Vender primeiro (short) só existe nos futuros, que na carreira desbloqueiam no nível 3. Podes praticar já no <b>Treino de futuros</b> ou na <b>Simulação livre</b> (menu inicial).</p>',[['OK','btn',()=>{}]]);return}
-  const mk=kind==='short'||futOK?'fut':'stock';if(tutOn)endTut();
+  const mk=kind==='short'||kind==='futfull'||futOK?'fut':'stock';if(tutOn)endTut();
   gp={kind,mk,asset:mk==='fut'?'MES':'SPY',steps:gpSteps(kind,mk),i:0,start:S.nid,t0:Date.now(),prevSp:S.sp,pid:null};
-  S.sp=0;loop();S.view=mk;S.sel[mk]=gp.asset;setView();clearTicket();document.querySelector('[data-ot=mkt]').click();setSide(kind==='long'?'sell':'buy');
+  S.sp=0;loop();S.view=mk;S.sel[mk]=kind==='futfull'?'MNQ':gp.asset;setView();clearTicket();document.querySelector('[data-ot=mkt]').click();setSide(kind==='short'?'buy':'sell');
   $('gp').hidden=false;gpShow();clearInterval(gpTimer);gpTimer=setInterval(gpCheck,250)}
 function gpShow(){const st=gp.steps[gp.i];if(gpEl)gpEl.classList.remove('gpring');gpEl=st.sel?document.querySelector(st.sel):null;if(gpEl){gpEl.classList.add('gpring');gpEl.scrollIntoView({block:'center',behavior:'smooth'})}
-  $('gpN').textContent=`Prática: ${gp.kind==='long'?'comprar e vender':'short'} · passo ${gp.i+1} de ${gp.steps.length}`;$('gpBar').style.width=((gp.i+1)/gp.steps.length*100)+'%';
+  $('gpN').textContent=`${gp.kind==='futfull'?'Tutorial de futuros':gp.kind==='long'?'Prática: comprar e vender':'Prática: short'} · passo ${gp.i+1} de ${gp.steps.length}`;$('gpBar').style.width=((gp.i+1)/gp.steps.length*100)+'%';
   $('gpT').textContent=st.t;$('gpX').innerHTML=typeof st.x==='function'?st.x():st.x;$('gpNext').hidden=!st.btn;$('gpNext').textContent=st.btn||'';$('gpW').textContent=st.btn?'':'Faz este passo para continuar'}
 function gpCheck(){if(!gp)return;const st=gp.steps[gp.i];if(st.done&&st.done()){gp.i++;if(gp.i>=gp.steps.length)return gpEnd(true);gpShow()}}
-function gpEnd(done){clearInterval(gpTimer);if(gpEl)gpEl.classList.remove('gpring');gpEl=null;$('gp').hidden=true;if(gp){S.sp=gp.prevSp||1;loop();if(done){S.f['gp_'+gp.kind]=1;toast(gp.kind==='long'?'Prática concluída: já sabes comprar e fechar uma posição.':'Prática concluída: já sabes abrir e fechar um short.','g')}}gp=null;save()}
+function gpEnd(done){clearInterval(gpTimer);if(gpEl)gpEl.classList.remove('gpring');gpEl=null;$('gp').hidden=true;if(gp){S.sp=gp.prevSp||1;loop();if(done){S.f['gp_'+gp.kind]=1;toast(gp.kind==='futfull'?'Tutorial de futuros concluído. Segue as missões do treino.':gp.kind==='long'?'Prática concluída: já sabes comprar e fechar uma posição.':'Prática concluída: já sabes abrir e fechar um short.','g')}}gp=null;save()}
 $('gpNext').addEventListener('click',()=>{if(!gp)return;const st=gp.steps[gp.i];if(st.go)st.go();gp.i++;if(gp.i>=gp.steps.length)return gpEnd(true);gpShow()});
 $('gpQ').addEventListener('click',()=>gpEnd(false));
 
