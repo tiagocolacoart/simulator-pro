@@ -313,7 +313,8 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 .mOnly{display:none!important}
 @media(max-width:900px){
  body.termOn{overflow:hidden}
- #term.term,#term{height:100svh!important;min-height:0!important;padding-bottom:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:52px minmax(0,1fr) auto auto!important;display:grid!important}
+ #term.term,#term{height:100svh!important;min-height:0!important;padding-bottom:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:52px 30px minmax(0,1fr) auto auto!important;display:grid!important}
+ #term .mBal{grid-row:2;align-items:center;gap:14px;padding:0 12px;font-size:13px;color:var(--tm);background:var(--tp);border-bottom:1px solid var(--tl);white-space:nowrap;overflow-x:auto}#term .mBal b{color:#e8e9ee;font-weight:600;margin-left:4px}#term .mBal .mb1 b{font-size:15px}#term .mBal .bad{color:#ef5350}
  #term .mOnly{display:flex!important}
  #term .tTop,#term .tRail,#term .tAct,#term .tFoot,#term #tCorner,#term #tSymBtn,#term .tBar>.tsp+span,#term .tBar [data-tsp]{display:none!important}
  #term .mTop{grid-row:1;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--tl);background:var(--tp)}
@@ -321,16 +322,16 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  #term .mIc{background:none!important;width:40px;height:40px;padding:0!important;display:grid;place-items:center;color:#d1d4dc!important}#term .mIc svg{width:22px;height:22px}
  #term .mDepth{background:#2962ff!important;color:#fff!important;font-weight:600;border-radius:10px!important;padding:0 14px!important;min-height:38px!important;font-size:15px;white-space:nowrap}#term .mDepth.on{background:#1c2b52!important;color:#5b8cff!important}
  #term .mAv{width:36px;height:36px;min-height:36px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#9b6bff,#5a24d6)!important;color:#fff!important;font-weight:700;padding:0!important}
- #term .tBody{grid-row:2;display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:44px minmax(0,1fr)!important;grid-template-areas:"bar bar" "tools chart";min-height:0}
+ #term .tBody{grid-row:3;display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:44px minmax(0,1fr)!important;grid-template-areas:"bar bar" "tools chart";min-height:0}
  #term .tMain{display:contents!important}
  #term .tBar{grid-area:bar;height:44px;gap:2px;padding:0 6px;justify-content:space-between;border-bottom:1px solid var(--tl)}#term .tBar .tbb{padding:4px 6px!important}#term .tBar #tInd{font-size:0!important;gap:0}#term .tBar #tInd svg{width:21px;height:21px}#term .tBar .tLive{font-size:10px!important;padding:2px 6px!important}
  #term .tTools{grid-area:tools;flex-direction:column!important;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--tl)!important;border-bottom:0!important;padding:4px 0!important;align-items:center;flex-wrap:nowrap}
  #term .tTools .tgp{flex:none}#term .tTools .tgm{width:34px!important;height:34px!important}#term .tTools .tgx{display:none!important}#term .tTools .sep{width:26px!important;height:1px!important;margin:4px 0!important}
  #term .tChart{grid-area:chart;min-height:0}
  #term .tSide{display:none!important}
- #term.depth .tSide{display:grid!important;position:fixed;left:0;right:0;top:52px;bottom:var(--mbH,170px);z-index:30;grid-template-rows:40px minmax(0,1fr)!important;border-left:0!important;background:var(--tp)}
+ #term.depth .tSide{display:grid!important;position:fixed;left:0;right:0;top:82px;bottom:var(--mbH,170px);z-index:30;grid-template-rows:40px minmax(0,1fr)!important;border-left:0!important;background:var(--tp)}
  #term.depth .tSide #tdL{max-height:none!important}#term.depth .tPane{overflow:auto}
- #term .mTrade{grid-row:3;flex-direction:column;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--tl);background:var(--tb)}
+ #term .mTrade{grid-row:4;flex-direction:column;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--tl);background:var(--tb)}
  #term .mRow{display:flex;align-items:center;gap:10px}
  #term .mOt{background:none!important;border:1px solid #3a3e4a!important;border-radius:10px!important;padding:0 12px!important;min-height:40px!important;font-size:16px;color:#e8e9ee!important}#term .mOt .on{color:#26a69a}
  #term .mPx{display:flex;align-items:center;border:1px solid #3a3e4a;border-radius:10px;min-height:40px}#term .mPx[hidden]{display:none!important}#term .mPx button{background:none!important;width:34px;min-height:38px!important;font-size:18px;padding:0!important}#term .mPx span{font-weight:600;font-size:15px;padding:0 4px;cursor:pointer}
@@ -338,7 +339,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  #term .mBuy,#term .mSell{min-height:48px!important;border-radius:10px!important;font-size:21px;font-weight:600;color:#fff!important}#term .mBuy{background:#0e8a6a!important}#term .mSell{background:#b8323f!important}
  #term .mLot{display:flex;align-items:center;justify-content:space-between;border:1px solid #3a3e4a;border-radius:10px;min-height:48px}#term .mLot button{background:none!important;width:34px;font-size:20px;min-height:46px!important;padding:0!important}#term .mLot b{font-size:18px}#term .mLot small{color:var(--tm);font-size:14px}
  #term .mPos{margin:0;text-align:center;font-size:12px;color:var(--tm);min-height:0}#term .mPos:empty{display:none}
- #term .mNavW{grid-row:4;align-items:center;gap:8px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:var(--tb)}
+ #term .mNavW{grid-row:5;align-items:center;gap:8px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:var(--tb)}
  #term .mNav{flex:1;display:grid;grid-template-columns:repeat(4,1fr);background:#18191d;border:1px solid #26282e;border-radius:22px;padding:6px 4px}
  #term .mNav button,#term .mAcct,#term .mMore{background:none!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#b2b5be!important;padding:2px 0!important;min-height:44px!important;position:relative}
  #term .mNav button svg,#term .mAcct svg,#term .mMore svg{width:23px;height:23px}#term .mNav button.on{color:#fff!important}#term .mNav button.on svg{color:#5b8cff}
@@ -352,7 +353,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  #term .mPi{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2e3038}#term .mPi small{color:#7d808c}#term .mPi button{background:#2a2e39!important;min-height:34px!important;padding:0 12px!important;border-radius:8px!important}
  #term .mPa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#term .mPa button{min-height:42px!important;background:#2a2e39!important;border-radius:10px!important}#term .mPa .flat{color:#ef9a9a!important;border:1px solid #7f1d1d!important}
  #term .mGo{display:grid;gap:6px}#term .mGo button{background:#2a2e39!important;min-height:46px!important;border-radius:10px!important;text-align:left;justify-content:flex-start!important;padding:0 14px!important;font-size:15px}
- body.termOn #toast{top:100px!important}
+ body.termOn #toast{top:130px!important}
  #tDd .ddCk{display:flex;gap:8px;align-items:center;padding:6px 14px;font-size:14px}#tDd .ddCk input{width:auto}#tDd .ddG{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px}#tDd .ddG label{display:grid;gap:4px;font-size:12px;color:#7d808c}#tDd .ddG small{font-size:11px}
  #tAcctMenu .amK{font-size:13px}
 }
@@ -375,6 +376,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
     <button type="button" id="mRef" class="mIc" aria-label="Atualizar o gráfico" title="Atualizar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></button>
     <button type="button" id="mDepth" class="mDepth" aria-pressed="false">Depth ⇄</button>
     <button type="button" id="mAv" class="mAv" aria-label="Conta e regras">S</button></div>
+  <div class="mBal mOnly" id="mBal" role="status" aria-live="polite"></div>
   <div class="tTop">
     <div class="tAcct"><button id="tAcctBtn" title="Conta e regras"></button></div>
     <span class="tKv" title="Saldo realizado">Bal<b id="tBal"></b></span>
@@ -2050,7 +2052,7 @@ $('tDd').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!
 // ---------- terminal no telemóvel (layout Lucid mobile) ----------
 let tAcctAnchor=null;const isMob=()=>matchMedia('(max-width:900px)').matches;
 const OT=['market','limit','stop'],OTN={market:'Market',limit:'Limit',stop:'Stop'};
-function mUI(){if(!isMob()||!termOn())return;const a=AM[S.sel.fut];if(!a)return;const ot=S.mOt||'market';
+function mUI(){if(!isMob()||!termOn())return;const a=AM[S.sel.fut];if(!a)return;{const P=S.prop,u=S.pos.reduce((s_,p)=>s_+(AM[p.a].mk==='fut'?upnl(p):0),0),eq=equity(),bal=eq-u,rp=dayPnl()-u,room=P?eq-P.thr:0,f=v=>money(v).replace('US$ ','$');setH($('mBal'),`<span class="mb1">Bal<b>${f(bal)}</b></span><span>RP&amp;L<b class="${sg(rp)}">${f(rp)}</b></span><span>UP&amp;L<b class="${sg(u)}">${f(u)}</b></span>${P?`<span class="${P.phase==='failed'||room<PZ[P.size].m*.25?'bad':''}">MLL<b class="${room<PZ[P.size].m*.25?'dn':''}">${f(room)}</b></span>`:''}`)}const ot=S.mOt||'market';
   setH($('mSymTx'),(a.live&&E[a.e].real?'BINANCE:':'CME:')+a.id);setH($('mOt'),OTN[ot]+' ⇄');$('mPxRow').hidden=ot==='market';if(ot!=='market'){if(S.mPx==null||S.mPxA!==a.id){S.mPx=roundT(a,px(a));S.mPxA=a.id}setH($('mPx'),fp(a,S.mPx))}
   const B=TB();setH($('mTpsl'),B.on?`TP/SL <span class="on">✓</span>`:'TP/SL ⌄');setH($('mLots'),String(lots()));setH($('mAcctTx'),acctId().split('-').slice(0,2).join('-'));
   const net=S.pos.filter(p=>p.a===a.id).reduce((s_,p)=>s_+p.q*p.d,0),pu=S.pos.filter(p=>p.a===a.id).reduce((s_,p)=>s_+upnl(p),0),np=S.pos.filter(p=>AM[p.a].mk==='fut').length+S.ord.length;
