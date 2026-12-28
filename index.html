@@ -19,11 +19,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fz,1))/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:40px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-input,select{background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;font-size:16px;width:100%}
+input,select{background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:9px 10px;font-size:calc(16px*var(--fz,1));width:100%}
 .up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.scroll{overflow-x:auto}
 h1,h2,h3{line-height:1.1;margin:0}
 svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
@@ -37,17 +37,17 @@ button:has(>svg.ic),summary:has(>svg.ic){display:inline-flex;align-items:center;
 
 <style>
 header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--pn);border-bottom:1px solid var(--ln);flex-wrap:wrap}
-.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.brand{font-weight:700;font-size:calc(17px*var(--fz,1));display:flex;align-items:center;gap:8px}
 .brand i{width:22px;height:22px;border-radius:6px;background:var(--ac);display:inline-block}
 nav{display:flex;gap:2px;overflow-x:auto;flex:1}
 nav button{flex:none;padding:8px 14px;border-radius:8px;color:var(--mut);font-weight:600;white-space:nowrap}
 nav button.on{background:var(--acs);color:var(--ink)}
-.acct{display:flex;margin-left:auto;gap:16px;font-size:13px;flex-wrap:wrap}
-.acct b{display:block;font-size:15px}
-@media(max-width:760px){nav{order:3;flex-basis:100%}.acct{margin-left:0;gap:8px;width:100%;justify-content:space-between;font-size:12px}.acct b{font-size:14px}#toast{left:16px;right:16px;top:12px}}
+.acct{display:flex;margin-left:auto;gap:16px;font-size:calc(13px*var(--fz,1));flex-wrap:wrap}
+.acct b{display:block;font-size:calc(15px*var(--fz,1))}
+@media(max-width:760px){nav{order:3;flex-basis:100%}.acct{margin-left:0;gap:8px;width:100%;justify-content:space-between;font-size:calc(12px*var(--fz,1))}.acct b{font-size:calc(14px*var(--fz,1))}#toast{left:16px;right:16px;top:12px}}
 </style>
 <header>
-  <button class="brand" id="toMenu" title="Menu inicial"><i></i>Simulador Pro</button>
+  <button class="brand" id="toMenu" title="Menu inicial"><i></i>Simulador Pro</button><span id="modeChip" role="status"></span><button type="button" class="hGear" id="hGear" title="Definições" aria-label="Definições"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <nav id="nav">
     <button data-v="fut">Futuros</button>
     <button data-v="futschool">Escola de futuros</button>
@@ -65,14 +65,14 @@ nav button.on{background:var(--acs);color:var(--ink)}
   </div>
 </header>
 <style>
-#hud{display:flex;align-items:center;gap:10px 14px;padding:8px 16px;background:var(--pn2);border-bottom:1px solid var(--ln);flex-wrap:wrap;font-size:13px}
-#hud .lv{font-weight:700;font-size:14px}
+#hud{display:flex;align-items:center;gap:10px 14px;padding:8px 16px;background:var(--pn2);border-bottom:1px solid var(--ln);flex-wrap:wrap;font-size:calc(13px*var(--fz,1))}
+#hud .lv{font-weight:700;font-size:calc(14px*var(--fz,1))}
 #hud .xp{width:120px;height:8px;background:var(--ln);border-radius:4px;overflow:hidden}
 #hud .xp i{display:block;height:100%;background:var(--ac)}
 #hud .hm{flex:1;min-width:200px}
-#hud .btn2{min-height:34px;padding:4px 12px;font-size:13px}
+#hud .btn2{min-height:34px;padding:4px 12px;font-size:calc(13px*var(--fz,1))}
 nav button.lock{opacity:.5}
-nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:1px 6px;margin-left:4px}
+nav button small{font-size:calc(11px*var(--fz,1));background:var(--pn2);border-radius:8px;padding:1px 6px;margin-left:4px}
 </style>
 <div id="qBar" hidden role="toolbar" aria-label="Comprar ou vender"><button type="button" class="qB" id="qB"><span>Comprar</span><b id="qBp"></b></button><div class="qMid" id="qMid"></div><button type="button" class="qS" id="qS"><span>Vender</span><b id="qSp"></b></button></div>
 <div id="hud">
@@ -86,7 +86,7 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 #setup{display:none;position:fixed;inset:0;background:rgba(5,4,10,.7);z-index:85;align-items:center;justify-content:center;padding:16px}
 #setup.on{display:flex}
 #setup form{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:22px;max-width:420px;width:100%;display:grid;gap:12px}
-#setup h2{font-size:24px}
+#setup h2{font-size:calc(24px*var(--fz,1))}
 .btn{background:var(--ac);color:#fff;border-radius:8px;padding:10px 16px;font-weight:600}
 .btn2{background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -97,46 +97,58 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 #menu.on{display:block}
 #menu .bgc{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
 #menu .in{position:relative;max-width:1100px;margin:0 auto;padding:clamp(28px,7vh,72px) 18px 40px}
-#menu h1{font-size:clamp(38px,7vw,64px);line-height:1.02;margin:10px 0 12px;letter-spacing:-.02em}
-#menu .sub{font-size:18px;color:#b9b6c9;max-width:56ch;margin:0 0 28px}
+#menu h1{font-size:calc(clamp(38px,7vw,64px)*var(--fz,1));line-height:1.02;margin:10px 0 12px;letter-spacing:-.02em}
+#menu .sub{font-size:calc(18px*var(--fz,1));color:#b9b6c9;max-width:56ch;margin:0 0 28px}
 #menu .logo{display:flex;align-items:center;gap:10px;font-weight:700;color:#b9b6c9}
 #menu .logo i{width:26px;height:26px;border-radius:7px;background:#7132f5;display:inline-block}
 .mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
 .mc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#16151d;border:1px solid #2a2935;border-radius:16px;padding:20px;color:#ecebf3;min-height:170px;transition:transform .15s,border-color .15s}
 .mc:hover,.mc:focus-visible{transform:translateY(-2px);border-color:#7132f5}
-.mc b{font-size:21px}
+.mc b{font-size:calc(21px*var(--fz,1))}
 .mc .mci svg.ic{width:30px;height:30px;stroke-width:1.8}.mc .mci{color:#c9b5ff}.mc.hero .mci{color:#fff}
-.mc span{color:#b9b6c9;font-size:14px}
-.mc em{font-style:normal;margin-top:auto;font-size:13px;font-weight:600;color:#c9b5ff;background:#2a1f4a;border-radius:20px;padding:4px 10px}
+.mc span{color:#b9b6c9;font-size:calc(14px*var(--fz,1))}
+.mc em{font-style:normal;margin-top:auto;font-size:calc(13px*var(--fz,1));font-weight:600;color:#c9b5ff;background:#2a1f4a;border-radius:20px;padding:4px 10px}
 .mc.hero{background:#7132f5;border-color:#7132f5;grid-column:span 2}
 .mc.hero span{color:#e7dcff}.mc.hero em{background:#fff;color:#4a1fb0}
-.mc.hero b{font-size:28px}
+.mc.hero b{font-size:calc(28px*var(--fz,1))}
 @media(max-width:560px){.mc.hero{grid-column:auto}}
 @media(min-width:900px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}.mc.hero{grid-column:auto;min-height:200px}}
 .mrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .mrow button{background:#1e1d27;border:1px solid #2a2935;border-radius:10px;padding:10px 16px;color:#ecebf3;font-weight:600}
 .mrow .danger{color:#f6465d}
-#menu .disc{color:#8f8c9e;font-size:12px;margin-top:26px;max-width:70ch}
+#menu .disc{color:#8f8c9e;font-size:calc(12px*var(--fz,1));margin-top:26px;max-width:70ch}
 </style>
 <div id="menu">
   <svg class="bgc" id="menuBg" preserveAspectRatio="none"></svg>
   <div class="in">
-    <div class="logo"><i></i>Simulador Pro</div>
+    <div class="mTopR"><div class="logo"><i></i>Simulador Pro</div><button type="button" class="mGear" id="mGear" title="Definições" aria-label="Definições"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Definições</span></button></div>
     <h1>Aprende a negociar antes de arriscar um euro.</h1>
     <p class="sub">Ações, crypto e futuros com dinheiro fictício, preços de partida reais e um mercado que se mexe como o verdadeiro.</p>
-    <div class="mg">
-      <button class="mc hero" data-m="futures"><b>Treino de futuros</b><span>Só futuros: micros e minis, ticks, margem, limite de perda diária, notícias e sessões com horário de Lisboa. 8 missões, conta própria.</span><em id="mFut">Nova conta</em></button>
-      <button class="mc" data-m="career"><b>Carreira por níveis</b><span>Aprende passo a passo. Começas com ações; Crypto desbloqueia no nível 2 e Futuros no nível 3. Cada missão ensina um hábito profissional.</span><em id="mCar">Novo jogo</em></button>
-      <button class="mc" data-m="free"><b>Simulação livre</b><span>Todos os mercados abertos, sem missões. Conta separada para testares estratégias à vontade.</span><em id="mFree">Nova conta</em></button>
-      
-      <button class="mc" data-m="prop"><b>Lucid Simulator</b><span>Treino não oficial com regras ao estilo LucidFlex: contas de 25K a 150K, alvo de lucro, perda máxima com trailing ao fecho do dia, consistência de 40%, contratos máximos e fecho às 21:45. Terminal com DOM, desenhos e indicadores.</span><em id="mProp">Nova avaliação</em></button>
-      <button class="mc" data-m="futschool"><b>Escola de futuros</b><span>Tudo sobre futuros: contratos, margem, ticks, horários, vencimentos, ordens, estratégias, risco, corretoras e impostos.</span><em>14 lições, calculadoras e quiz</em></button>
-      <button class="mc" data-m="pstats"><b>Lucid Simulator · Estatísticas</b><span>Os gráficos da tua avaliação: curva de capital com o MLL e o alvo, P&amp;L por dia com a regra de consistência, horas e contratos onde ganhas ou perdes, taxa de acerto, profit factor e drawdown.</span><em id="mPst">Ver estatísticas</em></button>
-      <button class="mc" data-m="learn"><b>Aprender a ler velas</b><span>Anatomia da vela, padrões, tendência, suporte e resistência. Com quiz no fim.</span><em>Lição + quiz</em></button>
-      <button class="mc" data-m="plan"><b>Plano e regras</b><span>A matemática do risco, calculadoras, as 12 regras e impostos em Portugal.</span><em>Calculadoras</em></button>
+    <h2 class="msec">Simuladores</h2>
+    <div class="mg" id="mgMain">
+      <button class="mc hero" data-m="prop"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/><path d="M7 7v6M7 8.5h0M11 6v7M15 8v4M18 7v3" stroke-width="1.6"/><rect x="6" y="8" width="2" height="3" fill="currentColor" stroke="none"/><rect x="10" y="7.5" width="2" height="4" fill="currentColor" stroke="none"/><rect x="14" y="9" width="2" height="2.5" fill="currentColor" stroke="none"/></svg></span><b>Lucid Simulator</b><span>O teu treino para a avaliação: conta de 25K a 150K com as regras ao estilo LucidFlex (alvo, perda máxima com trailing, consistência de 40%, contratos máximos, fecho às 21:45). Terminal com DOM, desenhos, indicadores e histórico real.</span><em id="mProp">Nova avaliação</em></button>
+      <button class="mc" data-m="free"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg></span><b>Simulação livre</b><span>Ações, crypto e futuros, todos abertos e sem missões. Conta separada para testares à vontade.</span><em id="mFree">Nova conta</em></button>
+      <button class="mc" data-m="futures"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><b>Treino de futuros</b><span>Só futuros: micros e minis, ticks, margem, limite de perda diária, notícias e sessões com horário de Lisboa. 8 missões, conta própria.</span><em id="mFut">Nova conta</em></button>
+      <button class="mc" data-m="pstats"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span><b>Estatísticas do Lucid Simulator</b><span>Curva de capital com o MLL e o alvo, consistência, P&amp;L por dia, hora e contrato.</span><em id="mPst">Ver estatísticas</em></button>
+    </div>
+    <h2 class="msec">Formação</h2>
+    <div class="mg mg1">
+      <button class="mc mcSchool" data-m="school"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5"/><path d="M22 9v6"/></svg></span><b>Escola e formação</b><span>Escola de futuros, carreira por níveis, ler velas, plano e regras, e os tutoriais passo a passo.</span><em>7 percursos</em></button>
+    </div>
+    <div id="mHub" hidden>
+      <button type="button" class="mBack" data-m="hubback">← Voltar aos simuladores</button>
+      <h2 class="msec">Escola e formação</h2>
+      <div class="mg">
+        <button class="mc" data-m="futschool"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></span><b>Escola de futuros</b><span>Tudo sobre futuros: contratos, margem, ticks, horários, vencimentos, ordens, estratégias, risco, corretoras e impostos.</span><em>14 lições, calculadoras e quiz</em></button>
+        <button class="mc" data-m="career"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-5h4v-4h4V7h4V3"/><path d="M16 3h3v3"/></svg></span><b>Carreira por níveis</b><span>Aprende passo a passo. Começas com ações; Crypto desbloqueia no nível 2 e Futuros no nível 3. Cada missão ensina um hábito profissional.</span><em id="mCar">Novo jogo</em></button>
+        <button class="mc" data-m="learn"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M7 17v4M17 5v3M17 16v3"/><rect x="5" y="6" width="4" height="11" rx="1"/><rect x="15" y="8" width="4" height="8" rx="1"/></svg></span><b>Aprender a ler velas</b><span>Anatomia da vela, padrões, tendência, suporte e resistência. Com quiz no fim.</span><em>Lição + quiz</em></button>
+        <button class="mc" data-m="plan"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10l1.5 1.5 3-3M8.5 15.5l1.5 1.5 3-3M15 10.5h1M15 16h1"/></svg></span><b>Plano e regras</b><span>A matemática do risco, calculadoras, as 12 regras e impostos em Portugal.</span><em>Calculadoras</em></button>
+        <button class="mc" data-m="futtut"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></svg></span><b>Tutorial de futuros</b><span>Fazes uma compra e um short de futuros passo a passo, com a app a guiar-te.</span><em>Prática guiada</em></button>
+        <button class="mc" data-m="howto"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg></span><b>Como comprar e vender</b><span>Long, short, ordens de mercado e limite, stop e alvo, explicado com exemplos.</span><em>Explicação + prática</em></button>
+        <button class="mc" data-m="tut"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10.5 8.5l4 2.5-4 2.5z" fill="currentColor"/></svg></span><b>Tutorial da app</b><span>Visita guiada a todos os botões do simulador.</span><em>2 minutos</em></button>
+      </div>
     </div>
     <div class="mrow">
-      <button data-m="futtut">Tutorial de futuros (passo a passo)</button><button data-m="tut">Ver tutorial</button><button data-m="howto">Aprender a comprar e vender</button>
       <button data-m="reset" class="danger">Apagar todo o progresso</button>
     </div>
     <p class="disc">Simulador educativo. Dinheiro fictício e movimento de preços simulado a partir de cotações reais de dezembro de 2026. Não é aconselhamento financeiro.</p>
@@ -157,52 +169,52 @@ nav button small{font-size:11px;background:var(--pn2);border-radius:8px;padding:
 #trade{display:grid;grid-template-columns:230px minmax(0,1fr) 310px;gap:1px;background:var(--ln);min-height:calc(100vh - 62px)}
 #trade>section{background:var(--pn)}
 .wl{overflow:auto}
-.wl h3{font-size:12px;color:var(--mut);font-weight:600;padding:12px 14px 6px}
+.wl h3{font-size:calc(12px*var(--fz,1));color:var(--mut);font-weight:600;padding:12px 14px 6px}
 .wl button{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:8px 14px;gap:0 8px;border-left:3px solid transparent}
 .wl button.on{background:var(--pn2);border-left-color:var(--ac)}
-.wl button small{color:var(--mut);font-size:12px}
+.wl button small{color:var(--mut);font-size:calc(12px*var(--fz,1))}
 .wl .r{text-align:right}
 .mid{display:flex;flex-direction:column}
 .ahead{display:flex;gap:18px;align-items:baseline;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--ln)}
-.ahead h2{font-size:20px}
-.ahead .px{font-size:22px;font-weight:700}
+.ahead h2{font-size:calc(20px*var(--fz,1))}
+.ahead .px{font-size:calc(22px*var(--fz,1));font-weight:700}
 .tools{display:flex;gap:4px;padding:6px 10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--ln)}
-.tools button{flex:none;padding:4px 10px;border-radius:6px;color:var(--mut);font-weight:600;font-size:13px;min-height:34px}
+.tools button{flex:none;padding:4px 10px;border-radius:6px;color:var(--mut);font-weight:600;font-size:calc(13px*var(--fz,1));min-height:34px}
 .tools button.on{background:var(--acs);color:var(--ink)}
-.tools select{width:auto;padding:4px 8px;font-size:14px;min-height:34px;border-radius:6px}
-@media(max-width:700px){.tools select{font-size:16px}.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}
+.tools select{width:auto;padding:4px 8px;font-size:calc(14px*var(--fz,1));min-height:34px;border-radius:6px}
+@media(max-width:700px){.tools select{font-size:calc(16px*var(--fz,1))}.tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}
 .tools .sep{width:1px;height:20px;background:var(--ln);margin:0 4px}
-#ohlc{font-size:12px;padding:4px 14px;color:var(--mut);min-height:24px}
+#ohlc{font-size:calc(12px*var(--fz,1));padding:4px 14px;color:var(--mut);min-height:24px}
 #cvw{position:relative;flex:1;min-height:380px}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #tvBox{position:absolute;inset:0;z-index:2;background:var(--pn);display:flex;flex-direction:column}#tvBox[hidden]{display:none}
-#tvBox .tvw{flex:1;min-height:0}.tvnote{margin:0;padding:6px 12px;font-size:12px;color:var(--mut);border-top:1px solid var(--ln)}.tvmsg{margin:auto;max-width:46ch;padding:20px;text-align:center}
-#tip{margin:4px 14px 6px;padding:9px 12px;background:var(--acs);border-radius:8px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+#tvBox .tvw{flex:1;min-height:0}.tvnote{margin:0;padding:6px 12px;font-size:calc(12px*var(--fz,1));color:var(--mut);border-top:1px solid var(--ln)}.tvmsg{margin:auto;max-width:46ch;padding:20px;text-align:center}
+#tip{margin:4px 14px 6px;padding:9px 12px;background:var(--acs);border-radius:8px;font-size:calc(13px*var(--fz,1));display:flex;gap:8px;align-items:flex-start}
 #tip b{white-space:nowrap;flex:none}
-#read{border-top:1px solid var(--ln);padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;font-size:13px}
-#read div span{display:block;color:var(--mut);font-size:12px}
-#read div b{font-size:15px}
+#read{border-top:1px solid var(--ln);padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;font-size:calc(13px*var(--fz,1))}
+#read div span{display:block;color:var(--mut);font-size:calc(12px*var(--fz,1))}
+#read div b{font-size:calc(15px*var(--fz,1))}
 #read p{grid-column:1/-1;margin:0;background:var(--pn2);border-radius:8px;padding:10px 12px}
 .miss{display:grid;gap:6px;padding:12px 14px}
-.miss div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;background:var(--pn2);border-radius:8px;font-size:13px}
-.miss i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.miss div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;background:var(--pn2);border-radius:8px;font-size:calc(13px*var(--fz,1))}
+.miss i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:700}
 .miss .ok i{background:var(--up);border-color:var(--up);color:#fff}
 .miss .ok{opacity:.75}.miss .nx{outline:2px solid var(--ac)}
-.ref{font-size:11px;color:var(--mut);padding:4px 14px 8px}
+.ref{font-size:calc(11px*var(--fz,1));color:var(--mut);padding:4px 14px 8px}
 @media(max-width:1000px){#trade{grid-template-columns:minmax(0,1fr)}.wl{display:flex;overflow-x:auto}.wl h3{display:none}.wl button{flex:none;width:auto;border-left:0;border-bottom:3px solid transparent;grid-template-columns:auto}.wl button.on{border-bottom-color:var(--ac)}.wl .r{text-align:left}#cvw{min-height:340px}}
 </style>
 <style>
-#term{--tb:#0b0c0f;--tp:#121318;--tq:#181a20;--tl:#262830;--tx:#d1d4dc;--tm:#7d808c;--tu:#26a69a;--td:#ef5350;--tbl:#2962ff;color-scheme:dark;background:var(--tb);color:var(--tx);font:13px/1.35 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:44px minmax(0,1fr)}
+#term{--tb:#0b0c0f;--tp:#121318;--tq:#181a20;--tl:#262830;--tx:#d1d4dc;--tm:#7d808c;--tu:#26a69a;--td:#ef5350;--tbl:#2962ff;color-scheme:dark;background:var(--tb);color:var(--tx);font:calc(13px*var(--fz,1))/1.35 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:44px minmax(0,1fr)}
 body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display:none!important}
-#term button{color:var(--tx);min-height:30px;border-radius:6px}#term select,#term input{background:var(--tq);border:1px solid var(--tl);color:var(--tx);border-radius:6px;padding:4px 8px;font-size:13px;width:auto}
+#term button{color:var(--tx);min-height:30px;border-radius:6px}#term select,#term input{background:var(--tq);border:1px solid var(--tl);color:var(--tx);border-radius:6px;padding:4px 8px;font-size:calc(13px*var(--fz,1));width:auto}
 #term .up{color:var(--tu)}#term .dn{color:var(--td)}
 .tTop{display:flex;align-items:center;gap:6px 18px;padding:0 10px;border-bottom:1px solid var(--tl);background:var(--tp);min-width:0;overflow-x:auto;white-space:nowrap}
 .tLogo{width:30px;height:30px;display:grid;place-items:center;flex:none}.tLogo i{width:22px;height:22px;border-radius:6px;background:#7132f5;display:block}
 .tAcct{position:relative}.tAcct>button{background:var(--tq);border:1px solid var(--tl);padding:4px 10px;font-weight:600}
 #tAcctMenu{position:fixed;z-index:40;background:var(--tq);border:1px solid var(--tl);border-radius:8px;padding:10px;min-width:260px;white-space:normal;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #tAcctMenu p{margin:0 0 6px}#tAcctMenu button{width:100%;text-align:left;padding:6px 8px;background:var(--tp);margin-top:4px}
-.tKv{color:var(--tm)}.tKv b{color:var(--tx);font-size:15px;margin-left:6px}
-.tRule{color:var(--tm);font-size:12px}.tsp{flex:1}
+.tKv{color:var(--tm)}.tKv b{color:var(--tx);font-size:calc(15px*var(--fz,1));margin-left:6px}
+.tRule{color:var(--tm);font-size:calc(12px*var(--fz,1))}.tsp{flex:1}
 .tTop .tIco{background:none;padding:4px 8px}
 .tTop>*,.tBar>*{flex:none}.tTop>.tsp{flex:1 1 0}.tBar select{min-width:84px}#tSym{min-width:150px;max-width:240px}
 .tBody{display:grid;grid-template-columns:44px minmax(0,1fr) 300px;min-height:0}
@@ -214,46 +226,46 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 .tBar button{background:none;padding:3px 8px;flex:none}.tBar button.on{background:#2a2e39}.tBar .sep{width:1px;height:20px;background:var(--tl);flex:none}
 .tChart{position:relative;min-height:0}#tcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #tIndMenu{position:absolute;z-index:30;top:84px;left:120px;background:var(--tq);border:1px solid var(--tl);border-radius:8px;padding:10px;display:grid;gap:4px;min-width:230px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#tIndMenu label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--tx)}#tIndMenu input{width:auto}#tIndMenu h4{margin:6px 0 2px;font-size:11px;color:var(--tm);font-weight:600}
-.tFoot{display:flex;align-items:center;gap:4px;padding:0 8px;border-top:1px solid var(--tl);overflow-x:auto;white-space:nowrap;font-size:12px;color:var(--tm)}.tFoot button{background:none;padding:2px 7px;min-height:24px;font-size:12px;color:var(--tm)}.tFoot button.on{color:var(--tx);background:#2a2e39}
+#tIndMenu label{display:flex;gap:8px;align-items:center;font-size:calc(13px*var(--fz,1));color:var(--tx)}#tIndMenu input{width:auto}#tIndMenu h4{margin:6px 0 2px;font-size:calc(11px*var(--fz,1));color:var(--tm);font-weight:600}
+.tFoot{display:flex;align-items:center;gap:4px;padding:0 8px;border-top:1px solid var(--tl);overflow-x:auto;white-space:nowrap;font-size:calc(12px*var(--fz,1));color:var(--tm)}.tFoot button{background:none;padding:2px 7px;min-height:24px;font-size:calc(12px*var(--fz,1));color:var(--tm)}.tFoot button.on{color:var(--tx);background:#2a2e39}
 .tSide{border-left:1px solid var(--tl);background:var(--tp);display:grid;grid-template-rows:40px minmax(0,1fr) auto;min-height:0}
 .tTabs{display:flex;border-bottom:1px solid var(--tl)}.tTabs button{flex:1;background:none;border-radius:0;color:var(--tm);font-weight:600}.tTabs button.on{color:var(--tbl);box-shadow:inset 0 -2px 0 var(--tbl)}
 .tPane{min-height:0;overflow:auto;padding:8px}
-.tdHd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.tdHd b{font-size:15px}.tdHd button{background:none;padding:2px 6px}
-.tdG{display:grid;grid-template-columns:.9fr .8fr 1.3fr .8fr .9fr .9fr .9fr;font-size:12px}
-.tdHead{color:var(--tm);font-size:11px;position:sticky;top:0;background:var(--tp);z-index:1}.tdHead span{padding:3px 2px;text-align:center}
+.tdHd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.tdHd b{font-size:calc(15px*var(--fz,1))}.tdHd button{background:none;padding:2px 6px}
+.tdG{display:grid;grid-template-columns:.9fr .8fr 1.3fr .8fr .9fr .9fr .9fr;font-size:calc(12px*var(--fz,1))}
+.tdHead{color:var(--tm);font-size:calc(11px*var(--fz,1));position:sticky;top:0;background:var(--tp);z-index:1}.tdHead span{padding:3px 2px;text-align:center}
 #tdL{overflow-y:auto;max-height:100%}.tdR span{padding:2px 2px;text-align:center;min-height:21px;border-top:1px solid #1b1d24}
 .tdR .mb,.tdR .ma{cursor:pointer;font-weight:700}.tdR .mb{color:var(--tu)}.tdR .ma{color:var(--td)}.tdR .mb:hover{background:rgba(38,166,154,.18)}.tdR .ma:hover{background:rgba(239,83,80,.18)}
 .tdR .bd{color:var(--tu);cursor:pointer}.tdR .ak{color:var(--td);cursor:pointer}.tdR .bd:hover{background:rgba(38,166,154,.12)}.tdR .ak:hover{background:rgba(239,83,80,.12)}
-.tdR .pr{color:var(--tx)}.tdR.last .pr{background:#2a2e39;font-weight:700}.tdR.avg .pr{box-shadow:inset 0 0 0 1px var(--tbl)}.tdR .pl{font-size:11px}.tdR .vo{color:var(--tm);background:linear-gradient(90deg,#2a2e39 var(--v,0%),transparent var(--v,0%))}
-.tdR .tg{font-size:10px;color:#fff;border-radius:3px;padding:0 3px;margin-left:2px}
+.tdR .pr{color:var(--tx)}.tdR.last .pr{background:#2a2e39;font-weight:700}.tdR.avg .pr{box-shadow:inset 0 0 0 1px var(--tbl)}.tdR .pl{font-size:calc(11px*var(--fz,1))}.tdR .vo{color:var(--tm);background:linear-gradient(90deg,#2a2e39 var(--v,0%),transparent var(--v,0%))}
+.tdR .tg{font-size:calc(10px*var(--fz,1));color:#fff;border-radius:3px;padding:0 3px;margin-left:2px}
 .tAct{border-top:1px solid var(--tl);padding:8px;display:grid;gap:6px}
 .tLots{display:flex;gap:4px;align-items:center}.tLots .stp{display:flex;align-items:center;border:1px solid var(--tl);border-radius:6px;flex:1;justify-content:space-between}.tLots .stp button{background:none;width:30px}.tLots .stp span{white-space:nowrap}
 .tLots>button{background:var(--tq);border:1px solid var(--tl);min-width:36px}.tLots>button.on{border-color:var(--tbl)}
 .t2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.t2 button{background:var(--tq);border:1px solid var(--tl);min-height:36px;font-weight:600}
-.t2 .buy{background:var(--tu);border-color:var(--tu);color:#fff!important;min-height:40px;font-size:15px}.t2 .sell{background:var(--td);border-color:var(--td);color:#fff!important;min-height:40px;font-size:15px}
-.tPosL{font-size:12px;color:var(--tm);text-align:center;min-height:16px}
-.tScBig{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tScBig button{min-height:110px;border-radius:10px;font-size:15px;font-weight:700;display:grid;place-items:center;color:#fff!important}.tScBig .sell{background:var(--td)}.tScBig .buy{background:var(--tu)}.tScBig small{display:block;font-size:20px}
-.tSet{position:fixed;z-index:40;background:var(--tq);border:1px solid var(--tl);border-radius:8px;padding:12px;display:grid;gap:8px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tSet label{display:grid;gap:4px;color:var(--tm);font-size:12px}.tSet input{width:100%}
+.t2 .buy{background:var(--tu);border-color:var(--tu);color:#fff!important;min-height:40px;font-size:calc(15px*var(--fz,1))}.t2 .sell{background:var(--td);border-color:var(--td);color:#fff!important;min-height:40px;font-size:calc(15px*var(--fz,1))}
+.tPosL{font-size:calc(12px*var(--fz,1));color:var(--tm);text-align:center;min-height:16px}
+.tScBig{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tScBig button{min-height:110px;border-radius:10px;font-size:calc(15px*var(--fz,1));font-weight:700;display:grid;place-items:center;color:#fff!important}.tScBig .sell{background:var(--td)}.tScBig .buy{background:var(--tu)}.tScBig small{display:block;font-size:calc(20px*var(--fz,1))}
+.tSet{position:fixed;z-index:40;background:var(--tq);border:1px solid var(--tl);border-radius:8px;padding:12px;display:grid;gap:8px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tSet label{display:grid;gap:4px;color:var(--tm);font-size:calc(12px*var(--fz,1))}.tSet input{width:100%}
 .tBody{grid-template-columns:54px minmax(0,1fr) 300px!important}
 .tTools{padding:6px 2px!important;align-items:center}
-.tTools .tgp{display:flex;align-items:center;position:relative}.tTools .tgm{width:38px!important;height:36px!important}.tTools .tgx{width:12px!important;height:36px!important;font-size:12px;color:var(--tm)!important;opacity:.35;border-radius:4px!important}.tTools .tgp:hover .tgx{opacity:1}.tTools .tgx:hover{background:#2a2e39!important}
-.tTools .tgm.on{background:#2a2e39;color:#fff}.tTools .tgm.on svg{color:#2962ff}.tTools .emb{font-size:18px;line-height:1}
+.tTools .tgp{display:flex;align-items:center;position:relative}.tTools .tgm{width:38px!important;height:36px!important}.tTools .tgx{width:12px!important;height:36px!important;font-size:calc(12px*var(--fz,1));color:var(--tm)!important;opacity:.35;border-radius:4px!important}.tTools .tgp:hover .tgx{opacity:1}.tTools .tgx:hover{background:#2a2e39!important}
+.tTools .tgm.on{background:#2a2e39;color:#fff}.tTools .tgm.on svg{color:#2962ff}.tTools .emb{font-size:calc(18px*var(--fz,1));line-height:1}
 .tTools .sep{width:34px}
 #tFly{position:fixed;z-index:60;background:#1e1f24;border:1px solid #2e3038;border-radius:10px;padding:4px 0 8px;max-height:min(80vh,720px);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.6);color:#d1d4dc}
-#tFly h5{font-size:11px;color:#7d808c;letter-spacing:.08em;margin:12px 16px 4px;font-weight:600}#tFly h5:first-child{margin-top:8px}
-#tFly button{display:flex;align-items:center;justify-content:flex-start!important;gap:14px;width:100%;background:none;padding:8px 16px;border-radius:0;text-align:left;color:#d1d4dc;font-size:14px;min-height:40px}#tFly button:hover{background:#2a2e39}#tFly button.on{color:#2962ff}#tFly button svg.ic{width:22px;height:22px;flex:none}
-#tFly kbd{margin-left:auto;color:#7d808c;font:13px Inter,system-ui}
-#tFly .emo{display:grid;grid-template-columns:repeat(6,1fr);padding:4px 8px}#tFly .emo button{justify-content:center;font-size:22px;padding:6px;min-height:42px}
+#tFly h5{font-size:calc(11px*var(--fz,1));color:#7d808c;letter-spacing:.08em;margin:12px 16px 4px;font-weight:600}#tFly h5:first-child{margin-top:8px}
+#tFly button{display:flex;align-items:center;justify-content:flex-start!important;gap:14px;width:100%;background:none;padding:8px 16px;border-radius:0;text-align:left;color:#d1d4dc;font-size:calc(14px*var(--fz,1));min-height:40px}#tFly button:hover{background:#2a2e39}#tFly button.on{color:#2962ff}#tFly button svg.ic{width:22px;height:22px;flex:none}
+#tFly kbd{margin-left:auto;color:#7d808c;font:calc(13px*var(--fz,1)) Inter,system-ui}
+#tFly .emo{display:grid;grid-template-columns:repeat(6,1fr);padding:4px 8px}#tFly .emo button{justify-content:center;font-size:calc(22px*var(--fz,1));padding:6px;min-height:42px}
 #tFt{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;background:#1e1f24;border:1px solid #2e3038;border-radius:8px;padding:3px 4px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 16px);overflow-x:auto}
-#tFt button{background:none;min-height:28px!important;padding:2px 8px;font-size:12px;color:#d1d4dc;flex:none}#tFt button:hover{background:#2a2e39}
+#tFt button{background:none;min-height:28px!important;padding:2px 8px;font-size:calc(12px*var(--fz,1));color:#d1d4dc;flex:none}#tFt button:hover{background:#2a2e39}
 #tFt .sw{width:20px;height:20px;min-height:20px!important;padding:0;border-radius:50%!important;background:var(--c)!important;border:2px solid transparent}#tFt .sw.on{border-color:#fff}#tFt .sep{width:1px;height:18px;background:#2e3038;margin:0 4px;flex:none}
-#tTxtEd{position:absolute;z-index:25;min-width:160px;min-height:34px;background:#1e1f24;color:#fff;border:1px solid #2962ff;border-radius:6px;font:14px Inter,system-ui;padding:6px 8px;resize:both}
+#tTxtEd{position:absolute;z-index:25;min-width:160px;min-height:34px;background:#1e1f24;color:#fff;border:1px solid #2962ff;border-radius:6px;font:calc(14px*var(--fz,1)) Inter,system-ui;padding:6px 8px;resize:both}
 @media(max-width:900px){.tBody{grid-template-columns:minmax(0,1fr)!important}.tTools{flex-direction:row!important}.tTools .tgx{opacity:.8}.tTools .sep{width:1px;height:28px}}
 .tRail{grid-row:1/3;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 10px;background:#0b0c0f;border-right:1px solid var(--tl)}
 .tRail button{width:42px;height:42px;display:grid;place-items:center;background:none;padding:0;border-radius:10px;color:#b2b5be}.tRail button:hover{background:#1e222d}.tRail button.on{background:#1c2b52;color:#5b8cff}.tRail svg.ic{width:23px;height:23px}
 .tRail .tLogo{margin-bottom:6px}.tRail .tLogo i{width:26px;height:26px}.tRail .tsp{flex:1}
-.tRail .tRAv{width:32px;height:32px;border-radius:50%;background:#2962ff!important;color:#fff;font-weight:700;font-size:14px}
+.tRail .tRAv{width:32px;height:32px;border-radius:50%;background:#2962ff!important;color:#fff;font-weight:700;font-size:calc(14px*var(--fz,1))}
 #term{grid-template-columns:60px minmax(0,1fr)}.tTop,.tBody{grid-column:2}
 .tAv{display:inline-block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9b6bff,#5a24d6);vertical-align:-6px;margin-right:8px;box-shadow:0 0 0 2px #2a2e39}
 .tRst{display:flex;align-items:center;gap:6px;border:1px solid var(--tl)!important;color:#ef9a9a!important}.tRst svg.ic{width:17px;height:17px}
@@ -261,52 +273,52 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 #tInd{display:flex;align-items:center;gap:6px}#tInd svg.ic{width:17px;height:17px}
 .t2 .flat{border-color:#7f1d1d!important;color:#ef9a9a!important}
 @media(max-width:900px){#term{grid-template-columns:minmax(0,1fr)}.tRail{grid-row:auto;order:9;position:fixed;left:0;right:0;bottom:0;background:#0b0c0f;z-index:30;justify-content:space-around;flex-direction:row;padding:4px 8px;border-right:0;border-bottom:1px solid var(--tl);overflow-x:auto}.tRail .tLogo{margin:0}.tTop,.tBody{grid-column:1}.tRst span{display:none}}
-.tbb{display:flex;align-items:center;gap:6px;background:none!important;padding:3px 8px!important;border-radius:6px!important;color:#d1d4dc!important;font-size:14px}.tbb:hover{background:#1e222d!important}.tbb svg.ic{width:20px;height:20px}.tbb.on{color:#5b8cff!important}#tSymBtn b{font-weight:600}
+.tbb{display:flex;align-items:center;gap:6px;background:none!important;padding:3px 8px!important;border-radius:6px!important;color:#d1d4dc!important;font-size:calc(14px*var(--fz,1))}.tbb:hover{background:#1e222d!important}.tbb svg.ic{width:20px;height:20px}.tbb.on{color:#5b8cff!important}#tSymBtn b{font-weight:600}
 #tDd{position:fixed;z-index:65;background:#1e1f24;border:1px solid #2e3038;border-radius:10px;padding:4px 0 8px;min-width:220px;max-width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.6);color:#d1d4dc}
-#tDd h5{font-size:11px;color:#7d808c;letter-spacing:.08em;margin:10px 14px 4px;font-weight:600}
-#tDd button{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;background:none;padding:8px 14px;border-radius:0;text-align:left;color:#d1d4dc;font-size:14px;min-height:38px}#tDd button:hover{background:#2a2e39}#tDd button.on{color:#5b8cff}#tDd button[disabled]{opacity:.4}#tDd button span{color:inherit}#tDd button b+span{color:#7d808c;font-size:12px}#tDd kbd{margin-left:auto;color:#7d808c;font:12px Inter}
+#tDd h5{font-size:calc(11px*var(--fz,1));color:#7d808c;letter-spacing:.08em;margin:10px 14px 4px;font-weight:600}
+#tDd button{display:flex;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;background:none;padding:8px 14px;border-radius:0;text-align:left;color:#d1d4dc;font-size:calc(14px*var(--fz,1));min-height:38px}#tDd button:hover{background:#2a2e39}#tDd button.on{color:#5b8cff}#tDd button[disabled]{opacity:.4}#tDd button span{color:inherit}#tDd button b+span{color:#7d808c;font-size:calc(12px*var(--fz,1))}#tDd kbd{margin-left:auto;color:#7d808c;font:calc(12px*var(--fz,1)) Inter}
 #tDd .ddQ{padding:4px 12px 8px}#tDd .ddQ input{width:100%}#tDd .ddE{color:#7d808c;padding:6px 14px;margin:0}
 #tDd .ddPal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:6px 14px}#tDd .ddPal button{width:24px;height:24px;min-height:24px;padding:0;border-radius:5px;background:var(--c)!important;border:2px solid #2e3038}#tDd .ddPal button.on{border-color:#fff}
-#tDd .ddCus{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-size:13px;color:#7d808c}#tDd .ddCus input{width:44px;height:28px;padding:0;border:0;background:none}
+#tDd .ddCus{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-size:calc(13px*var(--fz,1));color:#7d808c}#tDd .ddCus input{width:44px;height:28px;padding:0;border:0;background:none}
 .tBar>.tsp{flex:1 1 0}
 #tFt .ftDrag{display:grid;place-items:center;width:18px;cursor:grab;color:#7d808c}#tFt .ftDrag svg.ic{width:16px;height:16px}
 #tFt button{display:flex;align-items:center;gap:6px}#tFt button svg.ic{width:19px;height:19px}#tFt .ftc{position:relative;flex-direction:column;gap:0;padding:2px 6px}#tFt .ftc i{display:block;width:18px;height:3px;border-radius:2px;margin-top:-1px}#tFt button.on{color:#5b8cff}
-.setG{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setG label{display:grid;gap:4px;font-size:13px}.setG input[type=color]{width:100%;height:34px;padding:0}
+.setG{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setG label{display:grid;gap:4px;font-size:calc(13px*var(--fz,1))}.setG input[type=color]{width:100%;height:34px;padding:0}
 #term.layWide .tBody{grid-template-columns:54px minmax(0,1fr)!important}#term.layWide .tSide{display:none}
 #term.layLeft .tSide{order:-1;border-left:0;border-right:1px solid var(--tl)}#term.layLeft .tBody{grid-template-columns:300px 54px minmax(0,1fr)!important}
 @media(max-width:900px){#term.layLeft .tBody,#term.layWide .tBody{grid-template-columns:minmax(0,1fr)!important}#term.layLeft .tSide{order:0}}
-.tLive{font-weight:700;font-size:12px!important;letter-spacing:.04em;border:1px solid #2e3038!important}.tLive i{width:8px;height:8px;border-radius:50%;background:#787b86;display:inline-block}
+.tLive{font-weight:700;font-size:calc(12px*var(--fz,1))!important;letter-spacing:.04em;border:1px solid #2e3038!important}.tLive i{width:8px;height:8px;border-radius:50%;background:#787b86;display:inline-block}
 .tLive.on{color:#26a69a!important;border-color:#1b5e57!important}.tLive.on i{background:#26a69a;box-shadow:0 0 0 3px rgba(38,166,154,.25);animation:lvP 1.6s infinite}.tLive.sim{color:#ff9800!important}.tLive.sim i{background:#ff9800}.tLive.conn i{background:#2962ff;animation:lvP .8s infinite}
-@keyframes lvP{50%{opacity:.35}}.lvB{font-size:11px;color:#26a69a;font-weight:600;margin-left:6px}.lvT{font-style:normal;color:#26a69a;font-weight:700}
-#tIndMenu .sesL{margin:-2px 0 4px 22px;display:grid;gap:3px}#tIndMenu .sesL label{font-size:12px}#tIndMenu .sesL i{width:10px;height:10px;border-radius:2px;display:inline-block}#tIndMenu .sesL small{color:var(--tm)}
+@keyframes lvP{50%{opacity:.35}}.lvB{font-size:calc(11px*var(--fz,1));color:#26a69a;font-weight:600;margin-left:6px}.lvT{font-style:normal;color:#26a69a;font-weight:700}
+#tIndMenu .sesL{margin:-2px 0 4px 22px;display:grid;gap:3px}#tIndMenu .sesL label{font-size:calc(12px*var(--fz,1))}#tIndMenu .sesL i{width:10px;height:10px;border-radius:2px;display:inline-block}#tIndMenu .sesL small{color:var(--tm)}
 #tIndP{position:fixed;z-index:70;top:56px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 80px);display:flex;flex-direction:column;background:#1e1f24;border:1px solid #2e3038;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);color:#d1d4dc}
-#tIndP .ipH{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}#tIndP .ipH b{font-size:22px;font-weight:600}#tIndP .ipH button{background:none;width:36px;height:36px;padding:0;display:grid;place-items:center}#tIndP .ipH svg{width:24px;height:24px}
-#tIndP .ipS{display:flex;align-items:center;gap:10px;border-top:1px solid #2e3038;border-bottom:1px solid #2e3038;padding:10px 16px}#tIndP .ipS svg{width:22px;height:22px;color:#7d808c}#tIndP .ipS input{flex:1;background:none!important;border:0!important;font-size:17px;padding:6px 0;color:#d1d4dc;outline:none}
-#tIndL{overflow-y:auto;padding:4px 0 10px}#tIndL h5{font-size:12px;color:#7d808c;letter-spacing:.08em;margin:12px 24px 6px;font-weight:600}
-#tIndL button{display:flex;align-items:center;gap:10px;width:100%;background:none;border-radius:0;padding:9px 24px;text-align:left;justify-content:flex-start!important;color:#d1d4dc;font-size:15.5px;min-height:42px}#tIndL button:hover{background:#2a2e39}#tIndL button.on{color:#5b8cff}
-#tIndL button small{margin-left:auto;color:#5d606b;font-size:11px}#tIndL button b{color:#5b8cff;width:14px}#tIndL .ibg{font-style:normal;background:#2962ff;color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px;letter-spacing:.04em}
-#tIndL .sesL{margin:0 24px 6px 40px;display:grid;gap:4px}#tIndL .sesL label{font-size:13px;display:flex;align-items:center;gap:6px;color:#d1d4dc}#tIndL .sesL input{width:auto}#tIndL .sesL i{width:10px;height:10px;border-radius:2px;display:inline-block}#tIndL .sesL small{color:#7d808c}
+#tIndP .ipH{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}#tIndP .ipH b{font-size:calc(22px*var(--fz,1));font-weight:600}#tIndP .ipH button{background:none;width:36px;height:36px;padding:0;display:grid;place-items:center}#tIndP .ipH svg{width:24px;height:24px}
+#tIndP .ipS{display:flex;align-items:center;gap:10px;border-top:1px solid #2e3038;border-bottom:1px solid #2e3038;padding:10px 16px}#tIndP .ipS svg{width:22px;height:22px;color:#7d808c}#tIndP .ipS input{flex:1;background:none!important;border:0!important;font-size:calc(17px*var(--fz,1));padding:6px 0;color:#d1d4dc;outline:none}
+#tIndL{overflow-y:auto;padding:4px 0 10px}#tIndL h5{font-size:calc(12px*var(--fz,1));color:#7d808c;letter-spacing:.08em;margin:12px 24px 6px;font-weight:600}
+#tIndL button{display:flex;align-items:center;gap:10px;width:100%;background:none;border-radius:0;padding:9px 24px;text-align:left;justify-content:flex-start!important;color:#d1d4dc;font-size:calc(15.5px*var(--fz,1));min-height:42px}#tIndL button:hover{background:#2a2e39}#tIndL button.on{color:#5b8cff}
+#tIndL button small{margin-left:auto;color:#5d606b;font-size:calc(11px*var(--fz,1))}#tIndL button b{color:#5b8cff;width:14px}#tIndL .ibg{font-style:normal;background:#2962ff;color:#fff;font-size:calc(11px*var(--fz,1));font-weight:700;border-radius:5px;padding:2px 7px;letter-spacing:.04em}
+#tIndL .sesL{margin:0 24px 6px 40px;display:grid;gap:4px}#tIndL .sesL label{font-size:calc(13px*var(--fz,1));display:flex;align-items:center;gap:6px;color:#d1d4dc}#tIndL .sesL input{width:auto}#tIndL .sesL i{width:10px;height:10px;border-radius:2px;display:inline-block}#tIndL .sesL small{color:#7d808c}
 @media(max-width:900px){#tIndP{top:0;left:0;transform:none;width:100vw;max-height:100vh;height:100vh;border-radius:0}}
 #tCorner{position:absolute;z-index:15;display:flex;gap:6px}#tCorner button{width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;background:#0b0c0f;border:1px solid #3a3e4a;border-radius:7px;color:#d1d4dc}#tCorner button:hover{background:#1e222d}#tCorner button.on{color:#5b8cff;border-color:#2962ff}#tCorner svg{width:18px;height:18px}
 #term:fullscreen{height:100vh}
-.pstDisc{font-size:12px;color:var(--mut);margin:-6px 0 6px}.pstC{margin-top:14px}.pstC h3{margin:0 0 4px}.pstC p.mut{margin:0 0 10px;font-size:13px}.pstC canvas{width:100%;display:block}
+.pstDisc{font-size:calc(12px*var(--fz,1));color:var(--mut);margin:-6px 0 6px}.pstC{margin-top:14px}.pstC h3{margin:0 0 4px}.pstC p.mut{margin:0 0 10px;font-size:calc(13px*var(--fz,1))}.pstC canvas{width:100%;display:block}
 .pst2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pst2 .pstC{margin-top:14px}@media(max-width:820px){.pst2{grid-template-columns:1fr}}
-.pstLeg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-bottom:6px}.pstLeg span{display:flex;align-items:center;gap:6px}.pstLeg i{width:14px;height:3px;border-radius:2px;display:inline-block}.pstLeg i.dash{height:0;border-top:2px dashed;background:none}
+.pstLeg{display:flex;gap:16px;font-size:calc(12px*var(--fz,1));color:var(--mut);margin-bottom:6px}.pstLeg span{display:flex;align-items:center;gap:6px}.pstLeg i{width:14px;height:3px;border-radius:2px;display:inline-block}.pstLeg i.dash{height:0;border-top:2px dashed;background:none}
 .pgBar{position:relative;height:14px;border-radius:7px;background:var(--pn2);overflow:visible;margin-top:6px}.pgBar i{display:block;height:100%;border-radius:7px}.pgBar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
-.pgLab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}#pstGauge p{margin:10px 0 0}
-.pstTw{overflow-x:auto}.pstT{width:100%;border-collapse:collapse;font-size:14px}.pstT th,.pstT td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.pstT th{color:var(--mut);font-weight:500;font-size:12px}
-#pstTip{position:fixed;z-index:80;pointer-events:none;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25);color:var(--ink)}
+.pgLab{display:flex;justify-content:space-between;font-size:calc(12px*var(--fz,1));color:var(--mut);margin-top:4px}#pstGauge p{margin:10px 0 0}
+.pstTw{overflow-x:auto}.pstT{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fz,1))}.pstT th,.pstT td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}.pstT th{color:var(--mut);font-weight:500;font-size:calc(12px*var(--fz,1))}
+#pstTip{position:fixed;z-index:80;pointer-events:none;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:calc(13px*var(--fz,1));line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.25);color:var(--ink)}
 .kpi .bad b{color:var(--dn)}
-@media(max-width:600px){#pstKpi{grid-template-columns:1fr 1fr;gap:8px}#pstKpi b{font-size:19px}#pstKpi div{padding:10px 12px}}
+@media(max-width:600px){#pstKpi{grid-template-columns:1fr 1fr;gap:8px}#pstKpi b{font-size:calc(19px*var(--fz,1))}#pstKpi div{padding:10px 12px}}
 @media(max-width:900px){
  #term{padding-bottom:var(--actH,190px)}
  .tMain{grid-template-rows:38px minmax(280px,calc(100svh - 370px)) 30px!important}
  #term .tAct{position:fixed;left:0;right:0;bottom:var(--railH,50px);z-index:35;background:var(--tp);border-top:1px solid var(--tl);box-shadow:0 -8px 20px rgba(0,0,0,.45);padding:6px 8px;gap:5px;display:grid;grid-template-columns:repeat(6,1fr)}
  #term .tAct>.tLots,#term .tAct>.t2:nth-of-type(2),#term .tAct>.tPosL{grid-column:1/-1}
  #term .tAct>.t2{gap:4px}#term .tAct>.t2:not(:nth-of-type(2)){grid-column:span 2}
- #term .tAct>.t2:not(:nth-of-type(2)) button{min-height:30px;font-size:10.5px;padding:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #term .tAct>.t2:not(:nth-of-type(2)) button{min-height:30px;font-size:calc(10.5px*var(--fz,1));padding:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #term .tAct .t2 .buy,#term .tAct .t2 .sell{min-height:40px}
- #term .tAct .tLots button{min-height:30px}#term .tAct .tPosL{margin:0;font-size:11px}
+ #term .tAct .tLots button{min-height:30px}#term .tAct .tPosL{margin:0;font-size:calc(11px*var(--fz,1))}
  body.termOn #toast{top:96px!important;bottom:auto!important;left:12px;right:12px}
  #term .tAct .shT{display:inline}#term .tAct .lgT{display:none}
 }
@@ -315,17 +327,17 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 @media(max-width:900px){
  body.termOn{overflow:hidden}
  #term:not([hidden]){height:100svh!important;min-height:0!important;padding-bottom:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:52px 30px minmax(0,1fr) auto auto!important;display:grid!important}
- #term .mBal{grid-row:2;align-items:center;gap:14px;padding:0 12px;font-size:13px;color:var(--tm);background:var(--tp);border-bottom:1px solid var(--tl);white-space:nowrap;overflow-x:auto}#term .mBal b{color:#e8e9ee;font-weight:600;margin-left:4px}#term .mBal .mb1 b{font-size:15px}#term .mBal .bad{color:#ef5350}
+ #term .mBal{grid-row:2;align-items:center;gap:14px;padding:0 12px;font-size:calc(13px*var(--fz,1));color:var(--tm);background:var(--tp);border-bottom:1px solid var(--tl);white-space:nowrap;overflow-x:auto}#term .mBal b{color:#e8e9ee;font-weight:600;margin-left:4px}#term .mBal .mb1 b{font-size:calc(15px*var(--fz,1))}#term .mBal .bad{color:#ef5350}
  #term .mOnly{display:flex!important}
  #term .tTop,#term .tRail,#term .tAct,#term .tFoot,#term #tCorner,#term #tSymBtn,#term .tBar>.tsp+span,#term .tBar [data-tsp]{display:none!important}
  #term .mTop{grid-row:1;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--tl);background:var(--tp)}
- #term .mSym{display:flex;align-items:center;gap:8px;background:none!important;padding:4px 2px!important;font-size:19px;color:#e8e9ee!important;min-width:0}#term .mSym b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#term .mSym svg{width:22px;height:22px;flex:none}
+ #term .mSym{display:flex;align-items:center;gap:8px;background:none!important;padding:4px 2px!important;font-size:calc(19px*var(--fz,1));color:#e8e9ee!important;min-width:0}#term .mSym b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#term .mSym svg{width:22px;height:22px;flex:none}
  #term .mIc{background:none!important;width:40px;height:40px;padding:0!important;display:grid;place-items:center;color:#d1d4dc!important}#term .mIc svg{width:22px;height:22px}
- #term .mDepth{background:#2962ff!important;color:#fff!important;font-weight:600;border-radius:10px!important;padding:0 14px!important;min-height:38px!important;font-size:15px;white-space:nowrap}#term .mDepth.on{background:#1c2b52!important;color:#5b8cff!important}
+ #term .mDepth{background:#2962ff!important;color:#fff!important;font-weight:600;border-radius:10px!important;padding:0 14px!important;min-height:38px!important;font-size:calc(15px*var(--fz,1));white-space:nowrap}#term .mDepth.on{background:#1c2b52!important;color:#5b8cff!important}
  #term .mAv{width:36px;height:36px;min-height:36px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#9b6bff,#5a24d6)!important;color:#fff!important;font-weight:700;padding:0!important}
  #term .tBody{grid-row:3;display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:44px minmax(0,1fr)!important;grid-template-areas:"bar bar" "tools chart";min-height:0}
  #term .tMain{display:contents!important}
- #term .tBar{grid-area:bar;height:44px;gap:2px;padding:0 6px;justify-content:space-between;border-bottom:1px solid var(--tl)}#term .tBar .tbb{padding:4px 6px!important}#term .tBar #tInd{font-size:0!important;gap:0}#term .tBar #tInd svg{width:21px;height:21px}#term .tBar .tLive{font-size:10px!important;padding:2px 6px!important}
+ #term .tBar{grid-area:bar;height:44px;gap:2px;padding:0 6px;justify-content:space-between;border-bottom:1px solid var(--tl)}#term .tBar .tbb{padding:4px 6px!important}#term .tBar #tInd{font-size:0!important;gap:0}#term .tBar #tInd svg{width:21px;height:21px}#term .tBar .tLive{font-size:calc(10px*var(--fz,1))!important;padding:2px 6px!important}
  #term .tTools{grid-area:tools;flex-direction:column!important;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--tl)!important;border-bottom:0!important;padding:4px 0!important;align-items:center;flex-wrap:nowrap}
  #term .tTools .tgp{flex:none}#term .tTools .tgm{width:34px!important;height:34px!important}#term .tTools .tgx{display:none!important}#term .tTools .sep{width:26px!important;height:1px!important;margin:4px 0!important}
  #term .tChart{grid-area:chart;min-height:0}
@@ -334,40 +346,40 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  #term.depth .tSide #tdL{max-height:none!important}#term.depth .tPane{overflow:auto}
  #term .mTrade{grid-row:4;flex-direction:column;gap:8px;padding:10px 12px 6px;border-top:1px solid var(--tl);background:var(--tb)}
  #term .mRow{display:flex;align-items:center;gap:10px}
- #term .mOt{background:none!important;border:1px solid #3a3e4a!important;border-radius:10px!important;padding:0 12px!important;min-height:40px!important;font-size:16px;color:#e8e9ee!important}#term .mOt .on{color:#26a69a}
- #term .mPx{display:flex;align-items:center;border:1px solid #3a3e4a;border-radius:10px;min-height:40px}#term .mPx[hidden]{display:none!important}#term .mPx button{background:none!important;width:34px;min-height:38px!important;font-size:18px;padding:0!important}#term .mPx span{font-weight:600;font-size:15px;padding:0 4px;cursor:pointer}
+ #term .mOt{background:none!important;border:1px solid #3a3e4a!important;border-radius:10px!important;padding:0 12px!important;min-height:40px!important;font-size:calc(16px*var(--fz,1));color:#e8e9ee!important}#term .mOt .on{color:#26a69a}
+ #term .mPx{display:flex;align-items:center;border:1px solid #3a3e4a;border-radius:10px;min-height:40px}#term .mPx[hidden]{display:none!important}#term .mPx button{background:none!important;width:34px;min-height:38px!important;font-size:calc(18px*var(--fz,1));padding:0!important}#term .mPx span{font-weight:600;font-size:calc(15px*var(--fz,1));padding:0 4px;cursor:pointer}
  #term .mBS{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px}
- #term .mBuy,#term .mSell{min-height:48px!important;border-radius:10px!important;font-size:21px;font-weight:600;color:#fff!important}#term .mBuy{background:#0e8a6a!important}#term .mSell{background:#b8323f!important}
- #term .mLot{display:flex;align-items:center;justify-content:space-between;border:1px solid #3a3e4a;border-radius:10px;min-height:48px}#term .mLot button{background:none!important;width:34px;font-size:20px;min-height:46px!important;padding:0!important}#term .mLot b{font-size:18px}#term .mLot small{color:var(--tm);font-size:14px}
- #term .mPos{margin:0;text-align:center;font-size:12px;color:var(--tm);min-height:0}#term .mPos:empty{display:none}
+ #term .mBuy,#term .mSell{min-height:48px!important;border-radius:10px!important;font-size:calc(21px*var(--fz,1));font-weight:600;color:#fff!important}#term .mBuy{background:#0e8a6a!important}#term .mSell{background:#b8323f!important}
+ #term .mLot{display:flex;align-items:center;justify-content:space-between;border:1px solid #3a3e4a;border-radius:10px;min-height:48px}#term .mLot button{background:none!important;width:34px;font-size:calc(20px*var(--fz,1));min-height:46px!important;padding:0!important}#term .mLot b{font-size:calc(18px*var(--fz,1))}#term .mLot small{color:var(--tm);font-size:calc(14px*var(--fz,1))}
+ #term .mPos{margin:0;text-align:center;font-size:calc(12px*var(--fz,1));color:var(--tm);min-height:0}#term .mPos:empty{display:none}
  #term .mNavW{grid-row:5;align-items:center;gap:8px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:var(--tb)}
  #term .mNav{flex:1;display:grid;grid-template-columns:repeat(4,1fr);background:#18191d;border:1px solid #26282e;border-radius:22px;padding:6px 4px}
- #term .mNav button,#term .mAcct,#term .mMore{background:none!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#b2b5be!important;padding:2px 0!important;min-height:44px!important;position:relative}
+ #term .mNav button,#term .mAcct,#term .mMore{background:none!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:calc(12px*var(--fz,1));color:#b2b5be!important;padding:2px 0!important;min-height:44px!important;position:relative}
  #term .mNav button svg,#term .mAcct svg,#term .mMore svg{width:23px;height:23px}#term .mNav button.on{color:#fff!important}#term .mNav button.on svg{color:#5b8cff}
- #term .mNav i{position:absolute;top:0;right:22%;background:#2962ff;color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px}
+ #term .mNav i{position:absolute;top:0;right:22%;background:#2962ff;color:#fff;font-style:normal;font-size:calc(10px*var(--fz,1));border-radius:9px;padding:0 5px;line-height:16px}
  #term .mAcct{background:#18191d!important;border:1px solid #26282e!important;border-radius:22px!important;padding:6px 14px!important;max-width:96px}#term .mAcct span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}
  #term .mMore{width:30px;order:2}#term .mNav{order:0}#term .mAcct{order:1}#term .tSimL{display:none!important}
  #term .mSpd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}#term .mSpd button{background:#2a2e39!important;min-height:40px!important;border-radius:10px!important}#term .mSpd button.on{background:#2962ff!important;color:#fff!important}
  #term .mSheet{position:fixed;left:0;right:0;bottom:0;max-height:75svh;z-index:70;background:#1e1f24;border-top:1px solid #2e3038;border-radius:16px 16px 0 0;box-shadow:0 -16px 40px rgba(0,0,0,.6);display:flex!important;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}#term .mSheet[hidden]{display:none!important}
- #term .mSh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}#term .mSh b{font-size:19px}#term .mSh button{background:none!important;width:36px;height:36px;padding:0!important;display:grid;place-items:center}#term .mSh svg{width:22px;height:22px}
- #term #mShB{overflow:auto;padding:0 16px 16px}#term #mShB h5{font-size:11px;color:#7d808c;letter-spacing:.08em;margin:14px 0 6px}
+ #term .mSh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}#term .mSh b{font-size:calc(19px*var(--fz,1))}#term .mSh button{background:none!important;width:36px;height:36px;padding:0!important;display:grid;place-items:center}#term .mSh svg{width:22px;height:22px}
+ #term #mShB{overflow:auto;padding:0 16px 16px}#term #mShB h5{font-size:calc(11px*var(--fz,1));color:#7d808c;letter-spacing:.08em;margin:14px 0 6px}
  #term .mPi{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2e3038}#term .mPi small{color:#7d808c}#term .mPi button{background:#2a2e39!important;min-height:34px!important;padding:0 12px!important;border-radius:8px!important}
  #term .mPa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#term .mPa button{min-height:42px!important;background:#2a2e39!important;border-radius:10px!important}#term .mPa .flat{color:#ef9a9a!important;border:1px solid #7f1d1d!important}
- #term .mGo{display:grid;gap:6px}#term .mGo button{background:#2a2e39!important;min-height:46px!important;border-radius:10px!important;text-align:left;justify-content:flex-start!important;padding:0 14px!important;font-size:15px}
+ #term .mGo{display:grid;gap:6px}#term .mGo button{background:#2a2e39!important;min-height:46px!important;border-radius:10px!important;text-align:left;justify-content:flex-start!important;padding:0 14px!important;font-size:calc(15px*var(--fz,1))}
  body.termOn #toast{top:130px!important}
- #tDd .ddCk{display:flex;gap:8px;align-items:center;padding:6px 14px;font-size:14px}#tDd .ddCk input{width:auto}#tDd .ddG{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px}#tDd .ddG label{display:grid;gap:4px;font-size:12px;color:#7d808c}#tDd .ddG small{font-size:11px}
- #tAcctMenu .amK{font-size:13px}
+ #tDd .ddCk{display:flex;gap:8px;align-items:center;padding:6px 14px;font-size:calc(14px*var(--fz,1))}#tDd .ddCk input{width:auto}#tDd .ddG{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px}#tDd .ddG label{display:grid;gap:4px;font-size:calc(12px*var(--fz,1));color:#7d808c}#tDd .ddG small{font-size:calc(11px*var(--fz,1))}
+ #tAcctMenu .amK{font-size:calc(13px*var(--fz,1))}
 }
 #qBar{display:none}.rdTg{display:none}.tkSh{display:none}#tkBack{display:none}
 @media(max-width:900px){
  body.qOn{padding-bottom:84px}
  body.qOn #qBar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:55;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--pn);border-top:1px solid var(--ln);box-shadow:0 -8px 24px rgba(0,0,0,.18)}
- #qBar .qB,#qBar .qS{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border-radius:12px;color:#fff;font-weight:700;font-size:16px;line-height:1.15}#qBar .qB{background:var(--up)}#qBar .qS{background:var(--dn)}#qBar b{font-weight:600;font-size:13px;opacity:.95}
- #qBar .qMid{display:flex;flex-direction:column;align-items:center;min-width:84px;font-size:13px;cursor:pointer}#qBar .qMid small{color:var(--mut);font-size:11.5px}
+ #qBar .qB,#qBar .qS{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border-radius:12px;color:#fff;font-weight:700;font-size:calc(16px*var(--fz,1));line-height:1.15}#qBar .qB{background:var(--up)}#qBar .qS{background:var(--dn)}#qBar b{font-weight:600;font-size:calc(13px*var(--fz,1));opacity:.95}
+ #qBar .qMid{display:flex;flex-direction:column;align-items:center;min-width:84px;font-size:calc(13px*var(--fz,1));cursor:pointer}#qBar .qMid small{color:var(--mut);font-size:calc(11.5px*var(--fz,1))}
  body.qOn #ticket{position:fixed!important;left:0;right:0;bottom:0;top:auto;z-index:65;max-height:86svh;overflow-y:auto;margin:0!important;border-radius:18px 18px 0 0!important;transform:translateY(105%);transition:transform .22s ease;box-shadow:0 -18px 50px rgba(0,0,0,.35);padding-top:0!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;background:var(--pn)}
  body.qOn.tkOpen #ticket{transform:none}
  body.qOn #tkBack:not([hidden]){display:block;position:fixed;inset:0;z-index:62;background:rgba(5,4,10,.45)}
- body.qOn .tkSh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--pn);padding:12px 2px 8px;margin-bottom:4px}body.qOn .tkSh b{font-size:18px}body.qOn .tkSh button{background:var(--pn2);width:36px;height:36px;min-height:36px;border-radius:50%;padding:0}
+ body.qOn .tkSh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--pn);padding:12px 2px 8px;margin-bottom:4px}body.qOn .tkSh b{font-size:calc(18px*var(--fz,1))}body.qOn .tkSh button{background:var(--pn2);width:36px;height:36px;min-height:36px;border-radius:50%;padding:0}
  body.qOn .tkGrip{position:absolute;left:50%;top:5px;width:40px;height:4px;border-radius:2px;background:var(--ln);transform:translateX(-50%)}
  body.qOn .rdTg{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--pn2);border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600;color:var(--ink)}body.qOn.rdOpen .rdTg span{transform:rotate(180deg)}
  body.qOn:not(.rdOpen) #read,body.qOn:not(.rdOpen) #trade .ref{display:none!important}
@@ -375,6 +387,27 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
  body.qOn #tGo{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px var(--pn)}
  body.qOn #toast{bottom:auto;top:12px}
 }
+.msec{font-size:calc(13px*var(--fz,1));letter-spacing:.12em;text-transform:uppercase;color:#a99fd0;margin:26px 0 10px;font-weight:600}
+#menu .mg1{grid-template-columns:1fr!important}#menu .mcSchool{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px}#menu .mcSchool b{font-size:calc(20px*var(--fz,1))}#menu .mcSchool span{flex:1 1 300px}
+#menu.hub #mgMain,#menu.hub .mg1,#menu.hub .msec:not(#mHub .msec){display:none!important}
+#menu .mBack{background:none;color:#c9b5ff;font-weight:600;padding:8px 0;margin-top:10px}
+#menu .mc .mci{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(201,181,255,.12);margin-bottom:4px}#menu .mc.hero .mci{background:rgba(255,255,255,.18);color:#fff}
+#menu .mc .mci svg.ic{width:30px;height:30px}
+#modeChip{font-size:calc(12px*var(--fz,1));color:var(--mut);background:var(--pn2);border:1px solid var(--ln);border-radius:999px;padding:3px 10px;white-space:nowrap}#modeChip b{color:var(--ink)}
+#tAdv{border:1px solid var(--ln);border-radius:10px;padding:0 12px}#tAdv>summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:calc(14px*var(--fz,1))}#tAdv[open]{padding-bottom:12px}#tAdv>div{display:grid;gap:10px}
+#tErr{margin:0;font-size:calc(13px*var(--fz,1));font-weight:600;color:var(--dn)}#tErr.warn{color:var(--warn)}#tErr:empty{display:none}#tGo[aria-disabled=true]{opacity:.55}
+.kbdH{font-size:calc(12px*var(--fz,1));color:var(--mut);margin:0}.kbdH kbd{font:inherit;font-weight:600;border:1px solid var(--ln);border-radius:5px;padding:0 5px;background:var(--pn2)}
+@media(max-width:900px){.kbdH{display:none}}
+.mTopR{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mGear{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#ecebf3;border-radius:999px;padding:8px 14px;font-weight:600}.mGear svg.ic{width:20px;height:20px}.mGear:hover{background:rgba(255,255,255,.14)}
+.hGear{background:none;width:36px;height:36px;padding:0;display:grid;place-items:center;color:var(--mut);border-radius:50%}.hGear:hover{background:var(--pn2);color:var(--ink)}.hGear svg.ic{width:20px;height:20px}
+@media(max-width:600px){.mGear span{display:none}.mGear{padding:8px}}
+.uSet{display:grid;gap:18px}.uRow{display:grid;gap:6px}.uRow small,.uTg small{color:var(--mut);font-size:calc(13px*var(--fz,1))}
+.uSeg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:3px}.uSeg button{background:none;border-radius:8px;min-height:40px;font-weight:600;color:var(--ink)}.uSeg button.on{background:var(--ac);color:#fff}
+.uPrev{margin:4px 0 0;padding:10px 12px;border-radius:8px;background:var(--pn2)}
+.uTg{display:flex;align-items:center;justify-content:space-between;gap:14px}.uTg span{display:grid;gap:3px}.uTg input{width:22px;height:22px;flex:none;accent-color:var(--ac)}
+.uNote{margin:0;font-size:calc(13px*var(--fz,1));color:var(--mut)}
+body.noMotion *,body.noMotion *::before,body.noMotion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 #tOrder .tk{padding:0}#tOrder #ticket{background:transparent}
 @media(max-width:900px){#term{height:auto;min-height:100vh;grid-template-rows:auto auto}.tTop{height:44px}.tBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}.tTools{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--tl)}.tTools .sep{width:1px;height:auto;margin:2px 4px}.tMain{grid-template-rows:38px 380px 30px}.tSide{border-left:0;border-top:1px solid var(--tl);grid-template-rows:40px auto auto}#tdL{max-height:420px}#tIndMenu{left:8px;top:80px}}
 </style>
@@ -419,7 +452,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
         <button id="tUndo" type="button" class="tbb" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="tRedo" type="button" class="tbb" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button id="tAlert" type="button" class="tbb" style="order:0" title="Alertas de preço" aria-label="Alertas de preço"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 4.5l3-2M20 4.5l-3-2"/></svg></button>
         <span class="tsp"></span>
         
-        <button id="tLive" type="button" class="tbb tLive off"><i></i>SIM</button><span class="tSimL" style="color:var(--tm);font-size:12px">Sim</span><button data-tsp="0" type="button">Pausa</button><button data-tsp="1" type="button">1×</button><button data-tsp="4" type="button">4×</button><button data-tsp="16" type="button">16×</button>
+        <button id="tLive" type="button" class="tbb tLive off"><i></i>SIM</button><span class="tSimL" style="color:var(--tm);font-size:calc(12px*var(--fz,1))">Sim</span><button data-tsp="0" type="button">Pausa</button><button data-tsp="1" type="button">1×</button><button data-tsp="4" type="button">4×</button><button data-tsp="16" type="button">16×</button>
       </div>
       <div class="tChart" id="tChartW"><canvas id="tcv" aria-label="Gráfico de velas com as tuas posições"></canvas><div id="tCorner" role="toolbar" aria-label="Vista do gráfico"><button type="button" data-cr="now" title="Ir para a vela atual" aria-label="Ir para a vela atual"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" data-cr="max" title="Maximizar o gráfico (esconder painéis)" aria-label="Maximizar o gráfico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg></button><button type="button" data-cr="fs" title="Ecrã inteiro" aria-label="Ecrã inteiro"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button></div><div id="tFt" hidden role="toolbar" aria-label="Opções do desenho selecionado"></div><div id="tIndMenu" hidden></div></div>
       <div class="tFoot"><button data-rg="5y" type="button">5y</button><button data-rg="1y" type="button">1y</button><button data-rg="6m" type="button">6m</button><button data-rg="3m" type="button">3m</button><button data-rg="1mo" type="button">1m</button><button data-rg="5d" type="button">5d</button><button data-rg="1d" type="button">1d</button><span class="tsp"></span><span id="tClock"></span><span>· ETH</span><button id="tPct" type="button">%</button><button id="tLogSc" type="button">log</button><button id="tAutoSc" type="button" class="on">auto</button></div>
@@ -427,7 +460,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
     <div class="tSide">
       <div class="tTabs"><button data-tt="scalp" type="button">Scalp</button><button data-tt="dom" type="button" class="on">DOM</button><button data-tt="order" type="button">Order</button></div>
       <div class="tPane" id="tPaneW">
-        <div id="tScalp" hidden><div class="tScBig"><button class="sell" data-ta="sell" type="button">Sell<small id="tScB"></small></button><button class="buy" data-ta="buy" type="button">Buy<small id="tScA"></small></button></div><p class="tPosL" id="tScS" style="margin:8px 0"></p><p style="color:var(--tm);font-size:12px;margin:0">Scalp: compra e venda a mercado com um toque. Entras sem stop nem alvo, como na Lucid: arrasta o SL e o TP a partir da linha de entrada no gráfico, ou liga o bracket automático na roda dentada do DOM.</p></div>
+        <div id="tScalp" hidden><div class="tScBig"><button class="sell" data-ta="sell" type="button">Sell<small id="tScB"></small></button><button class="buy" data-ta="buy" type="button">Buy<small id="tScA"></small></button></div><p class="tPosL" id="tScS" style="margin:8px 0"></p><p style="color:var(--tm);font-size:calc(12px*var(--fz,1));margin:0">Scalp: compra e venda a mercado com um toque. Entras sem stop nem alvo, como na Lucid: arrasta o SL e o TP a partir da linha de entrada no gráfico, ou liga o bracket automático na roda dentada do DOM.</p></div>
         <div id="tDom"><div class="tdHd"><b id="tDomSym"></b><span><button id="tDomCtr" type="button" title="Centrar no preço" aria-label="Centrar no preço">⇕</button><button id="tDomSet" type="button" title="Definições do bracket" aria-label="Definições do bracket">⚙</button></span></div>
           <div class="tdG tdHead"><span>My Bid</span><span>Bid</span><span>Price</span><span>Ask</span><span>My Ask</span><span>P&amp;L</span><span>Vol</span></div>
           <div id="tdL"></div></div>
@@ -455,8 +488,8 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 <main id="trade">
   <section class="wl" id="wl"></section>
   <section class="mid">
-    <style>#propBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));background:var(--pn);border-bottom:1px solid var(--ln)}#propBar>div{padding:8px 12px;font-size:12px;box-shadow:inset -1px -1px 0 var(--ln)}#propBar span{display:block;color:var(--mut)}#propBar b{font-size:15px}#propBar .pbar{height:5px;background:var(--pn2);border-radius:3px;margin-top:4px;overflow:hidden}#propBar .pbar i{display:block;height:100%}#propBar .phase{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;color:#fff}
-#futBar{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:13px;background:var(--pn2)}#futBar span{display:inline-flex;align-items:center;gap:6px}.dlbar{width:90px;height:8px;background:var(--ln);border-radius:4px;display:inline-block;overflow:hidden}.dlbar i{display:block;height:100%;background:var(--dn)}</style>
+    <style>#propBar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));background:var(--pn);border-bottom:1px solid var(--ln)}#propBar>div{padding:8px 12px;font-size:calc(12px*var(--fz,1));box-shadow:inset -1px -1px 0 var(--ln)}#propBar span{display:block;color:var(--mut)}#propBar b{font-size:calc(15px*var(--fz,1))}#propBar .pbar{height:5px;background:var(--pn2);border-radius:3px;margin-top:4px;overflow:hidden}#propBar .pbar i{display:block;height:100%}#propBar .phase{display:inline-block;padding:2px 8px;border-radius:10px;font-size:calc(12px*var(--fz,1));font-weight:700;color:#fff}
+#futBar{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:calc(13px*var(--fz,1));background:var(--pn2)}#futBar span{display:inline-flex;align-items:center;gap:6px}.dlbar{width:90px;height:8px;background:var(--ln);border-radius:4px;display:inline-block;overflow:hidden}.dlbar i{display:block;height:100%;background:var(--dn)}</style>
     <div class="ahead">
       <h2 id="aName">—</h2>
       <span class="px" id="aPx">—</span>
@@ -491,21 +524,21 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
   .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--pn2);border-radius:8px;padding:3px}
   .seg button{border-radius:6px;font-weight:700;min-height:38px}
   .seg .b.on{background:var(--up);color:#fff}.seg .s.on{background:var(--dn);color:#fff}
-  .seg2{display:flex;gap:4px}.seg2 button{flex:1;border-radius:6px;background:var(--pn2);font-weight:600;font-size:13px;min-height:36px}.seg2 button.on{background:var(--acs);outline:1px solid var(--ac)}
-  .tk label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+  .seg2{display:flex;gap:4px}.seg2 button{flex:1;border-radius:6px;background:var(--pn2);font-weight:600;font-size:calc(13px*var(--fz,1));min-height:36px}.seg2 button.on{background:var(--acs);outline:1px solid var(--ac)}
+  .tk label{font-size:calc(12px*var(--fz,1));color:var(--mut);display:grid;gap:4px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .ba{display:flex;justify-content:space-between;font-size:13px}
-  .sum{background:var(--pn2);border-radius:8px;padding:10px;font-size:13px;display:grid;gap:3px}
+  .ba{display:flex;justify-content:space-between;font-size:calc(13px*var(--fz,1))}
+  .sum{background:var(--pn2);border-radius:8px;padding:10px;font-size:calc(13px*var(--fz,1));display:grid;gap:3px}
   .sum div{display:flex;justify-content:space-between;gap:8px}
-  .go{border-radius:8px;font-weight:700;color:#fff;min-height:46px;font-size:16px}
+  .go{border-radius:8px;font-weight:700;color:#fff;min-height:46px;font-size:calc(16px*var(--fz,1))}
   .go.b{background:var(--up)}.go.s{background:var(--dn)}
-  details.ipde{background:var(--pn2);border-radius:8px;padding:8px 10px;font-size:13px}
+  details.ipde{background:var(--pn2);border-radius:8px;padding:8px 10px;font-size:calc(13px*var(--fz,1))}
   details.ipde summary{cursor:pointer;font-weight:600}
-  details.ipde label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:13px;margin-top:6px}
+  details.ipde label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:calc(13px*var(--fz,1));margin-top:6px}
   details.ipde input{width:auto;margin-top:3px}
-    .fh{font-size:12px;min-height:16px;color:var(--mut)}.fh.bad{color:var(--warn)}
-#tPlain{margin:0;font-size:13px;background:var(--acs);border-radius:8px;padding:9px 11px;line-height:1.45}#tPlain:empty{display:none}
-  .link{color:var(--ac);font-weight:600;font-size:13px;min-height:30px;text-align:left}
+    .fh{font-size:calc(12px*var(--fz,1));min-height:16px;color:var(--mut)}.fh.bad{color:var(--warn)}
+#tPlain{margin:0;font-size:calc(13px*var(--fz,1));background:var(--acs);border-radius:8px;padding:9px 11px;line-height:1.45}#tPlain:empty{display:none}
+  .link{color:var(--ac);font-weight:600;font-size:calc(13px*var(--fz,1));min-height:30px;text-align:left}
   </style>
   <div id="tkBack" hidden></div>
   <section class="tk" id="ticket">
@@ -514,23 +547,23 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
     <style>
     #ticket.domOn>:not(#rTabs):not(#dom):not(style){display:none!important}
     #dom{display:grid;gap:8px}
-    .domTop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.domTop b{font-size:16px}
+    .domTop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.domTop b{font-size:calc(16px*var(--fz,1))}
     .domQty{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.domQty button{background:var(--pn2);border:1px solid var(--ln);border-radius:6px;min-height:34px;min-width:36px;font-weight:600}.domQty button.on{border-color:var(--ac);background:var(--acs)}.domQty input{width:64px}
     .domBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.domBtns button{border-radius:8px;font-weight:700;min-height:42px;background:var(--pn2);border:1px solid var(--ln)}.domBtns .b{background:var(--up);color:#fff;border:0}.domBtns .s{background:var(--dn);color:#fff;border:0}
-    .ladder{border:1px solid var(--ln);border-radius:8px;overflow-y:auto;max-height:min(62vh,520px);font-size:13px;user-select:none;overscroll-behavior:contain}
+    .ladder{border:1px solid var(--ln);border-radius:8px;overflow-y:auto;max-height:min(62vh,520px);font-size:calc(13px*var(--fz,1));user-select:none;overscroll-behavior:contain}
     .lr{display:grid;grid-template-columns:1fr .8fr 1.2fr .8fr 1fr;border-top:1px solid var(--ln)}.lr:first-child{border-top:0}
     .lr span{padding:3px 6px;min-height:24px;display:flex;align-items:center;justify-content:center}
     .lr .lb{cursor:pointer;color:var(--up);font-weight:700}.lr .ls{cursor:pointer;color:var(--dn);font-weight:700}
     .lr .lb:hover{background:color-mix(in srgb,var(--up) 15%,transparent)}.lr .ls:hover{background:color-mix(in srgb,var(--dn) 15%,transparent)}
     .lr .lbs{color:var(--up);background:color-mix(in srgb,var(--up) 8%,transparent)}.lr .las{color:var(--dn);background:color-mix(in srgb,var(--dn) 8%,transparent)}
     .lr .lp{font-weight:600}.lr.last .lp{background:var(--ac);color:#fff}.lr.avg .lp{outline:2px solid #3b82f6;outline-offset:-2px}
-    .lr .tag{font-size:10px;padding:1px 4px;border-radius:4px;margin-left:4px;color:#fff}
-    .domHelp{font-size:12px;margin:0}
+    .lr .tag{font-size:calc(10px*var(--fz,1));padding:1px 4px;border-radius:4px;margin-left:4px;color:#fff}
+    .domHelp{font-size:calc(12px*var(--fz,1));margin:0}
     </style>
     <div id="dom" hidden>
       <div class="domTop"><b id="domSym"></b><span id="domPos" class="mut"></span></div>
-      <div class="domQty" id="domQty"><span class="mut" style="font-size:12px">Qtd</span><button type="button" data-dq="1" class="on">1</button><button type="button" data-dq="2">2</button><button type="button" data-dq="3">3</button><button type="button" data-dq="5">5</button><button type="button" data-dq="10">10</button><input id="domQ" type="text" inputmode="numeric" value="1" aria-label="Quantidade de contratos"></div>
-      <label style="font-size:12px;color:var(--mut);display:grid;gap:4px">Bracket automático (stop / alvo em ticks)<select id="domAtm"><option value="0">Sem bracket</option><option value="8">Stop 8 / Alvo 16</option><option value="16" selected>Stop 16 / Alvo 32</option><option value="24">Stop 24 / Alvo 48</option><option value="40">Stop 40 / Alvo 80</option></select></label>
+      <div class="domQty" id="domQty"><span class="mut" style="font-size:calc(12px*var(--fz,1))">Qtd</span><button type="button" data-dq="1" class="on">1</button><button type="button" data-dq="2">2</button><button type="button" data-dq="3">3</button><button type="button" data-dq="5">5</button><button type="button" data-dq="10">10</button><input id="domQ" type="text" inputmode="numeric" value="1" aria-label="Quantidade de contratos"></div>
+      <label style="font-size:calc(12px*var(--fz,1));color:var(--mut);display:grid;gap:4px">Bracket automático (stop / alvo em ticks)<select id="domAtm"><option value="0">Sem bracket</option><option value="8">Stop 8 / Alvo 16</option><option value="16" selected>Stop 16 / Alvo 32</option><option value="24">Stop 24 / Alvo 48</option><option value="40">Stop 40 / Alvo 80</option></select></label>
       <div class="domBtns" id="domBtns"><button type="button" class="b" data-dm="buy">Comprar mercado</button><button type="button" class="s" data-dm="sell">Vender mercado</button><button type="button" data-dm="flat">Fechar tudo</button><button type="button" data-dm="rev">Inverter</button><button type="button" data-dm="cxl">Cancelar ordens</button><button type="button" data-dm="ctr">Centrar</button></div>
       <div class="ladder" id="ladder" role="grid" aria-label="Escada de preços: coluna Comprar à esquerda, Vender à direita"></div>
       <p class="mut domHelp">Toca em <b class="up">Comprar</b> numa linha abaixo do preço para uma compra limite, ou em <b class="dn">Vender</b> acima do preço para uma venda limite. Tocar do outro lado do preço executa já, a mercado. Toca numa ordem tua para a cancelar. O bracket escolhido junta-se a cada entrada.</p>
@@ -539,7 +572,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
     <button class="link" id="futTutBtn" type="button" hidden>Tutorial de futuros: faz uma compra e um short passo a passo</button>
     <div class="seg"><button class="b on" data-side="buy" id="tB">Comprar</button><button class="s" data-side="sell" id="tS">Vender</button></div>
     <div class="seg2"><button data-ot="mkt" class="on">Mercado</button><button data-ot="lmt">Limite</button></div>
-    <div class="ba"><span>Bid <b class="dn" id="tBid">—</b></span><span>Ask <b class="up" id="tAsk">—</b></span></div>
+    <div class="ba"><span title="Preço a que vendes agora">Bid · vendes a <b class="dn" id="tBid">—</b></span><span title="Preço a que compras agora">Ask · compras a <b class="up" id="tAsk">—</b></span></div>
     <label id="lmtL" hidden>Preço limite<input id="tLmt" type="text" inputmode="decimal" autocomplete="off"></label>
     <div class="row2" id="qtyRow">
       <label id="qL">Quantidade<input id="tQty" type="text" inputmode="text" autocomplete="off" placeholder="número ou 50%"></label>
@@ -551,25 +584,29 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
       <label>Take-profit<input id="tTp" type="text" inputmode="text" autocomplete="off" placeholder="preço, 2% ou $100"><small id="tpH" class="fh"></small></label>
     </div>
     <div id="futRow" hidden style="display:grid;gap:8px">
-      <div class="chips" id="tickChips"><span class="mut" style="font-size:12px;align-self:center">Stop em ticks:</span><button type="button" data-tk="8">8</button><button type="button" data-tk="16">16</button><button type="button" data-tk="24">24</button><button type="button" data-tk="40">40</button><button type="button" data-tk2="2">Alvo 2R</button></div>
+      <div class="chips" id="tickChips"><span class="mut" style="font-size:calc(12px*var(--fz,1));align-self:center">Stop em ticks:</span><button type="button" data-tk="8">8</button><button type="button" data-tk="16">16</button><button type="button" data-tk="24">24</button><button type="button" data-tk="40">40</button><button type="button" data-tk2="2">Alvo 2R</button></div>
       <div class="row2"><label>Margem<select id="tMM"><option value="on">Overnight (bolsa CME)</option><option value="day">Intradiária (corretora)</option></select></label><label>Limite de perda diária (US$)<input id="tDLL" type="text" inputmode="decimal" autocomplete="off"></label></div>
     </div>
+    <details id="tAdv"><summary>Avançado: tamanho pelo risco, sugestão de stop e checklist</summary><div>
     <div class="row2" id="riskRow">
       <label>Risco por trade (%)<input id="tRisk" type="text" inputmode="decimal" autocomplete="off" value="1"></label>
       <button class="link" id="tSize" type="button">Calcular tamanho pelo risco</button>
     </div>
     <button class="link" id="tAuto" type="button">Sugerir stop/alvo (1,5× ATR, alvo 2R)</button>
-    <div class="sum" id="tSum"></div>
     <details class="ipde" id="ipde"><summary>Checklist IPDE antes de entrar</summary>
       <label><input type="checkbox" id="i1">Identificar: vi tendência, zona de suporte/resistência e o que o preço está a fazer.</label>
       <label><input type="checkbox" id="i2">Prever: tenho uma hipótese clara e sei o que a invalida.</label>
       <label><input type="checkbox" id="i3">Decidir: stop, alvo e tamanho definidos antes de clicar; risco ≤ 1–2%.</label>
       <label><input type="checkbox" id="i4">Executar: vou respeitar o plano, sem mexer no stop por emoção.</label>
     </details>
+    </div></details>
+    <div class="sum" id="tSum"></div>
     <p id="tPlain"></p>
+    <p id="tErr" role="alert"></p>
     <button class="go b" id="tGo">Comprar</button>
-    <p id="tMsg" style="margin:0;font-size:13px;font-weight:600"></p>
-    <div class="mut" style="font-size:12px" id="tFee"></div>
+    <p class="kbdH">Atalhos: <kbd>B</kbd> comprar · <kbd>S</kbd> vender · <kbd>Enter</kbd> enviar · <kbd>Espaço</kbd> pausa · <kbd>Esc</kbd> fechar</p>
+    <p id="tMsg" style="margin:0;font-size:calc(13px*var(--fz,1));font-weight:600"></p>
+    <div class="mut" style="font-size:calc(12px*var(--fz,1))" id="tFee"></div>
   </section>
 
   <style>
@@ -578,17 +615,17 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
   .btabs button{flex:none;padding:6px 12px;border-radius:6px;color:var(--mut);font-weight:600;white-space:nowrap;min-height:36px}
   .btabs button.on{background:var(--acs);color:var(--ink)}
   .btabs .sp{flex:1}
-  table{width:100%;border-collapse:collapse;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:calc(13px*var(--fz,1))}
   th{color:var(--mut);font-weight:500;text-align:left;padding:8px 10px;white-space:nowrap}
   td{padding:8px 10px;border-top:1px solid var(--ln);white-space:nowrap}
-  td button{background:var(--pn2);border-radius:6px;padding:4px 10px;min-height:32px;font-size:12px;font-weight:600}
+  td button{background:var(--pn2);border-radius:6px;padding:4px 10px;min-height:32px;font-size:calc(12px*var(--fz,1));font-weight:600}
   .empty{padding:18px;color:var(--mut)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln)}
   .stats div{background:var(--pn);padding:12px 14px}
-  .stats b{display:block;font-size:20px}
-  .stats span{font-size:12px;color:var(--mut)}
+  .stats b{display:block;font-size:calc(20px*var(--fz,1))}
+  .stats span{font-size:calc(12px*var(--fz,1));color:var(--mut)}
   .coach{padding:10px 14px;display:grid;gap:6px;max-height:280px;overflow:auto}
-  .coach p{margin:0;padding:8px 10px;border-radius:8px;background:var(--pn2);border-left:3px solid var(--ac);font-size:13px}
+  .coach p{margin:0;padding:8px 10px;border-radius:8px;background:var(--pn2);border-left:3px solid var(--ac);font-size:calc(13px*var(--fz,1))}
   .coach p.w{border-left-color:var(--warn)}.coach p.g{border-left-color:var(--up)}.coach p.b{border-left-color:var(--dn)}
   </style>
   <section class="bot">
@@ -603,17 +640,17 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 <style>
 .page{max-width:1240px;margin:0 auto;padding:28px 16px 60px;display:none}
 .page.on{display:block}
-.page h1{font-size:clamp(30px,5vw,46px);margin-bottom:10px}
-.page h2{font-size:24px;margin:36px 0 10px}
+.page h1{font-size:calc(clamp(30px,5vw,46px)*var(--fz,1));margin-bottom:10px}
+.page h2{font-size:calc(24px*var(--fz,1));margin:36px 0 10px}
 .page p,.page li{max-width:70ch}
-.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.lead{font-size:calc(18px*var(--fz,1));color:var(--mut);max-width:62ch}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px}
-.card h3{font-size:17px;margin-bottom:6px}
+.card h3{font-size:calc(17px*var(--fz,1));margin-bottom:6px}
 .pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .pats svg{width:100%;height:110px;background:var(--pn2);border-radius:8px;margin-bottom:8px}
-.ind h3{display:flex;justify-content:space-between;gap:6px 8px;align-items:baseline;flex-wrap:wrap}.ind h3 .tag{white-space:nowrap}.ind dl{margin:8px 0;font-size:14px}.ind dt{font-weight:700;margin-top:6px}.ind dd{margin:0}.ind .btn2{margin-top:8px}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--pn2);margin-right:4px}
+.ind h3{display:flex;justify-content:space-between;gap:6px 8px;align-items:baseline;flex-wrap:wrap}.ind h3 .tag{white-space:nowrap}.ind dl{margin:8px 0;font-size:calc(14px*var(--fz,1))}.ind dt{font-weight:700;margin-top:6px}.ind dd{margin:0}.ind .btn2{margin-top:8px}
+.tag{display:inline-block;font-size:calc(12px*var(--fz,1));padding:2px 8px;border-radius:10px;background:var(--pn2);margin-right:4px}
 </style>
 <div class="page" id="learn">
   <h1>Como ler uma vela</h1>
@@ -675,12 +712,12 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 <style>
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:18px 0}
 .kpi div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
-.kpi span{color:var(--mut);font-size:13px;display:block}
-.kpi b{font-size:24px;display:block;margin-top:2px}
-.kpi small{color:var(--mut);font-size:12px}
-.kpi .big{background:var(--ac);border-color:var(--ac);color:#fff}.kpi .big span,.kpi .big small{color:#e7dcff}.kpi .big b{font-size:32px}
+.kpi span{color:var(--mut);font-size:calc(13px*var(--fz,1));display:block}
+.kpi b{font-size:calc(24px*var(--fz,1));display:block;margin-top:2px}
+.kpi small{color:var(--mut);font-size:calc(12px*var(--fz,1))}
+.kpi .big{background:var(--ac);border-color:var(--ac);color:#fff}.kpi .big span,.kpi .big small{color:#e7dcff}.kpi .big b{font-size:calc(32px*var(--fz,1))}
 #eqc{width:100%;height:220px;display:block}
-.alloc div{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.alloc div{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:8px 0;font-size:calc(13px*var(--fz,1))}
 .alloc .bar{background:var(--pn2);border-radius:6px;height:22px;overflow:hidden}
 .alloc .bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
 </style>
@@ -709,7 +746,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
   <p class="lead" id="wLead"></p>
   <div class="kpi" id="wKpi"></div>
   <div class="grid2">
-    <div class="card"><h3>Evolução do património</h3><p class="mut" style="margin:0 0 8px;font-size:13px">Um ponto por vela fechada. A linha tracejada é o capital inicial.</p><svg id="eqc"></svg></div>
+    <div class="card"><h3>Evolução do património</h3><p class="mut" style="margin:0 0 8px;font-size:calc(13px*var(--fz,1))">Um ponto por vela fechada. A linha tracejada é o capital inicial.</p><svg id="eqc"></svg></div>
     <div class="card"><h3>Onde está o teu dinheiro</h3><div class="alloc" id="wAlloc"></div></div>
   </div>
   <h2>Posições abertas</h2>
@@ -738,7 +775,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
       <label>Rendimento mensal desejado (€)<input id="cM" type="text" inputmode="decimal" value="1000"></label>
       <label>Retorno anual realista (%)<input id="cR" type="text" inputmode="decimal" value="8"></label>
     </div>
-    <p id="cOut" style="font-size:18px"></p>
+    <p id="cOut" style="font-size:calc(18px*var(--fz,1))"></p>
     <p class="mut">Referência: o S&amp;P 500 rendeu historicamente cerca de 10% ao ano em média, com anos de −20% ou −40% pelo meio. Quem promete 5% ao mês está a prometer ~80% ao ano.</p>
   </div>
 
@@ -748,7 +785,7 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
       <label>Taxa de acerto (%)<input id="eW" type="text" inputmode="decimal" value="45"></label>
       <label>Risco:retorno (ganho médio ÷ perda média)<input id="eR" type="text" inputmode="decimal" value="2"></label>
     </div>
-    <p id="eOut" style="font-size:18px"></p>
+    <p id="eOut" style="font-size:calc(18px*var(--fz,1))"></p>
     <p class="mut">Com alvo de 2R só precisas de acertar 34% das vezes para empatar (antes de custos). Por isso os profissionais aceitam perder mais vezes do que ganham.</p>
   </div>
 
@@ -772,34 +809,34 @@ body.termOn>header,body.termOn>#hud,body.termOn>.foot,body.termOn>#trade{display
 <style>
 #toast{position:fixed;right:16px;top:16px;display:grid;gap:8px;z-index:60;pointer-events:none;max-width:min(380px,calc(100vw - 32px))}
 body.termOn #toast{top:56px}
-#toast p{margin:0;background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast p{margin:0;background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;font-size:calc(13px*var(--fz,1));box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #toast p.w{border-left-color:var(--warn)}#toast p.g{border-left-color:var(--up)}#toast p.b{border-left-color:var(--dn)}
 </style>
 <style>
 #futschool .toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:3}
-#futschool .toc a{flex:none;color:var(--ink);text-decoration:none;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:13px}
+#futschool .toc a{flex:none;color:var(--ink);text-decoration:none;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:calc(13px*var(--fz,1))}
 #futschool h2{scroll-margin-top:60px}
-.spec{width:100%;border-collapse:collapse;font-size:14px;background:var(--pn);border-radius:12px;overflow:hidden}
+.spec{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fz,1));background:var(--pn);border-radius:12px;overflow:hidden}
 .spec th,.spec td{padding:9px 10px;border-top:1px solid var(--ln);text-align:left;white-space:nowrap}
 .spec th{color:var(--mut);font-weight:500;border-top:0}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
 .kv div{background:var(--pn2);border-radius:10px;padding:10px 12px}
-.kv span{display:block;color:var(--mut);font-size:12px}.kv b{font-size:18px}
+.kv span{display:block;color:var(--mut);font-size:calc(12px*var(--fz,1))}.kv b{font-size:calc(18px*var(--fz,1))}
 .calc .row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
-.calc label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+.calc label{font-size:calc(12px*var(--fz,1));color:var(--mut);display:grid;gap:4px}
 .steps{display:grid;gap:8px;counter-reset:st;padding:0;list-style:none}
 .steps li{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 12px 10px 46px;position:relative}
-.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;font-size:calc(13px*var(--fz,1));font-weight:700;display:grid;place-items:center}
 .strat{border-left:4px solid var(--ac)}
-.strat dl{margin:6px 0 0;font-size:14px}.strat dt{font-weight:700;margin-top:6px}.strat dd{margin:0}
-.timeline div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
-.timeline .bar{height:10px;border-radius:5px;display:block;margin-bottom:3px}.timeline small{display:block;font-size:13px;color:var(--mut)}.timeline small b{color:var(--ink)}
+.strat dl{margin:6px 0 0;font-size:calc(14px*var(--fz,1))}.strat dt{font-weight:700;margin-top:6px}.strat dd{margin:0}
+.timeline div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:calc(14px*var(--fz,1))}
+.timeline .bar{height:10px;border-radius:5px;display:block;margin-bottom:3px}.timeline small{display:block;font-size:calc(13px*var(--fz,1));color:var(--mut)}.timeline small b{color:var(--ink)}
 .fq ol{padding-left:20px;display:grid;gap:14px}
 .fq li p{margin:0 0 6px;font-weight:600}
-.fq label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.fq label{display:flex;gap:8px;align-items:flex-start;font-size:calc(14px*var(--fz,1));padding:6px 8px;border-radius:8px;cursor:pointer}
 .fq label input{width:auto;margin-top:3px}
 .fq label.ok{background:color-mix(in srgb,var(--up) 18%,transparent)}.fq label.bad{background:color-mix(in srgb,var(--dn) 18%,transparent)}
-.fq .why{font-size:13px;color:var(--mut);margin:4px 0 0}
+.fq .why{font-size:calc(13px*var(--fz,1));color:var(--mut);margin:4px 0 0}
 </style>
 <div class="page" id="futschool">
   <h1>Escola de futuros</h1>
@@ -817,7 +854,7 @@ body.termOn #toast{top:56px}
   <h2 id="f2">2. Os contratos do simulador</h2>
   <p>O valor do tick é o número mais importante: diz quanto ganhas ou perdes por cada movimento mínimo do preço, por contrato.</p>
   <div class="scroll"><table class="spec"><thead><tr><th>Contrato</th><th>Ativo</th><th>1 ponto vale</th><th>Tick mínimo</th><th>Valor do tick</th><th>Valor de 1 contrato</th></tr></thead><tbody id="specBody"></tbody></table></div>
-  <p class="mut" style="font-size:13px">Os micros (M) são 1/10 dos minis. Em 2026 a CME lançou também o E-nano S&amp;P 500 (NES), 1/10 do micro, para contas muito pequenas. Os valores dos contratos acima usam os preços atuais do simulador.</p>
+  <p class="mut" style="font-size:calc(13px*var(--fz,1))">Os micros (M) são 1/10 dos minis. Em 2026 a CME lançou também o E-nano S&amp;P 500 (NES), 1/10 do micro, para contas muito pequenas. Os valores dos contratos acima usam os preços atuais do simulador.</p>
 
   <h2 id="f3">3. Margem e alavancagem</h2>
   <div class="grid2">
@@ -829,7 +866,7 @@ body.termOn #toast{top:56px}
 
   <h2 id="f4">4. Ticks e resultado</h2>
   <div class="grid2">
-    <div class="card"><h3>A fórmula de tudo</h3><p style="font-size:18px;margin:0 0 8px"><b>Resultado = ticks × valor do tick × contratos</b></p><p style="margin:0">Exemplo: compras 2 MES e o preço sobe 6 pontos. 6 pontos = 24 ticks (4 ticks por ponto). 24 × US$ 1,25 × 2 = <b>US$ 60</b>. Pensa sempre em ticks e em dólares por contrato, nunca em percentagem.</p></div>
+    <div class="card"><h3>A fórmula de tudo</h3><p style="font-size:calc(18px*var(--fz,1));margin:0 0 8px"><b>Resultado = ticks × valor do tick × contratos</b></p><p style="margin:0">Exemplo: compras 2 MES e o preço sobe 6 pontos. 6 pontos = 24 ticks (4 ticks por ponto). 24 × US$ 1,25 × 2 = <b>US$ 60</b>. Pensa sempre em ticks e em dólares por contrato, nunca em percentagem.</p></div>
     <div class="card calc"><h3>Calculadora de ticks</h3>
       <div class="row3"><label>Contrato<select id="tkC"></select></label><label>Ticks<input id="tkT" type="text" inputmode="decimal" value="20"></label><label>Contratos<input id="tkQ" type="text" inputmode="decimal" value="1"></label></div>
       <div class="kv" id="tkOut"></div></div>
@@ -846,7 +883,7 @@ body.termOn #toast{top:56px}
   <h2 id="f6">6. Horários (em Lisboa)</h2>
   <p>Os futuros da CME negoceiam de domingo às 23:00 até sexta às 22:00 (hora de Lisboa), com uma pausa diária das 22:00 às 23:00. Normalmente são 5 horas de diferença para Nova Iorque; em algumas semanas de março e de outubro/novembro são 4, por causa da mudança de hora. O volume não é igual ao longo do dia:</p>
   <div class="card timeline" id="sessTL"></div>
-  <p class="mut" style="font-size:13px">O simulador usa este padrão: a volatilidade muda com a hora simulada, que aparece por cima do gráfico de futuros.</p>
+  <p class="mut" style="font-size:calc(13px*var(--fz,1))">O simulador usa este padrão: a volatilidade muda com a hora simulada, que aparece por cima do gráfico de futuros.</p>
 
   <h2 id="f7">7. Vencimento e rollover</h2>
   <div class="grid2">
@@ -907,28 +944,28 @@ body.termOn #toast{top:56px}
     <li><b>Englobamento obrigatório:</b> se os ativos forem detidos menos de 365 dias e o teu rendimento coletável estiver no último escalão de IRS. Em futuros quase tudo é detido menos de 365 dias.</li>
     <li>Ao englobar, as perdas podem ser reportadas e abatidas nos 5 anos seguintes.</li>
     <li>Corretora estrangeira: declara no Anexo J (e Anexo G). Confirma sempre com um contabilista, sobretudo com atividade em recibos verdes.</li>
-  </ul><p class="mut" style="margin:10px 0 0;font-size:13px">Informação geral, não é aconselhamento fiscal nem financeiro.</p></div>
+  </ul><p class="mut" style="margin:10px 0 0;font-size:calc(13px*var(--fz,1))">Informação geral, não é aconselhamento fiscal nem financeiro.</p></div>
 
   <h2 id="fquiz">Quiz: estás pronto?</h2>
-  <div class="card fq"><p class="mut" style="margin-top:0">Acerta 8 em 10 para cumprir a primeira missão do treino de futuros.</p><ol id="fqList"></ol><button class="btn" id="fqGo" type="button">Corrigir</button> <button class="btn2" id="fqRe" type="button" hidden>Repetir</button><p id="fqRes" style="font-size:18px;font-weight:600"></p></div>
-  <p class="mut" style="font-size:12px;margin-top:20px">Fontes: CME Group (contratos, horários, margens indicativas, E-nano S&amp;P 500), TradeZero e NinjaTrader (especificações do MES), BrokerChooser e Rankia (corretoras e margens intradiárias), DECO Proteste, CGD e ECO (fiscalidade). Margens e regras mudam: confirma sempre na tua corretora.</p>
+  <div class="card fq"><p class="mut" style="margin-top:0">Acerta 8 em 10 para cumprir a primeira missão do treino de futuros.</p><ol id="fqList"></ol><button class="btn" id="fqGo" type="button">Corrigir</button> <button class="btn2" id="fqRe" type="button" hidden>Repetir</button><p id="fqRes" style="font-size:calc(18px*var(--fz,1));font-weight:600"></p></div>
+  <p class="mut" style="font-size:calc(12px*var(--fz,1));margin-top:20px">Fontes: CME Group (contratos, horários, margens indicativas, E-nano S&amp;P 500), TradeZero e NinjaTrader (especificações do MES), BrokerChooser e Rankia (corretoras e margens intradiárias), DECO Proteste, CGD e ECO (fiscalidade). Margens e regras mudam: confirma sempre na tua corretora.</p>
 </div>
 
 <style>
 .foot{border-top:1px solid var(--ln);background:var(--pn);padding:22px 16px 40px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
-.foot p{flex-basis:100%;text-align:center;margin:0 0 4px;color:var(--mut);font-size:13px}
+.foot p{flex-basis:100%;text-align:center;margin:0 0 4px;color:var(--mut);font-size:calc(13px*var(--fz,1))}
 .danger{color:var(--dn)!important;border-color:var(--dn)!important}
 .ov{display:none;position:fixed;inset:0;background:rgba(5,4,10,.7);z-index:80;align-items:center;justify-content:center;padding:16px}
 .ov.on{display:flex}
 .ov .box{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:22px;max-width:480px;width:100%;max-height:88vh;overflow:auto}
-.ov .box h2{font-size:24px;margin-bottom:8px}
+.ov .box h2{font-size:calc(24px*var(--fz,1));margin-bottom:8px}
 .ov .mB{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.lvh{font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 2px}
+.lvh{font-size:calc(12px*var(--fz,1));font-weight:700;color:var(--mut);margin:10px 0 2px}
 #tutBlock{display:none;position:fixed;inset:0;z-index:90}
 #tutHole{display:none;position:fixed;z-index:91;border-radius:10px;box-shadow:0 0 0 9999px rgba(5,4,10,.72);outline:2px solid var(--ac);pointer-events:none;transition:all .25s}
 #tutCard{display:none;position:fixed;z-index:92;background:var(--pn);border:1px solid var(--ac);border-radius:14px;padding:16px;width:min(380px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.45)}
-#tutCard h3{font-size:18px;margin:2px 0 6px}
-#tutCard p{margin:0 0 12px;font-size:14px}
+#tutCard h3{font-size:calc(18px*var(--fz,1));margin:2px 0 6px}
+#tutCard p{margin:0 0 12px;font-size:calc(14px*var(--fz,1))}
 #tutCard .tb{display:flex;gap:8px;align-items:center}
 #tutCard .tb span{flex:1}
 #tutCard .bar{height:4px;background:var(--ln);border-radius:2px;margin-bottom:10px;overflow:hidden}
@@ -946,13 +983,13 @@ body.termOn #toast{top:56px}
   <div class="tb"><button class="link" id="tutSkip" style="color:var(--mut)">Saltar tutorial</button><span></span><button class="btn2" id="tutPrev">Anterior</button><button class="btn" id="tutNext">Seguinte</button></div></div>
 <style>
 #gp{position:fixed;left:16px;bottom:16px;z-index:66;width:min(390px,calc(100vw - 32px));background:var(--pn);border:2px solid var(--ac);border-radius:14px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
-#gp h3{font-size:17px;margin:2px 0 6px}#gp p{margin:0 0 10px;font-size:14px;line-height:1.5}
-#gp .tb{display:flex;gap:8px;align-items:center}#gp .tb span{flex:1;font-size:12px;color:var(--mut)}
+#gp h3{font-size:calc(17px*var(--fz,1));margin:2px 0 6px}#gp p{margin:0 0 10px;font-size:calc(14px*var(--fz,1));line-height:1.5}
+#gp .tb{display:flex;gap:8px;align-items:center}#gp .tb span{flex:1;font-size:calc(12px*var(--fz,1));color:var(--mut)}
 #gp .bar{height:4px;background:var(--ln);border-radius:2px;margin-bottom:8px;overflow:hidden}#gp .bar i{display:block;height:100%;background:var(--ac)}
 @media(max-width:760px){#gp{top:8px;bottom:auto;left:8px;right:8px;width:auto}}
 .gpring{outline:3px solid var(--ac)!important;outline-offset:3px;border-radius:8px;animation:gpr 1.2s infinite}@keyframes gpr{50%{outline-color:transparent}}
 .how svg{width:100%;height:auto;background:var(--pn2);border-radius:10px}
-.how table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.how td,.how th{border-top:1px solid var(--ln);padding:7px 6px;text-align:left}.how th{color:var(--mut);font-weight:500}
+.how table{width:100%;border-collapse:collapse;font-size:calc(14px*var(--fz,1));margin:10px 0}.how td,.how th{border-top:1px solid var(--ln);padding:7px 6px;text-align:left}.how th{color:var(--mut);font-weight:500}
 </style>
 <div id="gp" hidden role="dialog" aria-label="Prática guiada"><div class="bar"><i id="gpBar"></i></div><small class="mut" id="gpN"></small><h3 id="gpT"></h3><p id="gpX"></p>
   <div class="tb"><button class="link" id="gpQ" style="color:var(--mut)">Sair da prática</button><span id="gpW"></span><button class="btn" id="gpNext">Seguinte</button></div></div>
@@ -1449,7 +1486,7 @@ function missHTML(){const L=lvl(),nx=nextMiss(),fm=S.mode==='futures';let h='',g
   const ok=S.done.includes(i);h+=`<div class="${ok?'ok':i===nx?'nx':''}" style="${m[3]>L?'opacity:.45':''}"><i>${ok?'✓':i+1}</i><span><b>${m[0]}</b> <span class="mut">+${100*m[3]} XP</span><br><span class="mut">${m[1]}</span></span></div>`});return h}
 function checkMissions(){if(!S.cap||tutOn||S.mode==='free'||S.mode==='prop')return;const before=lvl(),nw=[];ML().forEach((m,i)=>{if(!S.done.includes(i)&&m[2]()){S.done.push(i);S.xp+=100*m[3];nw.push(m)}});if(!nw.length)return;
   const after=lvl(),nx=nextMiss();let x=nw.map(m=>`<p style="margin:4px 0"><b class="up">✓ ${m[0]}</b> · +${100*m[3]} XP</p>`).join('');
-  if(after>before)x+=`<p style="margin:12px 0 4px;font-size:17px"><b>Subiste ao nível ${after}: ${LN(after)}</b></p><p style="margin:0">${LU(after)||''}</p>`;
+  if(after>before)x+=`<p style="margin:12px 0 4px;font-size:calc(17px*var(--fz,1))"><b>Subiste ao nível ${after}: ${LN(after)}</b></p><p style="margin:0">${LU(after)||''}</p>`;
   if(nx>=0)x+=`<p class="mut" style="margin-top:12px"><b>Próxima missão:</b> ${ML()[nx][0]}. ${ML()[nx][1]}</p>`;
   renderHud();renderTip();if(after>before&&S.mode==='career')renderBot(true);modal(after>before?'Nível '+after+'!':'Missão cumprida!',x,[['Continuar','btn',()=>{}]]);save();lastSave=0;save()}
 function renderHud(){{const h=$('hud'),hf=S.mode==='free';if(h.hidden!==hf)h.hidden=hf}const L=lvl(),nx=nextMiss();const fr=S.mode==='free',fm=fmode();['stock','crypto'].forEach(v=>{const b=document.querySelector('#nav [data-v='+v+']');if(b&&b.hidden!==fm)b.hidden=fm});{const b=document.querySelector('#nav [data-v=pstats]');const hp=S.mode!=='prop';if(b&&b.hidden!==hp)b.hidden=hp}$('hMiss').hidden=fr;document.querySelector('#hud .xp').style.display=fr?'none':'';$('hXpT').hidden=fr;
@@ -1475,7 +1512,7 @@ function renderRead(a){
   else g=`Sem direção clara. Zonas a vigiar: suporte ${fp(a,sr.sup)} e resistência ${fp(a,sr.res)}. Quem opera lateral compra perto do suporte e vende perto da resistência, ou simplesmente espera a rutura.`;
   if(pat)g+=` A última vela fechada é um <b>${pat[0]}</b>${vr>1.3?' com volume acima da média (mais relevante)':''}.`;
   $('read').innerHTML=`<div><span>Tendência (EMA 20/50)</span><b class="${tr[1]}">${tr[0]}</b></div><div><span>Até à resistência</span><b>${dR.toFixed(2)}%</b></div><div><span>Até ao suporte</span><b>${dS.toFixed(2)}%</b></div><div><span>Volatilidade (ATR)</span><b>${ap.toFixed(2)}% por vela</b></div><div><span>Volume última vela</span><b>${vr.toFixed(1)}× a média</b></div><div><span>RSI 14</span><b class="${rs>70?'dn':rs<30?'up':''}">${rs.toFixed(0)}${rs>70?' sobrecomprado':rs<30?' sobrevendido':''}</b></div><div><span>Força da tendência (ADX)</span><b>${adv?adv[0].toFixed(0)+(adv[0]>25?' forte':adv[0]<20?' fraca':' moderada'):'—'}</b></div>
-  <p><b>Leitura do gráfico:</b> ${g}<br><span class="mut" style="font-size:12px">Stop típico (1,5× ATR) ≈ ${fp(a,at*1.5)} de distância. Isto treina o olho, não é sinal de compra.</span></p>`}
+  <p><b>Leitura do gráfico:</b> ${g}<br><span class="mut" style="font-size:calc(12px*var(--fz,1))">Stop típico (1,5× ATR) ≈ ${fp(a,at*1.5)} de distância. Isto treina o olho, não é sinal de compra.</span></p>`}
 function renderPropDash(){const on=isProp();$('propDashW').hidden=!on;$('wH1').hidden=on;if(!on)return;const P=S.prop,z=PZ[P.size],eq=equity(),prof=eq-P.start,best=Math.max(0,...Object.values(P.days)),cons=prof>0?best/prof:0;
   $('pdTitle').textContent=`Conta ${P.size/1000}K · ${P.phase==='eval'?'em avaliação':P.phase==='funded'?'financiada (simulada)':'violada'}${P.resets?` · ${P.resets} ${P.resets>1?'resets':'reset'}`:''}`;
   const K=[['big','Saldo',money(eq),P.phase==='eval'?`Faltam ${money(Math.max(0,z.t-prof))} para o alvo`:'Conta financiada'],['','Lucro',`<span class="${sg(prof)}">${money(prof)}</span>`,P.phase==='eval'?`${Math.max(0,prof/z.t*100).toFixed(0)}% do alvo`:''],['','Limite de liquidação',money(P.thr),P.locked?'Bloqueado (já não sobe)':'Sobe com o máximo no fecho do dia'],['','Distância à violação',`<span class="${eq-P.thr<z.m*.3?'dn':''}">${money(eq-P.thr)}</span>`,'Se chegar a 0, a conta termina'],['','Consistência',`${(cons*100).toFixed(0)}%`,`Melhor dia ${money(best)} · máximo ${PCONS*100}%${P.phase==='funded'?' (não se aplica na financiada)':''}`],['','Dias negociados',String(Object.keys(P.days).length),'Sem mínimo de dias na avaliação']];
@@ -1494,7 +1531,7 @@ function renderWallet(){renderPropDash();
   const K=[['big','Património total',money(eq),`${pct(S.cap?pl/S.cap*100:0)} desde o início`],['','Dinheiro disponível',money(S.cash),'Livre para novas ordens'],['','Investido (ações e crypto)',money(spot),'Valor de mercado agora'],['','Margem em futuros',money(mg),'Bloqueada como garantia'],['','Resultado em aberto',`<span class="${sg(ur)}">${money(ur)}</span>`,'Só conta quando fechares'],['','Resultado realizado',`<span class="${sg(real)}">${money(real)}</span>`,'Já depois de comissões'],['','Comissões pagas',`<span class="dn">${money(fees)}</span>`,'O custo de operar'],['','Imposto estimado',money(Math.max(0,real)*.28),'28% sobre ganhos realizados']];
   $('wKpi').innerHTML=K.map(k=>`<div class="${k[0]}"><span>${k[1]}</span><b>${k[2]}</b><small>${k[3]}</small></div>`).join('');
   const tot=Math.max(eq,1),rows=[['Dinheiro',S.cash],...Object.entries(by)].filter(r=>r[1]>0).sort((x,y)=>y[1]-x[1]);
-  $('wAlloc').innerHTML=rows.map(r=>`<div><b>${esc(r[0])}</b><span class="bar"><i style="width:${Math.min(100,r[1]/tot*100)}%"></i></span><span>${money(r[1])} · ${(r[1]/tot*100).toFixed(0)}%</span></div>`).join('')+(Object.keys(by).length&&Math.max(...Object.values(by))/tot>.3?'<p class="mut" style="font-size:13px">Mais de 30% num só ativo é concentração alta: um mau dia nesse ativo pesa na conta toda.</p>':'');
+  $('wAlloc').innerHTML=rows.map(r=>`<div><b>${esc(r[0])}</b><span class="bar"><i style="width:${Math.min(100,r[1]/tot*100)}%"></i></span><span>${money(r[1])} · ${(r[1]/tot*100).toFixed(0)}%</span></div>`).join('')+(Object.keys(by).length&&Math.max(...Object.values(by))/tot>.3?'<p class="mut" style="font-size:calc(13px*var(--fz,1))">Mais de 30% num só ativo é concentração alta: um mau dia nesse ativo pesa na conta toda.</p>':'');
   $('wPos').innerHTML=S.pos.length?`<table><thead><tr><th>Ativo</th><th>Lado</th><th>Qtd</th><th>Valor</th><th>Resultado</th><th>Stop</th></tr></thead><tbody>${S.pos.map(p=>{const a=AM[p.a],u=upnl(p),v=a.mk==='fut'?p.q*px(a)*a.mult:p.q*bid(a);return `<tr><td><b>${a.id}</b></td><td>${p.d>0?'Long':'Short'}</td><td>${fmtQ(a,p.q)}</td><td>${money(v)}</td><td class="${sg(u)}">${money(u)}</td><td>${p.sl?fp(a,p.sl):'<span class="dn">sem stop</span>'}</td></tr>`}).join('')}</tbody></table>`:'<p class="mut" style="margin:0">Sem posições abertas.</p>';
   $('wMiss').innerHTML=missHTML();
   const svg=$('eqc'),W=svg.clientWidth||600,H=220,pts=S.eqh.concat([eq]);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -1573,7 +1610,7 @@ const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut',prop:'simpr
 function loadMode(m){if(ALL[m])return ALL[m];try{const t=localStorage.getItem(MK[m]);if(t)return JSON.parse(t)}catch(e){}return null}
 function askCap(){const pr=S.mode==='prop';$('propOpts').hidden=!pr;$('capL').hidden=pr;$('capChips').hidden=pr;$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':S.mode==='prop'?'Nova avaliação · Lucid Simulator':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
 function switchMode(m){domMode=null;if(m!=='prop')$('propOpts').hidden=true;if(S.mode===m)return;ALL[S.mode]=snap();lastSave=0;save();const d=loadMode(m);S=Object.assign(DEF(),d||{});S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures'||m==='prop')S.view='fut';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];ALL[m]=null;buildHist();wlKey='';tvKey='';if(S.live)liveStart()}
-function openMenu(){menuOn=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0}
+function openMenu(){menuOn=true;try{tkClose();qBarUI(null)}catch(e){}$('menu').classList.remove('hub');$('mHub').hidden=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0}
 function closeMenu(){menuOn=false;$('menu').classList.remove('on');loop()}
 function menuInfo(){const car=S.mode==='career'?snap():loadMode('career'),fr=S.mode==='free'?snap():loadMode('free');
   const eqOf=d=>{if(!d||!d.cap)return null;if(d===S||d.mode===S.mode)return equity();return d.lastEq??d.cash};
@@ -1582,6 +1619,8 @@ function menuInfo(){const car=S.mode==='career'?snap():loadMode('career'),fr=S.m
   const pp=S.mode==='prop'?snap():loadMode('prop');$('mPst').textContent=pp&&pp.prop?`${Object.keys(pp.prop.days||{}).length} dias · ${(pp.hist||[]).filter(h=>h.mk==='fut').length} trades`:'Sem avaliação ainda';$('mProp').textContent=pp&&pp.prop?`Continuar · ${pp.prop.size/1000}K · ${pp.prop.phase==='eval'?'em avaliação':pp.prop.phase==='funded'?'financiada':'violada'} · ${money(eqOf(pp)??pp.cap)}`:'Nova avaliação';
   const fu=S.mode==='futures'?snap():loadMode('futures');$('mFut').textContent=fu&&fu.cap?`Continuar · ${(fu.done||[]).length}/${FMISS.length} missões · ${money(eqOf(fu)??fu.cap)}`:'Nova conta'}
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='school'){$('menu').classList.add('hub');$('mHub').hidden=false;$('menu').scrollTop=0;setTimeout(()=>{const f=$('mHub').querySelector('.mc');if(f)f.focus()},50);return}
+  if(m==='hubback'){$('menu').classList.remove('hub');$('mHub').hidden=true;$('menu').scrollTop=0;return}
   if(m==='career'||m==='free'){switchMode(m);if(!unlocked(S.view)||['learn','plan','wallet'].includes(S.view))S.view=m==='free'?(S.view==='wallet'?'wallet':'stock'):'stock';setView();closeMenu();if(!S.cap)askCap();else if(m==='career'&&!S.tutDone)startTut();lastSave=0;save()}
   if(m==='pstats'){switchMode('prop');S.view='pstats';setView();closeMenu();lastSave=0;save();return}
   if(m==='prop'){switchMode('prop');S.view='fut';setView();closeMenu();if(!S.cap||!S.prop)askCap();lastSave=0;save()}
@@ -1708,7 +1747,7 @@ const PATS=[
  ['Marubozu',[[40,38,42,36],[38,40,41,36],[40,39,42,38],[39,70,70,39]],'Corpo enorme sem pavios: domínio total de um dos lados durante todo o período.','Frequente em ruturas fortes.']];
 function miniSVG(cs){const W=260,H=110,mx=Math.max(...cs.map(c=>c[2])),mn=Math.min(...cs.map(c=>c[3])),y=v=>8+(mx-v)/(mx-mn)*(H-16);
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${cs.map((c,i)=>{const x=50+i*55,col=c[1]>=c[0]?'var(--up)':'var(--dn)',y1=y(Math.max(c[0],c[1])),y2=y(Math.min(c[0],c[1]));return `<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${col}" stroke-width="2"/><rect x="${x-14}" y="${y1}" width="28" height="${Math.max(2,y2-y1)}" fill="${col}"${i===cs.length-1?' stroke="#7132f5" stroke-width="2"':''}/>`}).join('')}</svg>`}
-$('pats').innerHTML=PATS.map(p=>`<div class="card">${miniSVG(p[1])}<h3>${p[0]}</h3><p style="margin:0 0 6px">${p[2]}</p><span class="mut" style="font-size:13px">${p[3]}</span></div>`).join('');
+$('pats').innerHTML=PATS.map(p=>`<div class="card">${miniSVG(p[1])}<h3>${p[0]}</h3><p style="margin:0 0 6px">${p[2]}</p><span class="mut" style="font-size:calc(13px*var(--fz,1))">${p[3]}</span></div>`).join('');
 let qi=0,qs=0;const Q=[[0,['Martelo','Estrela cadente','Doji']],[3,['Engolfo de alta','Engolfo de baixa','Marubozu']],[4,['Martelo','Doji','Engolfo de alta']],[2,['Engolfo de alta','Estrela cadente','Marubozu']],[1,['Doji','Martelo','Estrela cadente']],[5,['Marubozu','Engolfo de baixa','Doji']]];
 function quiz(){const el=$('quiz');if(qi>=Q.length){el.innerHTML=`<h3>Resultado: ${qs}/${Q.length}</h3><p>${qs>=5?'Bom olho. Agora pratica no gráfico com "Padrões" desligado e tenta antecipá-los.':'Revê os padrões acima e tenta outra vez.'}</p><button class="btn" id="qr">Repetir</button>`;$('qr').onclick=()=>{qi=0;qs=0;quiz()};return}
   const [pi,opts]=Q[qi];el.innerHTML=`<p class="mut">Pergunta ${qi+1} de ${Q.length}: que padrão forma a última vela (contornada)?</p><div style="max-width:420px">${miniSVG(PATS[pi][1])}</div><div class="chips" style="margin-top:10px">${opts.map(o=>`<button data-o="${esc(o)}">${o}</button>`).join('')}</div><p id="qf"></p>`;
@@ -1717,7 +1756,7 @@ quiz();
 function calc(){const m=num('cM')||0,r=(num('cR')||0)/100;const need=r?m*12/(r*.72):0;$('cOut').innerHTML=r?`Precisas de cerca de <b>${Math.round(need).toLocaleString('pt-PT')} €</b> investidos (já descontando 28% de imposto). Com 10.000 € terias de render <b>${(m*12/.72/10000*100).toFixed(0)}% ao ano</b>.`:'—';
   const w=(num('eW')||0)/100,R=num('eR')||0,ex=w*R-(1-w);$('eOut').innerHTML=`Expectativa: <b class="${sg(ex)}">${ex.toFixed(2)}R por operação</b>. Arriscando 1% de 10.000 € (100 €), em 100 operações: <b class="${sg(ex)}">${money(ex*100*100).replace('US$ ','')} €</b> antes de custos. Acerto mínimo para empatar: ${(100/(1+R)).toFixed(0)}%.`}
 ['cM','cR','eW','eR'].forEach(i=>$(i).addEventListener('input',calc));calc();
-$('lossBars').innerHTML='<p style="margin-top:0">Ganho necessário para recuperar de uma perda:</p>'+[10,20,30,50,75,90].map(l=>{const g=l/(100-l)*100;return `<div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="dn">−${l}%</span><div style="background:var(--pn2);border-radius:6px"><div style="width:${Math.min(100,g/9)}%;background:var(--ac);color:#fff;border-radius:6px;padding:3px 8px;font-size:13px;white-space:nowrap">+${g.toFixed(0)}%</div></div></div>`}).join('')+'<p class="mut">Por isso a primeira tarefa é não perder muito. Proteger capital vem antes de multiplicar.</p>';
+$('lossBars').innerHTML='<p style="margin-top:0">Ganho necessário para recuperar de uma perda:</p>'+[10,20,30,50,75,90].map(l=>{const g=l/(100-l)*100;return `<div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="dn">−${l}%</span><div style="background:var(--pn2);border-radius:6px"><div style="width:${Math.min(100,g/9)}%;background:var(--ac);color:#fff;border-radius:6px;padding:3px 8px;font-size:calc(13px*var(--fz,1));white-space:nowrap">+${g.toFixed(0)}%</div></div></div>`}).join('')+'<p class="mut">Por isso a primeira tarefa é não perder muito. Proteger capital vem antes de multiplicar.</p>';
 const RULES=[['Arrisca 1% por operação','Nunca mais de 2%. Com 1%, precisas de 20 perdas seguidas para perder ~18%: sobrevives para aprender.'],['Stop antes de entrar','Sabes onde estás errado antes de clicar. Nunca alargas o stop depois de entrar.'],['Risco:retorno mínimo 1:2','Assim lucras mesmo acertando só 40% das vezes.'],['Tendência primeiro','Vê o 1D, opera a favor. Comprar "porque caiu muito" é apanhar facas.'],['Menos operações, melhores','2–5 boas por semana batem 20 por dia. Cada clique custa comissão e spread.'],['Diário de trading','Regista entrada, motivo, saída e emoção. Revê ao fim de semana. Sem dados não melhoras.'],['Mede em R e por trimestre','Não em euros por dia. 50 operações dizem se o método funciona; 5 não dizem nada.'],['Nada de vingança','3 perdas seguidas ou −3% no dia: fechas a plataforma.'],['Futuros: começa pelos micro','MES, MNQ, MGC. O contrato grande é 10× maior com o mesmo erro.'],['Não perguntes "quanto posso ganhar"','Pergunta "quanto posso perder se estiver errado". Esse número controlas; o outro não.'],['Separa investir de especular','Núcleo em ETF de índice a longo prazo; trading só com uma fatia que aceitas perder.'],['Simula 3 meses antes do real','Só passa a dinheiro real se a expectativa for positiva em 50+ operações e cumprires o plano em 90% delas. Depois começa pequeno.']];
 $('rules').innerHTML=RULES.map((r,i)=>`<div class="card"><h3>${i+1}. ${r[0]}</h3><p style="margin:0">${r[1]}</p></div>`).join('');
 
@@ -1754,7 +1793,7 @@ const INDS=[
  ['adx','ADX 14 com +DI / −DI','Força da tendência','O ADX (amarelo) mede a força da tendência, seja para cima ou para baixo. As linhas +DI (verde) e −DI (vermelha) dizem a direção.','ADX acima de 25: há tendência, e faz sentido seguir a direção. Abaixo de 20: mercado sem direção, melhor operar entre suporte e resistência ou ficar de fora. +DI acima de −DI: os compradores dominam.','ADX a subir numa queda também significa tendência "forte". A direção vem sempre dos DI, nunca do ADX.'],
  ['atr','ATR 14','Volatilidade','A amplitude média de cada vela (Average True Range). Não diz nada sobre a direção.','Serve para colocar o stop fora do ruído normal (1,5 a 2 vezes o ATR) e para ajustar o tamanho da posição. É o que o simulador usa em "Sugerir stop/alvo". ATR a subir: o mercado está mais nervoso, por isso usa posições mais pequenas.','Usar o mesmo stop fixo em dólares para o BTC e para o SPY. O ATR mostra que um mexe muito mais do que o outro.'],
  ['obv','OBV (On-Balance Volume)','Volume','Soma o volume dos períodos que fecham em alta e subtrai o dos que fecham em baixa.','OBV a subir com o preço parado sugere acumulação (alguém está a comprar sem empurrar o preço). Divergência entre OBV e preço avisa que o movimento não tem volume a apoiá-lo.','Um período de volume anormal distorce tudo. No simulador o volume é gerado, por isso aqui o OBV serve para aprender a leitura, não para tirar conclusões.']];
-$('ctypes').innerHTML=CTYPES.map(c=>`<div class="card">${miniChart(c[0])}<h3>${c[1]}</h3><p style="margin:0 0 6px">${c[2]}</p><span class="mut" style="font-size:13px">${c[3]}</span><br><button class="btn2" data-ct="${c[0]}" style="margin-top:8px">Ver no gráfico</button></div>`).join('');
+$('ctypes').innerHTML=CTYPES.map(c=>`<div class="card">${miniChart(c[0])}<h3>${c[1]}</h3><p style="margin:0 0 6px">${c[2]}</p><span class="mut" style="font-size:calc(13px*var(--fz,1))">${c[3]}</span><br><button class="btn2" data-ct="${c[0]}" style="margin-top:8px">Ver no gráfico</button></div>`).join('');
 $('inds').innerHTML=INDS.map(d=>`<div class="card ind">${miniChart('candle',d[0])}<h3><span>${d[1]}</span><span class="tag">${d[2]}</span></h3><dl><dt>O que mede</dt><dd>${d[3]}</dd><dt>Como ler</dt><dd>${d[4]}</dd><dt>Armadilha</dt><dd>${d[5]}</dd></dl><button class="btn2" data-ind="${d[0]}">Ver no gráfico</button></div>`).join('');
 $('learn').addEventListener('click',e=>{const b=e.target.closest('[data-ct],[data-ind]');if(!b)return;if(b.dataset.ct)S.ct=b.dataset.ct;const id=b.dataset.ind;
   if(id==='ema')S.ema=true;else if(id==='bb')S.bb=true;else if(id==='vw'){S.vw=true;if(DAYTF()){for(const k in ENG)S.L[k]=E[k].L;S.tf='15m';buildHist()}}else if(id)S.sub=id;
@@ -2068,7 +2107,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 // ---------- simulação no telemóvel: barra de compra fixa + boletim em folha ----------
 const mobT=()=>matchMedia('(max-width:900px)').matches;
-function qBarUI(a){const q=$('qBar');const on=mobT()&&['stock','crypto','fut'].includes(S.view)&&!termOn()&&!!a;if(q.hidden!==!on)q.hidden=!on;document.body.classList.toggle('qOn',on);if(!on)return;
+function qBarUI(a){const q=$('qBar');const on=mobT()&&!menuOn&&['stock','crypto','fut'].includes(S.view)&&!termOn()&&!!a;if(q.hidden!==!on)q.hidden=!on;document.body.classList.toggle('qOn',on);if(!on)return;
   setH($('qBp'),fp(a,ask(a)));setH($('qSp'),fp(a,bid(a)));const ps=S.pos.filter(p=>p.a===a.id),net=ps.reduce((s_,p)=>s_+p.q*p.d,0),u=ps.reduce((s_,p)=>s_+upnl(p),0);
   setH($('qMid'),net?`<b class="${net>0?'up':'dn'}">${net>0?'Long':'Short'} ${Math.abs(net)}</b><small class="${sg(u)}">${money(u)}</small>`:`<b>${a.id}</b><small>${S.ord.filter(o=>o.a===a.id).length?S.ord.filter(o=>o.a===a.id).length+' ordem(ns)':'sem posição'}</small>`)}
 function tkOpen(sd){if(sd)setSide(sd);document.body.classList.add('tkOpen');$('tkBack').hidden=false;const a=AM[S.sel[S.view]];setH($('tkShT'),a?`${sd==='sell'?'Vender':sd==='buy'?'Comprar':'Boletim'} ${a.id}`:'Boletim');$('ticket').scrollTop=0}
@@ -2078,10 +2117,54 @@ $('tkX').addEventListener('click',tkClose);$('tkBack').addEventListener('click',
 $('tGo').addEventListener('click',()=>{if(mobT())setTimeout(()=>{const a=AM[S.sel[S.view]];if(a&&(S.pos.some(p=>p.a===a.id)||S.ord.some(o=>o.a===a.id)))tkClose()},60)});
 $('rdTg').addEventListener('click',()=>{const o=document.body.classList.toggle('rdOpen');$('rdTg').setAttribute('aria-expanded',o)});
 addEventListener('resize',()=>{if(!mobT())tkClose();req()});
+
+// ---------- heurísticas de Nielsen: estado, prevenção de erros, atalhos ----------
+const MODEN={career:'Carreira',free:'Simulação livre',futures:'Treino de futuros',prop:'Lucid Simulator'};
+function modeChipUI(){const el=$('modeChip');if(!el)return;const h=`<b>${MODEN[S.mode]||''}</b> · ${S.sp?`▶ ${S.sp}×`:'⏸ em pausa'}`;if(el._h!==h){el.innerHTML=h;el._h=h;el.title=S.sp?'A simulação está a correr':'A simulação está parada: carrega em Espaço ou em ▶ para continuar'}}
+function tvPx(a){if(ot!=='mkt'){const v=parseFloat(String($('tLmt').value||'').replace(',','.'));if(v>0)return v}return ask(a)}
+function tValidate(){const el=$('tErr'),go=$('tGo');if(!el||!go)return;const view=S.view;if(!['stock','crypto','fut'].includes(view)){el.textContent='';return}const a=AM[S.sel[view]];if(!a)return;let msg='',warn=false;
+  const qRaw=($('tQty').value||'').trim(),uRaw=($('tUsd').value||'').trim();
+  if(!qRaw&&!uRaw)msg=a.mk==='fut'?'Escolhe quantos contratos (por exemplo 1).':'Escreve a quantidade ou o valor em US$ (por exemplo 1, 10% ou 500).';
+  else{let q=0;try{q=getQty(a)}catch(e){q=0}if(!(q>0))msg='A quantidade não é válida. Usa um número (2), uma percentagem (25%) ou um valor em US$.';
+    else if(a.mk!=='fut'&&side==='buy'&&q*tvPx(a)>S.cash*1.0001)msg=`Não tens dinheiro suficiente: precisas de ${money(q*tvPx(a))} e tens ${money(S.cash)}. Usa "Máx" ou baixa a quantidade.`;
+    else if(!($('tSl').value||'').trim()){msg='Sem stop-loss: se o preço for contra ti, a perda não tem limite. Define um stop (por exemplo 1%).';warn=true}}
+  if(el.textContent!==msg)el.textContent=msg;el.classList.toggle('warn',warn);go.setAttribute('aria-disabled',msg&&!warn?'true':'false')}
+setInterval(()=>{modeChipUI();if(!menuOn)tValidate()},300);
+['tQty','tUsd','tSl','tTp','tLmt'].forEach(id=>{const i=$(id);if(i)i.addEventListener('input',tValidate)});
+document.addEventListener('keydown',e=>{if(menuOn||termOn()||e.ctrlKey||e.metaKey||e.altKey)return;if(!['stock','crypto','fut'].includes(S.view))return;const inField=e.target.closest('input,textarea,select,[contenteditable]');
+  if(e.key==='Escape'){if(document.body.classList.contains('tkOpen'))tkClose();if(inField)e.target.blur();return}
+  if(e.key==='Enter'&&inField&&e.target.closest('#ticket')){e.preventDefault();$('tGo').click();return}
+  if(inField)return;const k=e.key.toLowerCase();
+  if(k==='b'||k==='s'){e.preventDefault();const sd=k==='b'?'buy':'sell';if(mobT())tkOpen(sd);else setSide(sd);setTimeout(()=>{$('tQty').focus();$('tQty').select()},30);return}
+  if(e.key===' '){e.preventDefault();S.sp=S.sp?0:1;loop();document.querySelectorAll('#tools [data-sp]').forEach(b=>b.classList.toggle('on',+b.dataset.sp===S.sp));toast(S.sp?'▶ Simulação a correr.':'⏸ Simulação em pausa.','i');req()}});
+if(innerWidth>900)$('tAdv').open=true;
+
+// ---------- definições da app (guardadas no aparelho) ----------
+const UIK='simpro-ui',UIDEF={theme:'auto',fz:1,motion:'auto',vib:true,confirm:false};
+function uiGet(){try{return {...UIDEF,...JSON.parse(localStorage.getItem(UIK)||'{}')}}catch(e){return {...UIDEF}}}
+let UI=uiGet();
+function uiSave(){try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}}
+function uiApply(){const r=document.documentElement;if(UI.theme==='auto')delete r.dataset.theme;else r.dataset.theme=UI.theme;r.style.setProperty('--fz',UI.fz);document.body.classList.toggle('noMotion',UI.motion==='off'||(UI.motion==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches));
+  try{if(typeof CC!=='undefined'&&CC.clear)CC.clear()}catch(e){}try{IC_CACHE.clear()}catch(e){}pstKey='';wlKey='';botSig='';readKey='';if(typeof req==='function')req()}
+uiApply();
+function uiOpen(){const seg=(k,opts)=>`<div class="uSeg" role="radiogroup" aria-label="${k}">${opts.map(([v,l])=>`<button type="button" role="radio" data-uk="${k}" data-uv="${v}" aria-checked="${String(UI[k])===String(v)}" class="${String(UI[k])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
+  modal('Definições',`<div class="uSet">
+   <div class="uRow"><b>Tema</b><small>Claro, escuro ou igual ao do teu telemóvel ou computador. O terminal do Lucid Simulator fica sempre escuro, como na plataforma.</small>${seg('theme',[['auto','Automático'],['light','☀ Claro'],['dark','☾ Escuro']])}</div>
+   <div class="uRow"><b>Tamanho do texto</b><small>Muda o texto de toda a app.</small>${seg('fz',[[0.9,'A−'],[1,'Normal'],[1.12,'A+'],[1.25,'A++']])}<p class="uPrev" id="uPrev">Exemplo: comprei 1 MES a 7 301,50 com stop a 7 297,50.</p></div>
+   <div class="uRow"><b>Animações</b><small>Desliga os movimentos de fundo e as transições, se te cansarem ou distraírem.</small>${seg('motion',[['auto','Automático'],['on','Ligadas'],['off','Reduzidas']])}</div>
+   <label class="uTg"><span><b>Vibrar nos alertas</b><small>O telemóvel vibra quando um alerta de preço é atingido.</small></span><input type="checkbox" id="uVib" ${UI.vib?'checked':''}></label>
+   <label class="uTg"><span><b>Confirmar ordens</b><small>Pede confirmação antes de enviar cada ordem no boletim. Ajuda a evitar cliques por engano.</small></span><input type="checkbox" id="uConf" ${UI.confirm?'checked':''}></label>
+   <p class="uNote">As definições ficam guardadas neste aparelho, mesmo depois de fechares a app. "Apagar todo o progresso" não as apaga.</p>
+   <button type="button" class="link" id="uReset">Repor as definições de origem</button></div>`,[['Fechar','btn',()=>{}]]);
+  const box=$('mX');box.onclick=e=>{const b=e.target.closest('[data-uk]');if(b){const k=b.dataset.uk,v=b.dataset.uv;UI[k]=k==='fz'?+v:v;box.querySelectorAll(`[data-uk="${k}"]`).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});uiSave();uiApply();return}if(e.target.id==='uReset'){UI={...UIDEF};uiSave();uiApply();uiOpen()}};
+  $('uVib').onchange=e=>{UI.vib=e.target.checked;uiSave()};$('uConf').onchange=e=>{UI.confirm=e.target.checked;uiSave()}}
+$('mGear').addEventListener('click',e=>{e.stopPropagation();uiOpen()});
+let uConfOk=false;$('tGo').addEventListener('click',e=>{if(!UI.confirm||uConfOk){uConfOk=false;return}e.stopImmediatePropagation();e.preventDefault();const txt=($('tPlain').textContent||'').trim();modal('Confirmar ordem',`<p>${esc(txt||'Enviar esta ordem?')}</p><p class="mut" style="font-size:calc(13px*var(--fz,1))">Podes desligar este passo nas Definições (roda dentada).</p>`,[['Cancelar','btn2',()=>{}],['Confirmar e enviar','btn',()=>{uConfOk=true;$('tGo').click()}]])},true);$('hGear').addEventListener('click',uiOpen);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(UI.theme==='auto')uiApply()});
 // ---------- terminal pro (avaliação prop) ----------
 // ---------- alertas de preço ----------
 function tAlertAdd(a,p){if(!S.alerts)S.alerts=[];const cur=px(a);S.alerts.push({id:'al'+Date.now(),a:a.id,p:roundT(a,p),dir:p>=cur?1:-1});toast(`🔔 Alerta criado: ${a.id} ${p>=cur?'sobe a':'desce a'} ${fp(a,p)}.`,'i');save();req()}
-function tAlertCheck(){if(!S.alerts||!S.alerts.length)return;for(const al of S.alerts.slice()){const a=AM[al.a];if(!a)continue;const v=px(a);if((al.dir>0&&v>=al.p)||(al.dir<0&&v<=al.p)){S.alerts=S.alerts.filter(x=>x!==al);toast(`🔔 ${a.id} chegou a ${fp(a,al.p)} (agora ${fp(a,v)}).`,'w');try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}save()}}}
+function tAlertCheck(){if(!S.alerts||!S.alerts.length)return;for(const al of S.alerts.slice()){const a=AM[al.a];if(!a)continue;const v=px(a);if((al.dir>0&&v>=al.p)||(al.dir<0&&v<=al.p)){S.alerts=S.alerts.filter(x=>x!==al);toast(`🔔 ${a.id} chegou a ${fp(a,al.p)} (agora ${fp(a,v)}).`,'w');try{UI.vib&&navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}save()}}}
 $('tAlert').addEventListener('click',e=>{const a=AM[S.sel.fut],L=(S.alerts||[]).filter(x=>x.a===a.id),p=roundT(a,px(a));openDd('alert',e.currentTarget,`<h5>ALERTAS · ${a.id}</h5><div class="ddQ"><input id="tAlP" type="text" inputmode="decimal" value="${fp(a,p)}" aria-label="Preço do alerta"></div><button type="button" data-al="add">🔔 Criar alerta neste preço</button>${L.map(x=>`<button type="button" data-al="rm" data-id="${x.id}">${x.dir>0?'↑':'↓'} ${fp(a,x.p)}<kbd>remover</kbd></button>`).join('')}${L.length?'':'<p class="ddE">Sem alertas. Também podes criar um no ⊕ junto ao eixo dos preços.</p>'}`)});
 $('tDd').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;e.stopPropagation();const a=AM[S.sel.fut];if(b.dataset.al==='add'){const v=num('tAlP');if(!v)return toast('Escreve um preço.','w');closeDd();tAlertAdd(a,v)}else{S.alerts=S.alerts.filter(x=>x.id!==b.dataset.id);closeDd();save();req()}},true);
 // ---------- terminal no telemóvel (layout Lucid mobile) ----------
@@ -2467,7 +2550,7 @@ $('tDd').addEventListener('keyup',e=>{if(e.target.id==='tSymQ'){$('tSymL').inner
 $('tCmpBtn').addEventListener('click',e=>{const C=S.cmp||[];openDd('cmp',e.currentTarget,'<h5>COMPARAR SÍMBOLO</h5>'+A.filter(a=>a.mk==='fut'&&a.id!==S.sel.fut).map(a=>`<button type="button" data-cmp="${a.id}" class="${C.includes(a.id)?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span>${C.includes(a.id)?'<kbd>✓</kbd>':''}</button>`).join('')+(C.length?'<button type="button" data-cmp="">Remover todas as comparações</button>':''))});
 $('tTfBtn').addEventListener('click',e=>openDd('tf',e.currentTarget,'<h5>MINUTES</h5>'+['1m','15m'].map(t=>`<button type="button" data-tf="${t}" class="${S.tf===t?'on':''}">${t==='1m'?'1 minute':'15 minutes'}</button>`).join('')+'<h5>HOURS</h5><button type="button" data-tf="1h" class="'+(S.tf==='1h'?'on':'')+'">1 hour</button><h5>DAYS</h5><button type="button" data-tf="1D" class="'+(S.tf==='1D'?'on':'')+'">1 day</button><h5>WEEKS</h5><button type="button" data-tf="1W" class="'+(S.tf==='1W'?'on':'')+'">1 week</button>'));
 $('tCtBtn').addEventListener('click',e=>openDd('ct',e.currentTarget,'<h5>CHART TYPE</h5>'+Object.entries(CTI).map(([k,v])=>`<button type="button" data-ct="${k}" class="${(S.ct||'candle')===k?'on':''}">${SV(v[1])}<span>${v[0]}</span></button>`).join('')));
-$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}if(tLiveFail&&location.protocol!=='file:'&&!/github\.io/.test(location.host)){modal('Ver o gráfico real','<p>Dentro do claude.ai a página não pode ligar-se a dados externos, por isso aqui o gráfico é sempre simulado.</p><p>Na versão do GitHub (e na app instalada no telemóvel) o MBT e o MET ficam ao vivo, com o livro de ordens real.</p><p><a class="btn" href="https://tiagocolacoart.github.io/simulator-pro/" target="_blank" rel="noopener">Abrir a versão live</a></p><p style="color:var(--mut);font-size:13px">O progresso daqui não passa para lá: cada versão guarda o seu no próprio navegador.</p>',[['Tentar ligar aqui','btn2',()=>{tLiveFail=false;S.live=true;liveStart();req()}],['Fechar','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
+$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}if(tLiveFail&&location.protocol!=='file:'&&!/github\.io/.test(location.host)){modal('Ver o gráfico real','<p>Dentro do claude.ai a página não pode ligar-se a dados externos, por isso aqui o gráfico é sempre simulado.</p><p>Na versão do GitHub (e na app instalada no telemóvel) o MBT e o MET ficam ao vivo, com o livro de ordens real.</p><p><a class="btn" href="https://tiagocolacoart.github.io/simulator-pro/" target="_blank" rel="noopener">Abrir a versão live</a></p><p style="color:var(--mut);font-size:calc(13px*var(--fz,1))">O progresso daqui não passa para lá: cada versão guarda o seu no próprio navegador.</p>',[['Tentar ligar aqui','btn2',()=>{tLiveFail=false;S.live=true;liveStart();req()}],['Fechar','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
 $('tLayBtn').addEventListener('click',e=>openDd('lay',e.currentTarget,'<h5>LAYOUT</h5>'+[['std','Gráfico + painel à direita'],['left','Gráfico + painel à esquerda'],['wide','Só o gráfico (painel escondido)']].map(([k,n])=>`<button type="button" data-lay="${k}" class="${(S.tlay||'std')===k?'on':''}"><span>${n}</span></button>`).join('')));
 
 function tDel(d){const a=AM[S.sel.fut],D=drw(a),i=D.indexOf(d);if(i<0)return;tSnap(a);D.splice(i,1);if(tSel===d.id)tSel=null;tFT();save();req()}
@@ -2588,7 +2671,7 @@ function tAction(t,a){if(!t)return;if(t==='buy')tMarket(1,lots());if(t==='sell')
   if(t==='rev'){const net=S.pos.filter(p=>p.a===a.id).reduce((s,p)=>s+p.q*p.d,0);if(!net)return toast('Sem posição para inverter.','i');tMarket(net>0?-1:1,Math.abs(net)*2)}}
 $('tDomCtr').addEventListener('click',()=>{tDC=null;req()});
 $('tDomSet').addEventListener('click',e=>{const B=TB();const r=e.currentTarget.getBoundingClientRect();let el=document.getElementById('tSetBox');if(el){el.remove();return}el=document.createElement('div');el.id='tSetBox';el.className='tSet';el.style.top=(r.bottom+6)+'px';el.style.left=Math.max(8,r.right-250)+'px';
-  el.innerHTML=`<b>Bracket automático</b><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="tbOn" ${B.on?'checked':''} style="width:auto">Juntar stop e alvo a cada entrada</label><small style="color:var(--tm);font-size:11px">Desligado por defeito, como na Lucid: entras sem stop nem alvo e arrastas o SL e o TP no gráfico. As distâncias abaixo também se usam quando tocas nos botões SL e TP.</small><label>Stop-loss (ticks)<input id="tbSl" type="text" inputmode="numeric" value="${B.sl}"></label><label>Take-profit (ticks)<input id="tbTp" type="text" inputmode="numeric" value="${B.tp}"></label><button class="btn" type="button" id="tbOk">Guardar</button>`;
+  el.innerHTML=`<b>Bracket automático</b><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="tbOn" ${B.on?'checked':''} style="width:auto">Juntar stop e alvo a cada entrada</label><small style="color:var(--tm);font-size:calc(11px*var(--fz,1))">Desligado por defeito, como na Lucid: entras sem stop nem alvo e arrastas o SL e o TP no gráfico. As distâncias abaixo também se usam quando tocas nos botões SL e TP.</small><label>Stop-loss (ticks)<input id="tbSl" type="text" inputmode="numeric" value="${B.sl}"></label><label>Take-profit (ticks)<input id="tbTp" type="text" inputmode="numeric" value="${B.tp}"></label><button class="btn" type="button" id="tbOk">Guardar</button>`;
   document.body.appendChild(el);$('tbOk').onclick=()=>{B.on=$('tbOn').checked;B.sl=Math.max(1,Math.floor(num('tbSl')||16));B.tp=Math.max(1,Math.floor(num('tbTp')||32));el.remove();toast(B.on?`Bracket: stop ${B.sl} ticks, alvo ${B.tp} ticks.`:'Bracket automático desligado: entras sem stop nem alvo.','i');save();req()}});
 $('term').querySelector('.tTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b)setTTab(b.dataset.tt)});
 document.querySelector('.tBar').addEventListener('click',e=>{const b=e.target.closest('[data-tsp]');if(b){S.sp=+b.dataset.tsp;loop();req()}});
