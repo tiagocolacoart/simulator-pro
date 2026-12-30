@@ -163,6 +163,45 @@ body.noMotion .lvDot{animation:none}
 @media(prefers-reduced-motion:reduce){#menu .mc{transition:none}}
 </style>
 <style>
+#coach{position:fixed;inset:0;z-index:83;background:#0F1724;color:#E7EDF5;overflow:auto;-webkit-overflow-scrolling:touch}
+#coach[hidden]{display:none}
+#coach .cmIn{max-width:880px;margin:0 auto;padding:clamp(16px,4vh,36px) clamp(14px,4vw,32px) 48px}
+#coach .cmTop{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;position:static;padding:0;box-shadow:none}
+#coach h1{font:700 clamp(30px,6vw,44px)/1 'Barlow Condensed',Inter,system-ui;margin:0;color:#E7EDF5}
+#cmX{background:#172233;color:#E7EDF5;border:1px solid #263349;border-radius:8px;padding:9px 14px;font:600 calc(14px*var(--fz,1)) Inter,system-ui;cursor:pointer}
+#coach .cmSub{color:#8FA1B8;margin:8px 0 18px;max-width:60ch}
+#coach .cmTabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+#coach .cmTabs button{flex:none;background:#172233;color:#B7C4D6;border:1px solid #263349;border-radius:8px;padding:8px 12px;font:600 calc(13px*var(--fz,1)) Inter,system-ui;cursor:pointer;display:flex;gap:8px;align-items:center}
+#coach .cmTabs button small{color:#8FA1B8;font-weight:500}
+#coach .cmTabs button[aria-selected=true]{background:#7132F5;border-color:#7132F5;color:#fff}#coach .cmTabs button[aria-selected=true] small{color:#E4D9FF}
+#coach .cmPer{display:inline-flex;margin:10px 0 22px;border:1px solid #263349;border-radius:8px;overflow:hidden}
+#coach .cmPer button{background:none;color:#B7C4D6;border:0;padding:7px 12px;font:500 calc(13px*var(--fz,1)) Inter,system-ui;cursor:pointer}#coach .cmPer button[aria-pressed=true]{background:#263349;color:#fff}
+#coach button:focus-visible{outline:2px solid #A98BFF;outline-offset:2px}
+#coach section{margin:0 0 26px}
+#coach h3{font:600 calc(13px*var(--fz,1)) Inter,system-ui;color:#8FA1B8;margin:0 0 10px}
+#coach .cmHead{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#172233;border:1px solid #263349;border-radius:12px;padding:18px}
+#coach .cmScore{display:flex;gap:18px}#coach .cmScore div{display:grid;justify-items:start}#coach .cmScore span{font-size:calc(12px*var(--fz,1));color:#8FA1B8}#coach .cmScore b{font:700 44px/1 'Barlow Condensed',Inter,system-ui}#coach .cmScore small{color:#8FA1B8;font-size:12px}
+#coach .cmVerd h2{font:600 calc(19px*var(--fz,1))/1.3 Inter,system-ui;margin:0 0 6px;max-width:44ch}#coach .cmVerd p{margin:0;color:#B7C4D6;font-size:calc(13px*var(--fz,1))}
+@media(max-width:560px){#coach .cmHead{grid-template-columns:1fr}}
+#coach .cmSp{width:100%;height:120px;display:block;background:#131D2C;border-radius:10px}
+#coach .cmKs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:#263349;border:1px solid #263349;border-radius:10px;overflow:hidden}
+#coach .cmK{background:#0F1724;padding:10px 12px;display:grid;gap:2px}#coach .cmK span{font-size:calc(12px*var(--fz,1));color:#8FA1B8}#coach .cmK b{font:600 calc(16px*var(--fz,1)) Inter,system-ui;font-variant-numeric:tabular-nums}
+#coach .up{color:#2EC28B}#coach .dn{color:#F0616D}
+#coach .cmF{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#coach .cmF li{background:#172233;border:1px solid #263349;border-left:4px solid #E8B04B;border-radius:10px;padding:14px 16px}#coach .cmF li.hi{border-left-color:#F0616D}
+#coach .cmLv{font-size:calc(12px*var(--fz,1));font-weight:600;color:#E8B04B}#coach .cmF li.hi .cmLv{color:#F0616D}
+#coach .cmF h4{margin:2px 0 6px;font:600 calc(16px*var(--fz,1))/1.3 Inter,system-ui}
+#coach .cmF p{margin:0 0 6px;color:#C9D3E0;font-size:calc(14px*var(--fz,1));line-height:1.5;max-width:70ch}
+#coach .cmFix b{color:#E7EDF5}#coach .cmImp{color:#8FA1B8!important;font-size:calc(12px*var(--fz,1))!important;margin:0!important}
+#coach .cmG{margin:0;padding-left:20px;color:#C9D3E0;line-height:1.7}#coach .cmG li::marker{color:#2EC28B}
+#coach .cmSes{display:grid;gap:8px}#coach .cmSr{display:grid;grid-template-columns:minmax(120px,170px) 1fr 90px;gap:10px;align-items:center;font-size:calc(13px*var(--fz,1))}
+#coach .cmSr span{display:grid}#coach .cmSr small{color:#8FA1B8}#coach .cmSr i{height:10px;background:#131D2C;border-radius:3px;overflow:hidden}#coach .cmSr em{display:block;height:100%;border-radius:3px;background:currentColor}#coach .cmSr b{text-align:right;font-variant-numeric:tabular-nums}
+#coach .cmPlan{background:#1B1640;border:1px solid #3A2A7A;border-radius:12px;padding:16px 18px}#coach .cmPlan h3{color:#CDBBFF}#coach .cmPlan ol{margin:0;padding-left:20px;line-height:1.6}
+#coach .cmWarn{background:#2A2414;border:1px solid #5A4A1F;color:#F2D58A;border-radius:8px;padding:10px 12px;margin:0 0 16px;font-size:calc(13px*var(--fz,1))}
+#coach .cmEmpty{background:#172233;border:1px solid #263349;border-radius:12px;padding:24px}#coach .cmEmpty h2{margin:0 0 8px;font-size:20px}#coach .cmEmpty p{color:#B7C4D6;max-width:56ch}
+#coach .cmGo{background:#7132F5;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 14px Inter,system-ui;cursor:pointer;margin-top:6px}
+#coach .cmMore{margin-top:10px}#coach .cmMore summary{cursor:pointer;color:#CDBBFF;font-weight:600;padding:8px 0}#coach .cmMore ol{margin-top:8px}
+#coach .cmNote{color:#6F8098;font-size:12px}
 #gate{position:fixed;inset:0;z-index:84;background:#0F1724;color:#E7EDF5;overflow:auto;display:grid;place-items:center;padding:24px 16px}
 #gate[hidden]{display:none}
 #gate .gIn{width:100%;max-width:440px}
@@ -288,6 +327,7 @@ nav button small{font-size:calc(11px*var(--fz,1));background:var(--pn2);border-r
       <button class="mc" data-m="free"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg></span><b>Simulação livre</b><span>Ações, crypto e futuros, sem missões.</span><em id="mFree">Nova conta</em></button>
       <button class="mc" data-m="futures"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><b>Treino de futuros</b><span>Micros e minis, margem, sessões. 8 missões.</span><em id="mFut">Nova conta</em></button>
       <button class="mc" data-m="pstats"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span><b>Estatísticas</b><span>Capital, consistência e P&amp;L da avaliação.</span><em id="mPst">Ver estatísticas</em></button>
+      <button class="mc mcCoach" data-m="coach"><span class="mci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5c1.8-5 4-7.5 6.5-7.5s3.2 2.6 5 2.6c1.6 0 2.8-1.4 4.5-4.6"/><path d="M15.5 9h4.5v4.5"/><circle cx="6" cy="6" r="2.2"/></svg></span><b>Coach</b><span>Analisa as tuas trades e diz-te o que estás a fazer mal e como melhorar.</span><em id="mCoach">Ver análise</em></button>
     </div>
     <h2 class="msec">Formação</h2>
     <div class="mg mg1">
@@ -320,6 +360,7 @@ nav button small{font-size:calc(11px*var(--fz,1));background:var(--pn2);border-r
   </div>
 </div>
 
+<div id="coach" hidden role="dialog" aria-modal="true" aria-labelledby="cmTi"><div class="cmIn"><header class="cmTop"><h1 id="cmTi">Coach</h1><button type="button" id="cmX" aria-label="Fechar o coach">Fechar</button></header><p class="cmSub">Lê as trades que fechaste e mostra o que te está a custar dinheiro, por ordem de impacto.</p><div class="cmTabs" id="cmTabs" role="tablist" aria-label="Simulador a analisar"></div><div class="cmPer" id="cmPer" role="group" aria-label="Período"><button type="button" data-cmp="all">Tudo</button><button type="button" data-cmp="30">Últimas 30</button><button type="button" data-cmp="7d">7 dias</button></div><div id="cmBody"></div></div></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
   <div class="gIn">
     <div class="logo"><i></i>Simulador Pro</div>
@@ -1804,6 +1845,100 @@ function decorate(){const L=[
  $('toMenu').setAttribute('aria-label','Simulador Pro, voltar ao menu inicial');$('ctSel').title='Tipo de gráfico';$('subSel').title='Indicador no painel por baixo do gráfico';$('tS').title='Vender';$('tGo').title='Enviar a ordem';
  [['career','trend','Carreira por níveis'],['free','live','Simulação livre'],['futures','layers','Treino de futuros'],['prop','target','Lucid Simulator'],['pstats','stats','Estatísticas do Lucid Simulator'],['futschool','school','Escola de futuros'],['learn','candle','Aprender a ler velas'],['plan','clip','Plano e regras']].forEach(([m,n,l])=>{const el=document.querySelector(`#menu .mc[data-m=${m}]`);if(el&&!el.querySelector('svg.ic'))el.insertAdjacentHTML('afterbegin',`<span class="mci">${ic(n,l)}</span>`)})}
 
+// ---------- Coach: análise da performance ----------
+const CM_M=[['prop','Lucid Simulator'],['futures','Treino de futuros'],['free','Simulação livre'],['career','Carreira']];
+const CM_SES=[['Ásia',0,8],['Londres',8,14.5],['Abertura de NY',14.5,16.5],['Tarde de NY',16.5,21],['Fim do dia',21,24]];
+const cmHr=new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+let CMS={m:null,per:'all'};
+function cmState(m){if(m===S.mode)return snap();return loadMode(m)}
+function cmTrades(m){const st=cmState(m);return{st,tr:((st&&st.hist)||[]).slice().sort((a,b)=>a.t-b.t)}}
+function cmH(t){const p=cmHr.formatToParts(t);return +p.find(x=>x.type==='hour').value+(+p.find(x=>x.type==='minute').value)/60}
+const cmSize=h=>h.mk==='fut'?microEq(h.a,h.q):h.q*h.en;
+const cm$=v=>money(v).replace('−US$ ','−\u2060$').replace('US$ ','$');
+function cmAnalyze(tr,st,m){const n=tr.length,F=[],G=[];if(!n)return{n};
+  const W=tr.filter(h=>h.net>0),L=tr.filter(h=>h.net<0),sum=a=>a.reduce((s,h)=>s+h.net,0);
+  const net=sum(tr),sW=sum(W),sL=sum(L),wr=W.length/n,aW=W.length?sW/W.length:0,aL=L.length?sL/L.length:0,pay=aL?aW/Math.abs(aL):null,pf=sL?sW/Math.abs(sL):null,fees=tr.reduce((s,h)=>s+(h.fees||0),0);
+  let eq=0,pk=0,dd=0,str=0,mstr=0;const curve=[0];for(const h of tr){eq+=h.net;curve.push(eq);pk=Math.max(pk,eq);dd=Math.min(dd,eq-pk);if(h.net<0){str++;mstr=Math.max(mstr,str)}else if(h.net>0)str=0}
+  const cap=(st&&st.prop&&st.prop.start)||(st&&st.cap)||0;
+  const Rt=tr.filter(h=>h.R!=null&&isFinite(h.R)),risk=Rt.map(h=>Math.abs(h.net/h.R)).filter(x=>x>0);
+  const avgR=Rt.length?Rt.reduce((s,h)=>s+h.R,0)/Rt.length:null;
+  const add=(lvl,t,what,fix,imp)=>F.push({lvl,t,what,fix,imp:imp||0});
+  const need=pay?1/(1+pay):null;
+  // 1. sem stop
+  const ns=tr.filter(h=>!h.sl);if(ns.length&&ns.length/n>=.1){const nsN=sum(ns),wl=Math.min(...ns.map(h=>h.net));add('alto','Entras sem stop-loss',`${ns.length} de ${n} trades (${Math.round(ns.length/n*100)}%) não tinham stop. No total deram ${cm$(nsN)}${wl<0?`, e a pior foi ${cm$(wl)}`:''}.`,'Antes de carregar em Buy ou Sell, define o stop. Se não sabes onde o pôr, ainda não tens a trade.',nsN<0?-nsN:Math.abs(wl)*.5)}
+  else if(n>=5&&!ns.length)G.push('Usas sempre stop-loss.');
+  // 2. perdas maiores do que o risco planeado
+  const ov=Rt.filter(h=>h.R<-1.2);if(ov.length){const sav=ov.reduce((s,h)=>s+(-h.net-Math.abs(h.net/h.R)),0),mR=ov.reduce((s,h)=>s+h.R,0)/ov.length;add(ov.length/Math.max(1,L.length)>.2?'alto':'médio','Perdes mais do que tinhas planeado',`${ov.length} perdas passaram o risco do stop original (média ${mR.toFixed(1).replace('.',',')}R, quando o normal é −1R). Se tivessem saído no stop, tinhas mais ${cm$(Math.abs(sav))}.`,'Nunca afastes o stop para longe do preço. Se a ideia falhou, sai e espera por outra.',Math.abs(sav))}
+  // 3. relação ganho/perda vs taxa de acerto
+  if(pay!=null&&W.length>=2&&L.length>=2){if(pf!=null&&pf<1){add('alto','A conta não fecha: ganhas pouco quando acertas',`Acertas ${Math.round(wr*100)}% das vezes. O ganho médio é ${cm$(aW)} e a perda média ${cm$(aL)} (${pay.toFixed(2).replace('.',',')} : 1). Com essa relação precisavas de acertar ${Math.round(need*100)}% só para empatar.`,pay<1?'Deixa os ganhos chegar pelo menos a 1,5× o risco antes de fechar. Põe o take-profit antes de entrar e não o puxes para perto.':'Estás a perder demasiadas vezes. Filtra as entradas: só entra a favor da tendência e com o stop num nível claro.',Math.abs(net))}
+    else if(pay>=1.5)G.push(`Os teus ganhos médios são ${pay.toFixed(1).replace('.',',')}× as perdas médias.`);
+    const early=W.filter(h=>h.R!=null&&h.R>0&&h.R<.8&&/Manual/i.test(h.why||''));if(early.length>=3&&early.length/W.length>=.3)add('médio','Fechas os ganhos cedo demais',`${early.length} dos ${W.length} ganhos foram fechados à mão antes de chegar a 0,8R. Ganhaste pouco nas trades certas.`,'Quando a trade vai a teu favor, move o stop para o preço de entrada e deixa-a correr até ao alvo.',early.reduce((s,h)=>s+Math.abs(h.net/h.R)*(1-h.R),0)*.5)}
+  // 4. depois de 2 perdas seguidas
+  {let ls=0;const aft=[];for(const h of tr){if(ls>=2)aft.push(h);if(h.net<0)ls++;else if(h.net>0)ls=0}
+    if(aft.length>=3){const aN=sum(aft),aw=aft.filter(h=>h.net>0).length/aft.length;if(aN<0&&aw<wr)add('alto','Depois de duas perdas, pioras',`Nas ${aft.length} trades feitas logo a seguir a 2 ou mais perdas seguidas acertaste ${Math.round(aw*100)}% (contra ${Math.round(wr*100)}% no geral) e perdeste ${cm$(aN)}.`,'Regra fixa: 2 perdas seguidas e acabou o dia. Fecha a app e revê as trades amanhã.',-aN);else if(aft.length>=5)G.push('Manténs a calma depois de perdas seguidas.')}}
+  // 5. tamanho maior depois de perder (vingança)
+  {const rv=[];for(let i=1;i<n;i++){const p=tr[i-1],h=tr[i];if(p.net<0&&cmSize(h)>cmSize(p)*1.3)rv.push(h)}
+    if(rv.length>=2){const rN=sum(rv);if(rN<0||rv.length/Math.max(1,L.length)>.25)add(rN<0?'alto':'médio','Aumentas o tamanho depois de perder',`Em ${rv.length} vezes, a trade a seguir a uma perda foi pelo menos 30% maior. Essas trades deram ${cm$(rN)}.`,'O tamanho decide-se antes do dia começar e não muda por causa da última trade. Recuperar depressa é a forma mais rápida de rebentar a conta.',rN<0?-rN:0)}}
+  // 6. demasiadas trades por dia
+  {const byD={};for(const h of tr){const d=h.day||new Date(h.t).toISOString().slice(0,10);(byD[d]=byD[d]||[]).push(h)}const late=[],first=[];for(const d in byD)byD[d].forEach((h,i)=>(i>=3?late:first).push(h));
+    if(late.length>=4){const lN=sum(late),fN=sum(first);if(lN<0)add(lN<-Math.abs(fN)*.3?'alto':'médio','Fazes trades a mais por dia',`A partir da 4.ª trade do dia perdeste ${cm$(lN)} em ${late.length} trades. As 3 primeiras de cada dia deram ${cm$(fN)}.`,'Limite de 3 trades por dia. A melhor oportunidade costuma ser a primeira, as outras são impaciência.',-lN)}}
+  // 7. horário
+  const bS=CM_SES.map(([nm,a,b])=>{const x=tr.filter(h=>{const t=cmH(h.t);return t>=a&&t<b});return{nm,n:x.length,net:sum(x),wr:x.length?x.filter(h=>h.net>0).length/x.length:0}});
+  {const ok=bS.filter(x=>x.n>=3),wo=ok.slice().sort((a,b)=>a.net-b.net)[0],be=ok.slice().sort((a,b)=>b.net-a.net)[0];if(wo&&wo.net<0&&ok.length>1)add('médio',`Perdes no horário ${wo.nm==='Ásia'?'da Ásia':wo.nm==='Londres'?'de Londres':'"'+wo.nm+'"'}`,`${wo.n} trades nesse período deram ${cm$(wo.net)} (acerto ${Math.round(wo.wr*100)}%).`,`Deixa de operar nesse horário durante 2 semanas e concentra-te ${be&&be.net>0?'em '+be.nm+', onde tens resultado positivo':'num só período'}.`,-wo.net);if(be&&be.net>0&&ok.length>1)G.push(`O teu melhor período é ${be.nm} (${cm$(be.net)} em ${be.n} trades).`)}
+  // 8. instrumentos e direção
+  {const by={};for(const h of tr)(by[h.a]=by[h.a]||[]).push(h);const ins=Object.entries(by).map(([a,x])=>({a,n:x.length,net:sum(x)})).filter(x=>x.n>=3).sort((a,b)=>a.net-b.net);if(ins.length>1&&ins[0].net<0)add('médio',`${ins[0].a} está a custar-te dinheiro`,`${ins[0].n} trades em ${ins[0].a} deram ${cm$(ins[0].net)}${ins[ins.length-1].net>0?`, enquanto ${ins[ins.length-1].a} deu ${cm$(ins[ins.length-1].net)}`:''}.`,`Opera só ${ins[ins.length-1].net>0?ins[ins.length-1].a:'um instrumento'} até teres 30 trades positivas nele.`,-ins[0].net)}
+  {const lo=tr.filter(h=>h.d>0),sh=tr.filter(h=>h.d<0);if(lo.length>=3&&sh.length>=3){const a=sum(lo),b=sum(sh);if((a<0)!==(b<0)){const bad=a<0?['compras (long)',lo.length,a]:['vendas (short)',sh.length,b];add('médio',`As tuas ${bad[0]} perdem`,`${bad[1]} ${bad[0]} deram ${cm$(bad[2])}, e o outro lado deu ${cm$(a<0?b:a)}.`,`Observa se estás a ir contra a tendência. Durante uns dias faz só ${a<0?'vendas':'compras'}, ou só a favor das médias.`,-bad[2])}}}
+  // 9. agarrar perdas
+  {const dW=W.filter(h=>h.dur!=null),dL=L.filter(h=>h.dur!=null);if(dW.length>=3&&dL.length>=3){const mw=dW.reduce((s,h)=>s+h.dur,0)/dW.length,ml=dL.reduce((s,h)=>s+h.dur,0)/dL.length;if(ml>mw*1.5&&ml-mw>=2)add('médio','Seguras as perdas mais tempo do que os ganhos',`As perdas ficam abertas em média ${ml.toFixed(0)} velas e os ganhos ${mw.toFixed(0)}. É esperar que o mercado volte.`,'Se o preço não fizer o que esperavas em pouco tempo, sai. O stop está lá para não teres de decidir com emoção.',0);else if(mw>ml*1.3)G.push('Deixas os ganhos correr mais tempo do que as perdas.')}}
+  // 10. risco por trade
+  if(risk.length>=5&&cap){const ar=risk.reduce((a,b)=>a+b,0)/risk.length,sd=Math.sqrt(risk.reduce((a,b)=>a+(b-ar)**2,0)/risk.length),cv=sd/ar,mx=Math.max(...risk);
+    if(ar/cap>.02)add('alto','Arriscas demasiado por trade',`Em média arriscas ${cm$(ar)} por trade, ${(ar/cap*100).toFixed(1).replace('.',',')}% da conta. Com 5 perdas seguidas (acontece a toda a gente) perdes ${(ar*5/cap*100).toFixed(0)}%.`,`Baixa para 0,5–1% por trade: cerca de ${cm$(cap*.01)} nesta conta.`,ar*3);
+    else if(cv>.6)add('médio','O teu risco muda muito de trade para trade',`Arriscas em média ${cm$(ar)}, mas houve trades com ${cm$(mx)}. Os resultados ficam dependentes das trades grandes.`,'Fixa um valor de risco por trade e calcula os contratos a partir do stop, sempre igual.',0);else G.push('O teu risco por trade é consistente.')}
+  // 11. comissões
+  {const gross=tr.reduce((s,h)=>s+h.net+(h.fees||0),0);if(fees>0&&n>=5&&fees>Math.max(Math.abs(gross)*.25,1))add(gross>0&&net<0?'alto':'médio','As comissões comem o resultado',`Pagaste ${cm$(fees)} em comissões. Antes delas o resultado era ${cm$(gross)}.`,'Faz menos trades e procura movimentos maiores. Trades curtas de poucos ticks pagam a corretora, não a ti.',fees*.5)}
+  // 12. uma perda apaga muitos ganhos
+  if(L.length&&W.length>=3){const wl=Math.min(...L.map(h=>h.net)),k=Math.abs(wl)/aW;if(k>=3)add('médio','Uma perda apaga vários ganhos',`A tua maior perda (${cm$(wl)}) vale ${k.toFixed(1).replace('.',',')} ganhos médios.`,'Corta as perdas sempre no mesmo valor. Nenhuma trade deve conseguir apagar uma semana.',Math.abs(wl)-Math.abs(aL))}
+  // 13. regras do Lucid
+  if(m==='prop'&&st&&st.prop){const P=st.prop,z=PZ[P.size],days=Object.entries(P.days||{}).map(([k,v])=>v);if(days.length){const prof=days.filter(v=>v>0).reduce((a,b)=>a+b,0),best=Math.max(0,...days),tot=days.reduce((a,b)=>a+b,0);
+      if(best>0&&tot>0&&best/tot>PCONS)add('médio','Regra de consistência em risco',`O teu melhor dia (${cm$(best)}) é ${Math.round(best/tot*100)}% do lucro total. O limite é ${Math.round(PCONS*100)}%: com isto, o levantamento fica bloqueado.`,'Não tentes fazer a avaliação num dia. Mais dias pequenos e verdes valem mais do que um dia enorme.',0);
+      const bad=days.filter(v=>v<=-z.d*.8).length;if(bad)add('alto','Chegas perto do limite diário',`Em ${bad} ${bad>1?'dias':'dia'} perdeste 80% ou mais do limite diário (${cm$(z.d)}).`,`Para o dia ao chegar a ${cm$(z.d*.5)} de perda. Metade do limite é o teu travão.`,0);
+      if(tot>0)G.push(`Lucid: já fizeste ${cm$(tot)} de ${cm$(z.t)} da meta (${Math.min(100,Math.round(tot/z.t*100))}%).`)}}
+  if(pf!=null&&pf>=1.3&&n>=10)G.push(`Profit factor de ${pf.toFixed(2).replace('.',',')}: por cada dólar perdido ganhas ${pf.toFixed(2).replace('.',',')}.`);
+  const LV={alto:0,'médio':1};F.sort((a,b)=>LV[a.lvl]-LV[b.lvl]||b.imp-a.imp);
+  // notas 0–100
+  const disc=Math.max(0,Math.min(100,Math.round(100-F.reduce((s,f)=>s+(f.lvl==='alto'?14:6),0))));
+  const res=Math.max(0,Math.min(100,Math.round(50+(pf==null?(net>0?25:-25):Math.max(-50,Math.min(50,(pf-1)*50))))));
+  return{n,W:W.length,L:L.length,net,wr,aW,aL,pay,pf,fees,dd,mstr,avgR,curve,bS,F,G,disc,res,cap,need}}
+function cmSpark(c){if(c.length<3)return'';const w=600,h=120,mx=Math.max(0,...c),mn=Math.min(0,...c),r=mx-mn||1,X=i=>i/(c.length-1)*w,Y=v=>h-4-(v-mn)/r*(h-8),pts=c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),z=Y(0).toFixed(1),up=c[c.length-1]>=0;
+  return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="cmSp" role="img" aria-label="Resultado acumulado, trade a trade: ${cm$(c[c.length-1])}"><line x1="0" x2="${w}" y1="${z}" y2="${z}" stroke="#263349" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${up?'#2EC28B':'#F0616D'}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
+const cmLi=f=>`<li class="${f.lvl==='alto'?'hi':'md'}"><div class="cmFt"><span class="cmLv">${f.lvl==='alto'?'Prioridade alta':'A melhorar'}</span><h4>${esc(f.t)}</h4></div><p>${f.what}</p><p class="cmFix"><b>O que fazer:</b> ${f.fix}</p>${f.imp>=1?`<p class="cmImp">Impacto estimado: ${cm$(f.imp)}</p>`:''}</li>`;
+function coachRender(){const B=$('cmBody'),avail=CM_M.filter(([m])=>cmTrades(m).tr.length);
+  if(!CMS.m||!avail.some(x=>x[0]===CMS.m))CMS.m=(avail.find(x=>x[0]===S.mode)||avail[0]||['prop'])[0];
+  $('cmTabs').innerHTML=avail.length?avail.map(([m,l])=>`<button type="button" role="tab" aria-selected="${m===CMS.m}" data-cmm="${m}">${l}<small>${cmTrades(m).tr.length}</small></button>`).join(''):'';
+  $('cmPer').hidden=!avail.length;$('cmPer').querySelectorAll('[data-cmp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cmp===CMS.per));
+  if(!avail.length){B.innerHTML=`<div class="cmEmpty"><h2>Ainda não há trades para analisar</h2><p>O coach lê as operações que fechas em qualquer simulador. Faz pelo menos 10 trades no Lucid Simulator (ou noutro modo) e volta aqui.</p><button type="button" class="cmGo" data-m2="prop">Abrir o Lucid Simulator</button></div>`;return}
+  let {st,tr}=cmTrades(CMS.m);if(CMS.per==='30')tr=tr.slice(-30);if(CMS.per==='7d'){const lim=Date.now()-7*864e5;tr=tr.filter(h=>h.t>=lim)}
+  const A=cmAnalyze(tr,st,CMS.m);if(!A.n){B.innerHTML=`<div class="cmEmpty"><p>Não há trades neste período. Escolhe "Tudo".</p></div>`;return}
+  const k=(l,v,c)=>`<div class="cmK"><span>${l}</span><b class="${c||''}">${v}</b></div>`,nf=v=>v==null?'—':v.toFixed(2).replace('.',',');
+  const top=A.F.slice(0,3);
+  B.innerHTML=`${A.n<20?`<p class="cmWarn">Só tens ${A.n} trade${A.n>1?'s':''} neste período. As conclusões ficam mais fiáveis a partir de 20 a 30.</p>`:''}
+  <section class="cmHead"><div class="cmScore"><div><span>Disciplina</span><b>${A.disc}</b><small>/100</small></div><div><span>Resultado</span><b>${A.res}</b><small>/100</small></div></div>
+    <div class="cmVerd"><h2>${top.length?`O que mais te está a custar: ${top[0].t.charAt(0).toLowerCase()+top[0].t.slice(1)}.`:A.net>=0?'Estás a fazer as coisas certas.':'Sem erros claros de disciplina: o problema está nas entradas.'}</h2><p>${A.n} trades · resultado ${cm$(A.net)} · acerto ${Math.round(A.wr*100)}%${A.need!=null?` (precisas de ${Math.round(A.need*100)}% para empatar)`:''}</p></div></section>
+  <section class="cmCurve"><h3>Resultado acumulado</h3>${cmSpark(A.curve)}</section>
+  <section class="cmKs">${k('Resultado',cm$(A.net),A.net>=0?'up':'dn')}${k('Acerto',Math.round(A.wr*100)+'%')}${k('Ganho médio',cm$(A.aW),'up')}${k('Perda média',cm$(A.aL),'dn')}${k('Ganho ÷ perda',nf(A.pay))}${k('Profit factor',nf(A.pf))}${k('Queda máxima',cm$(A.dd),'dn')}${k('Perdas seguidas (máx.)',A.mstr)}${k('Média em R',A.avgR==null?'—':(A.avgR>=0?'+':'')+nf(A.avgR)+'R')}${k('Comissões',cm$(A.fees))}</section>
+  ${A.F.length?`<section><h3>O que estás a fazer mal</h3><ol class="cmF">${A.F.slice(0,5).map(cmLi).join('')}</ol>${A.F.length>5?`<details class="cmMore"><summary>Ver mais ${A.F.length-5} ${A.F.length-5>1?'pontos':'ponto'} a melhorar</summary><ol class="cmF" start="6">${A.F.slice(5).map(cmLi).join('')}</ol></details>`:''}</section>`:''}
+  ${A.G.length?`<section><h3>O que estás a fazer bem</h3><ul class="cmG">${A.G.map(g=>`<li>${g}</li>`).join('')}</ul></section>`:''}
+  <section><h3>Por horário (hora de Lisboa)</h3><div class="cmSes">${A.bS.filter(x=>x.n).map(x=>{const m=Math.max(...A.bS.map(y=>Math.abs(y.net)))||1;return`<div class="cmSr"><span>${x.nm}<small>${x.n} trades · ${Math.round(x.wr*100)}%</small></span><i><em class="${x.net>=0?'up':'dn'}" style="width:${Math.max(2,Math.abs(x.net)/m*100)}%"></em></i><b class="${x.net>=0?'up':'dn'}">${cm$(x.net)}</b></div>`}).join('')}</div></section>
+  ${top.length?`<section class="cmPlan"><h3>Plano para as próximas 20 trades</h3><ol>${top.map(f=>`<li>${f.fix}</li>`).join('')}<li>No fim das 20, volta ao coach e compara com hoje.</li></ol></section>`:''}
+  <p class="cmNote">Análise feita no teu aparelho, a partir das trades fechadas. Não é aconselhamento financeiro.</p>`}
+function coachOpen(m){if(m)CMS.m=m;try{lastSave=0;save()}catch(e){}coachRender();$('coach').hidden=false;$('coach').scrollTop=0;setTimeout(()=>$('cmX').focus(),30)}
+function coachClose(){$('coach').hidden=true}
+$('coach').addEventListener('click',e=>{const t=e.target.closest('[data-cmm],[data-cmp],[data-m2],#cmX');if(!t)return;if(t.id==='cmX'){coachClose();return}
+  if(t.dataset.cmm){CMS.m=t.dataset.cmm;coachRender();return}if(t.dataset.cmp){CMS.per=t.dataset.cmp;coachRender();return}
+  if(t.dataset.m2){coachClose();const b=document.querySelector(`#menu [data-m=${t.dataset.m2}]`);if(b)b.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('coach').hidden)coachClose()});
+window.__coach={cmAnalyze,coachOpen,coachRender};
+
 // ---------- menu ----------
 const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut',prop:'simpro-prop'};
 function loadMode(m){if(ALL[m])return ALL[m];try{const t=localStorage.getItem(MK[m]);if(t)return JSON.parse(t)}catch(e){}return null}
@@ -1815,9 +1950,10 @@ function menuInfo(){const car=S.mode==='career'?snap():loadMode('career'),fr=S.m
   const eqOf=d=>{if(!d||!d.cap)return null;if(d===S||d.mode===S.mode)return equity();return d.lastEq??d.cash};
   if(car&&car.cap){const keep=S;S=Object.assign(DEF(),car);const L=lvl(),xp=S.xp;S=keep;$('mCar').textContent=`Continuar · Nível ${Math.min(L,5)} ${LVN[Math.min(L,5)]} · ${xp} XP · ${money(eqOf(car)??car.cap)}`}else $('mCar').textContent='Novo jogo';
   $('mFree').textContent=fr&&fr.cap?`Continuar · ${money(eqOf(fr)??fr.cap)}`:'Nova conta';
-  const pp=S.mode==='prop'?snap():loadMode('prop');$('mPst').textContent=pp&&pp.prop?`${Object.keys(pp.prop.days||{}).length} dias · ${(pp.hist||[]).filter(h=>h.mk==='fut').length} trades`:'Sem avaliação ainda';$('mProp').textContent=pp&&pp.prop?`Continuar · ${pp.prop.size/1000}K · ${pp.prop.phase==='eval'?'em avaliação':pp.prop.phase==='funded'?'financiada':'violada'} · ${money(eqOf(pp)??pp.cap)}`:'Nova avaliação';
+  const pp=S.mode==='prop'?snap():loadMode('prop');$('mPst').textContent=pp&&pp.prop?`${Object.keys(pp.prop.days||{}).length} dias · ${(pp.hist||[]).filter(h=>h.mk==='fut').length} trades`:'Sem avaliação ainda';{let nT=0;try{for(const [m] of CM_M)nT+=cmTrades(m).tr.length}catch(e){}if($('mCoach'))$('mCoach').textContent=nT?`${nT} trades para analisar`:'Ainda sem trades';}$('mProp').textContent=pp&&pp.prop?`Continuar · ${pp.prop.size/1000}K · ${pp.prop.phase==='eval'?'em avaliação':pp.prop.phase==='funded'?'financiada':'violada'} · ${money(eqOf(pp)??pp.cap)}`:'Nova avaliação';
   const fu=S.mode==='futures'?snap():loadMode('futures');$('mFut').textContent=fu&&fu.cap?`Continuar · ${(fu.done||[]).length}/${FMISS.length} missões · ${money(eqOf(fu)??fu.cap)}`:'Nova conta'}
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='coach'){coachOpen();return}
   if(m==='school'){$('menu').classList.add('hub');$('mHub').hidden=false;$('menu').scrollTop=0;setTimeout(()=>{const f=$('mHub').querySelector('.mc');if(f)f.focus()},50);return}
   if(m==='hubback'){$('menu').classList.remove('hub');$('mHub').hidden=true;$('menu').scrollTop=0;return}
   if(m==='career'||m==='free'){switchMode(m);if(!unlocked(S.view)||['learn','plan','wallet'].includes(S.view))S.view=m==='free'?(S.view==='wallet'?'wallet':'stock'):'stock';setView();closeMenu();if(!S.cap)askCap();else if(m==='career'&&!S.tutDone)startTut();lastSave=0;save()}
@@ -3000,7 +3136,7 @@ $('gUp').addEventListener('click',()=>{if(!$('gForm').reportValidity())return;sy
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='45';
+const APPV='46';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
