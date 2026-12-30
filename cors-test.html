@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><title>Teste de fontes ao vivo</title>
+<style>body{font:15px system-ui;background:#111;color:#eee;padding:20px}li{margin:6px 0}b{color:#7cf}</style></head>
+<body><h1>Teste de fontes ao vivo</h1><ul id="out"></ul>
+<script>
+const T=[
+ ['OANDA demo (preços)','https://api-fxpractice.oanda.com/v3/accounts'],
+ ['OANDA real (preços)','https://api-fxtrade.oanda.com/v3/accounts'],
+ ['Finnhub REST','https://finnhub.io/api/v1/quote?symbol=AAPL'],
+ ['Twelve Data','https://api.twelvedata.com/price?symbol=NDX'],
+ ['Hyperliquid info','https://api.hyperliquid.xyz/info','{"type":"meta"}'],
+ ['Yahoo','https://query1.finance.yahoo.com/v8/finance/chart/NQ=F?interval=1m&range=1d'],
+ ['Stooq','https://stooq.com/q/l/?s=nq.f&f=sd2t2ohlcv&h&e=json'],
+ ['CME delayed','https://www.cmegroup.com/CmeWS/mvc/Quotes/Future/146/G'],
+];
+const out=document.getElementById('out');
+(async()=>{for(const [n,u,body] of T){const li=document.createElement('li');out.appendChild(li);li.textContent=n+' … ';
+ try{const r=await fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body}:{});let t='';try{t=(await r.text()).slice(0,90)}catch(e){}li.innerHTML=`<b>${n}</b>: LIDO (HTTP ${r.status}) ${t.replace(/</g,'&lt;')}`}
+ catch(e){li.innerHTML=`<b>${n}</b>: BLOQUEADO (${e.message})`}}
+ const ws=document.createElement('li');out.appendChild(ws);
+ try{const s=new WebSocket('wss://ws.finnhub.io?token=demo');s.onopen=()=>ws.innerHTML='<b>Finnhub WebSocket</b>: ABRE';s.onerror=()=>ws.innerHTML='<b>Finnhub WebSocket</b>: ERRO';s.onclose=e=>ws.innerHTML+=' fechou '+e.code}catch(e){ws.textContent='ws erro'}
+ document.title='FEITO';})();
+</script></body></html>
