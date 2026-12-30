@@ -1510,13 +1510,13 @@ function showOHLC(a,c,all,i,ss){const p=all[i-1],ch=p?(c.c-p.c)/p.c*100:0,r=dete
   $('ohlc').innerHTML=`A <b>${fp(a,c.o)}</b> · Máx <b>${fp(a,c.h)}</b> · Mín <b>${fp(a,c.l)}</b> · F <b class="${sg(c.c-c.o)}">${fp(a,c.c)}</b> · <span class="${sg(ch)}">${pct(ch)}</span>${r?` · <b class="${r[1]}">${r[0]}</b>`:''}${ss&&SUBS[S.sub]?' · '+subVals(SUBS[S.sub],ss[i],a):''}`}
 let drag=null;
 // zoom com dois dedos (telemóvel): bloqueia os outros gestos enquanto há dois dedos no gráfico
-function pinchZoom(el,o){const P=new Map();let st=null,block=false;const D=()=>{const[a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,cx:(a.x+b.x)/2-el.getBoundingClientRect().left}};
-  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){o.cancel();const q=D();st={d:q.d,cx:q.cx,s:o.start(q.cx)};block=true}if(block){e.stopImmediatePropagation();e.preventDefault()}},true);
-  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!block)return;e.stopImmediatePropagation();e.preventDefault();if(st&&P.size>=2){const q=D();o.apply(st.s,st.d/q.d,st.cx)}},true);
-  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!block)return;e.stopImmediatePropagation();if(P.size<2)st=null;if(!P.size){block=false;o.end&&o.end()}};
+function pinchZoom(el,o){const P=new Map();let st=null,block=false,tr=[],fl=0;const flStop=()=>{if(fl)cancelAnimationFrame(fl);fl=0};const D=()=>{const[a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,cx:(a.x+b.x)/2-el.getBoundingClientRect().left}};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;flStop();tr=[{x:e.clientX,t:performance.now()}];P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){o.cancel();const q=D();st={d:q.d,cx:q.cx,s:o.start(q.cx)};block=true}if(block){e.stopImmediatePropagation();e.preventDefault()}},true);
+  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){const t=performance.now();tr.push({x:e.clientX,t});while(tr.length>2&&t-tr[0].t>90)tr.shift()}if(!block)return;e.stopImmediatePropagation();e.preventDefault();if(st&&P.size>=2){const q=D();o.apply(st.s,st.d/q.d,st.cx)}},true);
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(!block&&!P.size&&e.type==='pointerup'&&o.fling&&o.isPan&&o.isPan()&&tr.length>1){const a=tr[0],b=tr[tr.length-1],dt=performance.now()-b.t;let v=(b.x-a.x)/Math.max(8,b.t-a.t);if(dt<80&&Math.abs(v)>.35){let last=performance.now();const step=t=>{const d=t-last;last=t;o.fling(v*d);v*=Math.pow(.94,d/16);fl=Math.abs(v)>.03?requestAnimationFrame(step):0};fl=requestAnimationFrame(step)}}if(!block)return;e.stopImmediatePropagation();if(P.size<2)st=null;if(!P.size){block=false;o.end&&o.end()}};
   el.addEventListener('pointerup',up,true);el.addEventListener('pointercancel',up,true);el.addEventListener('pointerleave',e=>{if(block)e.stopImmediatePropagation()},true)}
 // gráfico da simulação livre: âncora no ponto entre os dedos
-pinchZoom(cv,{cancel(){drag=null;hover=-1},
+let cvFx=0;pinchZoom(cv,{isPan:()=>!!drag,fling(dx){const a=AM[S.sel[S.view]],len=candles(a).length,n=Math.min(S.zoom,len),cw=(cv.clientWidth-66)/n;cvFx+=dx/cw;const k=Math.trunc(cvFx);if(k){cvFx-=k;S.pan=Math.max(0,Math.min(len-n,S.pan+k));draw()}},cancel(){drag=null;hover=-1},
   start(cx){const a=AM[S.sel[S.view]],len=candles(a).length,n=Math.min(S.zoom,len),cw=(cv.clientWidth-66)/n;return{len,z:S.zoom,g:len-n-S.pan+cx/cw}},
   apply(s0,r,cx){const z=Math.max(10,Math.min(300,Math.round(s0.z*r))),n=Math.min(z,s0.len),cw=(cv.clientWidth-66)/n;S.zoom=z;S.pan=Math.max(0,Math.min(s0.len-n,Math.round(s0.len-n-(s0.g-cx/cw))));draw()}});
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:S.pan};cv.setPointerCapture(e.pointerId)});
@@ -2773,7 +2773,7 @@ function tPt(e){const r=tcv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clien
 function tHitD(q){if(tHide.dr||tLockAll)return null;for(let k=tGeo.length-1;k>=0;k--){const G=tGeo[k];if(tNew&&G.d===tNew.d)continue;if(G.segs.some(s=>dSeg(s[0],s[1],s[2],s[3],q.x,q.y)<6)||G.areas.some(A=>inPoly(A,q.x,q.y)))return G}return null}
 function tHitH(q){if(!tSel||tLockAll)return null;const G=tGeo.find(g=>g.d.id===tSel);if(!G||G.d.lk)return null;const i=G.hs.findIndex(h=>Math.hypot(h.x-q.x,h.y-q.y)<9);return i<0?null:{G,i}}
 function tFinish(){const a=TG.a,d=tNew.d;tNew=null;const D=drw(a);tSnap(a);D.push(d);tSel=d.id;if(!tKeep)setTool(tCur);if(TXTK.includes(d.k))tEditText(d);tFT();save();req()}
-pinchZoom(tcv,{cancel(){tDrag=null;tMeas=null;tZoom=null;if(tNew&&(tNew.free||tNew.placed<=1))tNew=null;tHover=null},
+let tFx=0;pinchZoom(tcv,{isPan:()=>!!(tDrag&&tDrag.k==='pan'),fling(dx){if(!TG)return;tFx+=dx/TG.cw;const k=Math.trunc(tFx);if(k){tFx-=k;const len=candles(TG.a).length;S.tpan=Math.max(0,Math.min(len-TG.n,(S.tpan||0)+k));req()}},cancel(){tDrag=null;tMeas=null;tZoom=null;if(tNew&&(tNew.free||tNew.placed<=1))tNew=null;tHover=null},
   start(cx){if(!TG)return null;const len=candles(TG.a).length;return{len,z:S.tz||110,W:TG.w-TG.AX,g:TG.st+cx/TG.cw}},
   apply(s0,r,cx){if(!s0)return;const z=Math.max(8,Math.min(1600,Math.round(s0.z*r))),n=Math.min(z,s0.len),cw=s0.W/n;S.tz=z;S.tpan=Math.max(0,Math.min(s0.len-n,Math.round(s0.len-n-(s0.g-cx/cw))));req()}});
 tcv.addEventListener('pointerdown',e=>{const q=tPt(e);if(!q)return;tcv.setPointerCapture(e.pointerId);const a=TG.a;closeFly();if(tEd)tEd.blur();
@@ -2790,7 +2790,7 @@ tcv.addEventListener('pointerdown',e=>{const q=tPt(e);if(!q)return;tcv.setPointe
   const onGrip=tHits.some(h=>h.k.startsWith('drag')&&h.w<30&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h);const hit=tHits.find(h=>(h.k==='rmInd'||h.k==='openInd'||h.k==='news')&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h)||!tHide.pos&&tHits.find(h=>!(onGrip&&h.k==='plus')&&q.x>=h.x&&q.x<=h.x+h.w&&q.y>=h.y&&q.y<=h.y+h.h&&!h.k.startsWith('drag'));
   if(hit){const p=S.pos.find(x=>x.id===hit.id);if(hit.k==='close'&&p){closePos(p,'Manual');save()}if(hit.k==='rmsl'&&p){p.sl=null;toast('Stop-loss removido: esta posição já não tem limite de perda.','w')}if(hit.k==='rmtp'&&p){p.tp=null;toast('Take-profit removido.','i')}if(hit.k==='rmInd'){indToggle(hit.id,false);return}if(hit.k==='openInd'){openIndP();return}if(hit.k==='news'){nwShow(hit.id);return}if(hit.k==='rmAlert'){S.alerts=(S.alerts||[]).filter(x=>x.id!==hit.id);toast('Alerta removido.','i');save();req();return}if(hit.k==='plus'){tPlusMenu(e,hit.p);return}if(hit.k==='rev'){tAction('rev',a);return}if((hit.k==='addSL'||hit.k==='addTP')&&p){const B=TB(),k=hit.k==='addSL'?'sl':'tp';const cur=p.d>0?bid(a):ask(a),base=k==='sl'?(p.d>0?Math.min(p.en,cur):Math.max(p.en,cur)):(p.d>0?Math.max(p.en,cur):Math.min(p.en,cur));p[k]=roundT(a,base+(k==='sl'?-1:1)*p.d*(k==='sl'?B.sl:B.tp)*a.tick);tDrag={k:k==='sl'?'dragSL':'dragTP',id:p.id};req();return}if(hit.k==='cxl'){S.ord=S.ord.filter(o=>o.id!==hit.id);toast('Ordem cancelada.','i')}save();req();return}
   const hh=tHitH(q);if(hh&&tTool!=='eraser'){tSnap(a);tDrag={k:'h',set:hh.G.hs[hh.i].set};return}
-  const dh=!tHide.pos&&tHits.find(h=>h.k.startsWith('drag')&&q.y>=h.y&&q.y<=h.y+h.h);
+  const dh=!tHide.pos&&(e.pointerType!=='touch'||q.x>=(TG.w-TG.AX)*.6)&&tHits.find(h=>h.k.startsWith('drag')&&q.y>=h.y&&q.y<=h.y+h.h);
   const G=tHitD(q);
   if(G&&tTool==='eraser'){tDel(G.d);return}
   if(dh&&!(G&&G.d.id===tSel)){tDrag={k:dh.k,id:dh.id};return}
@@ -3000,7 +3000,7 @@ $('gUp').addEventListener('click',()=>{if(!$('gForm').reportValidity())return;sy
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='44';
+const APPV='45';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
