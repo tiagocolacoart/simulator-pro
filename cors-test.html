@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="utf-8"><title>Teste Hyperliquid</title>
-<style>body{font:14px system-ui;background:#111;color:#eee;padding:20px}pre{white-space:pre-wrap;font-size:12px}b{color:#7cf}</style></head>
-<body><h1>Teste Hyperliquid</h1><pre id="out">…</pre>
+<html lang="pt"><head><meta charset="utf-8"><title>Teste Hyperliquid velas</title>
+<style>body{font:14px system-ui;background:#111;color:#eee;padding:20px}pre{white-space:pre-wrap;font-size:12px}</style></head>
+<body><h1>Teste velas</h1><pre id="out"></pre>
 <script>
-const out=document.getElementById('out');const log=t=>out.textContent+=t+'\n';out.textContent='';
+const out=document.getElementById('out');const log=t=>out.textContent+=t+'\n';
 const post=b=>fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
-(async()=>{try{
-  const dexs=await post({type:'perpDexs'});log('DEXS: '+JSON.stringify((dexs||[]).map(d=>d&&d.name)));
-  const re=/100|NDX|NAS|SP|500|US|GOLD|XAU|OIL|BRENT|WTI|CL|ES|NQ/i;
-  for(const d of (dexs||[])){if(!d||!d.name)continue;try{const r=await post({type:'metaAndAssetCtxs',dex:d.name});const U=r[0].universe,C=r[1];
-    const hits=U.map((u,i)=>[u.name,C[i]&&C[i].markPx,C[i]&&C[i].dayNtlVlm]).filter(x=>re.test(x[0]));log(`\n[${d.name}] ${U.length} mercados; índices/matérias: `+JSON.stringify(hits))}catch(e){log('erro '+d.name+' '+e.message)}}
-  // websocket test on first hit
-  const ws=new WebSocket('wss://api.hyperliquid.xyz/ws');let n=0;
-  ws.onopen=()=>{log('\nWS aberto');ws.send(JSON.stringify({method:'subscribe',subscription:{type:'allMids',dex:'xyz'}}))};
-  ws.onmessage=e=>{if(n++<3)log('WS: '+e.data.slice(0,300))};ws.onerror=()=>log('WS erro');
-  setTimeout(()=>{document.title='FEITO'},6000);
-}catch(e){log('ERRO '+e.message);document.title='FEITO'}})();
+(async()=>{const now=Date.now();
+ for(const [c,iv,span] of [['xyz:XYZ100','1m',6e5],['xyz:XYZ100','15m',864e5],['xyz:SP500','1h',864e5*3],['xyz:GOLD','1d',864e5*400],['xyz:BRENTOIL','1m',6e5],['xyz:XYZ100','1m',864e5*6]]){
+  try{const r=await post({type:'candleSnapshot',req:{coin:c,interval:iv,startTime:now-span,endTime:now}});
+   log(`${c} ${iv}: ${Array.isArray(r)?r.length:'?'} velas · primeira ${r[0]&&new Date(r[0].t).toISOString()} · última ${r.length&&JSON.stringify(r[r.length-1])}`)}catch(e){log(c+' erro '+e.message)}}
+ // fixed past window for basis: 2026-12-30 02:26 UTC
+ const t=1798597560000;try{const r=await post({type:'candleSnapshot',req:{coin:'xyz:XYZ100',interval:'1m',startTime:t-120000,endTime:t+120000}});log('janela 02:26: '+JSON.stringify(r.map(x=>[new Date(x.t).toISOString().slice(11,16),x.c])))}catch(e){log('janela erro')}
+ document.title='FEITO'})();
 </script></body></html>
