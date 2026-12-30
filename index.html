@@ -55,6 +55,24 @@ button:has(>svg.ic),summary:has(>svg.ic){display:inline-flex;align-items:center;
 }
 </style>
 <style>@media(max-width:900px){#term .mNavW{position:relative;z-index:71}.mSheet{bottom:var(--mnH,72px)!important;max-height:calc(75svh - var(--mnH,72px))!important;border-radius:16px 16px 0 0}}</style>
+<style>.lvBtn{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;padding:0 9px!important;font-weight:700;font-size:calc(12px*var(--fz,1))!important;color:#f23645!important}
+.lvDot{width:8px;height:8px;border-radius:50%;background:#f23645;box-shadow:0 0 0 0 rgba(242,54,69,.6);animation:lvP 1.6s infinite;flex:none}
+@keyframes lvP{0%{box-shadow:0 0 0 0 rgba(242,54,69,.55)}70%{box-shadow:0 0 0 7px rgba(242,54,69,0)}100%{box-shadow:0 0 0 0 rgba(242,54,69,0)}}
+body.noMotion .lvDot{animation:none}
+.lvFree{margin-left:auto;background:transparent;border:1px solid rgba(242,54,69,.5);border-radius:999px;min-height:32px;cursor:pointer}
+.lvFree[hidden]{display:none!important}
+#liveP{position:fixed;top:0;right:0;bottom:0;width:min(48vw,760px);z-index:74;background:#131417!important;color-scheme:dark;border-left:1px solid #2e3038;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.5);color:#d1d4dc}
+#liveP[hidden]{display:none}
+#liveP .lvH{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #2e3038}
+#liveP .lvHT{display:flex;flex-direction:column;min-width:0;flex:1}#liveP .lvHT b{font-size:calc(15px*var(--fz,1))}#liveP .lvHT small{color:#9598a1;font-size:calc(12px*var(--fz,1))}
+#liveP #lvX{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#9598a1;font-size:18px}#liveP #lvX:hover{background:#2a2c33;color:#fff}
+#liveP .lvBody{flex:1;min-height:0;position:relative}#liveP iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#liveP .lvMsg{padding:24px 18px;line-height:1.5;font-size:calc(14px*var(--fz,1))}#liveP .lvMsg b{color:#fff}
+#liveP .lvF{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #2e3038;font-size:calc(12px*var(--fz,1));color:#9598a1}
+#liveP .lvF a{color:#2962ff;font-weight:600;text-decoration:none;padding:6px 0}#liveP .lvF a:hover{text-decoration:underline}
+@media(max-width:900px){#liveP{width:100vw;left:0;border-left:0}.lvT{display:none}#tRealLv{padding:0 6px!important}}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5zM11 6v2m0 8v2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-ff" viewBox="0 0 24 24"><path d="M3 5l8 7-8 7zM12 5l8 7-8 7z"/></symbol><symbol id="i-step" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 15c3-6 5-6 8 0s5 6 10-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 12v4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol><symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></symbol><symbol id="i-candle" viewBox="0 0 24 24"><path d="M7 3v4M7 17v4M17 5v3M17 16v3"/><rect x="4" y="7" width="6" height="10" rx="1"/><rect x="14" y="8" width="6" height="8" rx="1"/></symbol><symbol id="i-levels" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18" stroke-dasharray="3 3"/><path d="M4 14l4-4 4 3 7-7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol></defs></svg>
@@ -473,7 +491,7 @@ body.noMotion *,body.noMotion *::before,body.noMotion *::after{animation:none!im
         <button id="tCtBtn" type="button" class="tbb" title="Tipo de gráfico" aria-label="Tipo de gráfico"></button>
         <button id="tInd" type="button" class="tbb" title="Indicadores" aria-label="Indicadores"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5c-2 0-3 1-3.3 3L8.5 19c-.3 1.6-1.2 2.3-2.5 2"/><path d="M7 10h6M14 13l5 6M19 13l-5 6"/></svg>Indicators</button>
         <button id="tLayBtn" type="button" class="tbb" title="Layouts" aria-label="Layouts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
-        <button id="tUndo" type="button" class="tbb" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="tRedo" type="button" class="tbb" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button id="tAlert" type="button" class="tbb" style="order:0" title="Alertas de preço" aria-label="Alertas de preço"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 4.5l3-2M20 4.5l-3-2"/></svg></button>
+        <button id="tUndo" type="button" class="tbb" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="tRedo" type="button" class="tbb" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button id="tRealLv" type="button" class="tbb lvBtn" style="order:0" title="Ver o mercado real ao vivo" aria-label="Ver o mercado real ao vivo"><span class="lvDot" aria-hidden="true"></span><span class="lvT">Ao vivo</span></button><button id="tAlert" type="button" class="tbb" style="order:0" title="Alertas de preço" aria-label="Alertas de preço"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M4 4.5l3-2M20 4.5l-3-2"/></svg></button>
         <span class="tsp"></span>
         
         <button id="tLive" type="button" class="tbb tLive off"><i></i>SIM</button><span class="tSimL" style="color:var(--tm);font-size:calc(12px*var(--fz,1))">Sim</span><button data-tsp="0" type="button">Pausa</button><button data-tsp="1" type="button">1×</button><button data-tsp="4" type="button">4×</button><button data-tsp="16" type="button">16×</button>
@@ -519,6 +537,7 @@ body.noMotion *,body.noMotion *::before,body.noMotion *::after{animation:none!im
       <span class="px" id="aPx">—</span>
       <span id="aChg">—</span>
       <span class="mut" id="aMeta"></span>
+      <button id="aLive" type="button" class="lvBtn lvFree" hidden aria-label="Ver o mercado real ao vivo"><span class="lvDot" aria-hidden="true"></span>Ao vivo</button>
     </div>
     <div id="propBar" hidden></div>
     <div id="futBar" hidden></div>
@@ -1019,6 +1038,11 @@ body.termOn #toast{top:56px}
   <div class="tb"><button class="link" id="gpQ" style="color:var(--mut)">Sair da prática</button><span id="gpW"></span><button class="btn" id="gpNext">Seguinte</button></div></div>
 <div id="toast"></div>
 
+<section id="liveP" hidden role="dialog" aria-modal="false" aria-labelledby="lvTitle">
+  <header class="lvH"><div class="lvHT"><b id="lvTitle">Mercado ao vivo</b><small id="lvSub"></small></div><button type="button" id="lvX" aria-label="Fechar o gráfico ao vivo">✕</button></header>
+  <div class="lvBody" id="lvBody"></div>
+  <footer class="lvF"><span id="lvNote">Só para ver. As tuas ordens continuam no gráfico do simulador.</span><a id="lvTV" target="_blank" rel="noopener">Abrir o futuro real na TradingView ↗</a></footer>
+</section>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1634,7 +1658,7 @@ const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut',prop:'simpr
 function loadMode(m){if(ALL[m])return ALL[m];try{const t=localStorage.getItem(MK[m]);if(t)return JSON.parse(t)}catch(e){}return null}
 function askCap(){const pr=S.mode==='prop';$('propOpts').hidden=!pr;$('capL').hidden=pr;$('capChips').hidden=pr;$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':S.mode==='prop'?'Nova avaliação · Lucid Simulator':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
 function switchMode(m){domMode=null;if(m!=='prop')$('propOpts').hidden=true;if(S.mode===m)return;ALL[S.mode]=snap();lastSave=0;save();const d=loadMode(m);S=Object.assign(DEF(),d||{});S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures'||m==='prop')S.view='fut';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];ALL[m]=null;buildHist();wlKey='';tvKey='';if(S.live)liveStart()}
-function openMenu(){menuOn=true;try{tkClose();qBarUI(null)}catch(e){}$('menu').classList.remove('hub');$('mHub').hidden=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0}
+function openMenu(){try{lvClose()}catch(_){}menuOn=true;try{tkClose();qBarUI(null)}catch(e){}$('menu').classList.remove('hub');$('mHub').hidden=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0}
 function closeMenu(){menuOn=false;$('menu').classList.remove('on');loop()}
 function menuInfo(){const car=S.mode==='career'?snap():loadMode('career'),fr=S.mode==='free'?snap():loadMode('free');
   const eqOf=d=>{if(!d||!d.cap)return null;if(d===S||d.mode===S.mode)return equity();return d.lastEq??d.cash};
@@ -2697,6 +2721,34 @@ function tOtUI(a){if(!a||!$('tOtR'))return;const ot=S.mOt||'market';document.que
   setH($('tBuyB'),`Buy ${N}<small style="display:block;font-weight:500;opacity:.85">${fp(a,p)}</small>`);setH($('tSellB'),`Sell ${N}<small style="display:block;font-weight:500;opacity:.85">${fp(a,p)}</small>`);
   $('tBuyB').style.opacity=bOk?'':'.45';$('tSellB').style.opacity=sOk?'':'.45';
   setH($('tOtH'),ot==='limit'?`<b>Limit</b>: Buy abaixo de ${fp(a,bk)} · Sell acima de ${fp(a,sk)}. Fica à espera até o preço lá chegar.`:`<b>Stop</b>: Buy acima de ${fp(a,bk)} · Sell abaixo de ${fp(a,sk)}. Entra quando o preço rompe esse nível.`)}
+
+/* ===== Mercado ao vivo (widget oficial da TradingView, só para ver) ===== */
+const LIVEMAP={MNQ:['PEPPERSTONE:NAS100','Nasdaq-100 (US 100)','CME_MINI:MNQ1!'],NQ:['PEPPERSTONE:NAS100','Nasdaq-100 (US 100)','CME_MINI:NQ1!'],
+ MES:['OANDA:SPX500USD','S&P 500','CME_MINI:MES1!'],ES:['OANDA:SPX500USD','S&P 500','CME_MINI:ES1!'],
+ MGC:['OANDA:XAUUSD','Ouro spot (XAU/USD)','COMEX_MINI:MGC1!'],GC:['OANDA:XAUUSD','Ouro spot (XAU/USD)','COMEX:GC1!'],
+ BZ:['OANDA:BCOUSD','Brent (CFD)','ICEEUR:BRN1!'],MBT:['BINANCE:BTCUSDT','Bitcoin (BTC/USDT)','CME:MBT1!'],MET:['BINANCE:ETHUSDT','Ether (ETH/USDT)','CME:MET1!'],
+ BTC:['BINANCE:BTCUSDT','Bitcoin (BTC/USDT)'],ETH:['BINANCE:ETHUSDT','Ether (ETH/USDT)'],SOL:['BINANCE:SOLUSDT','Solana (SOL/USDT)'],XRP:['BINANCE:XRPUSDT','XRP (XRP/USDT)'],
+ AAPL:['NASDAQ:AAPL','Apple'],MSFT:['NASDAQ:MSFT','Microsoft'],NVDA:['NASDAQ:NVDA','Nvidia'],TSLA:['NASDAQ:TSLA','Tesla'],GOOGL:['NASDAQ:GOOGL','Alphabet'],QQQ:['NASDAQ:QQQ','QQQ'],SPY:['AMEX:SPY','SPY']};
+const LV_EMBED=location.protocol==='file:'||/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+let lvId=null;
+function lvAsset(){return termOn()?AM[S.sel.fut]:AM[S.sel[S.view]]}
+function lvOpen(id){const m=LIVEMAP[id];if(!m)return;lvId=id;const P=$('liveP'),st=/^(AAPL|MSFT|NVDA|TSLA|GOOGL|QQQ|SPY)$/.test(id),cr=/^(BTC|ETH|SOL|XRP|MBT|MET)$/.test(id);
+  $('lvTitle').textContent='Ao vivo · '+m[1];
+  setH($('lvSub'),m[2]?`Segue o mesmo mercado que o <b>${esc(id)}</b>, mas não é o futuro CME: o nível de preço difere um pouco.`:(st?'Ações americanas: a TradingView mostra-as com atraso nos widgets.':'Preço da corretora em tempo real.'));
+  const tvs=m[2]||m[0];const a=$('lvTV');a.href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(tvs);a.textContent=m[2]?`Abrir ${m[2].split(':')[1]} real na TradingView ↗`:'Abrir na TradingView ↗';
+  const B=$('lvBody');
+  if(LV_EMBED){const th=(document.documentElement.dataset.theme==='light')?'light':'dark';
+    const src='https://s.tradingview.com/widgetembed/?'+new URLSearchParams({symbol:m[0],interval:'1',theme:th,style:'1',locale:'pt',timezone:'Europe/Lisbon',withdateranges:'1',hide_side_toolbar:'0',allow_symbol_change:'0',saveimage:'0',studies:'[]'}).toString();
+    if(!B.firstChild||B.firstChild.dataset.src!==src){B.innerHTML='';const f=document.createElement('iframe');f.dataset.src=src;f.src=src;f.title='Gráfico ao vivo de '+m[1];f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.setAttribute('allow','fullscreen');B.appendChild(f)}}
+  else setH(B,`<div class="lvMsg"><p><b>O gráfico ao vivo abre na tua app</b> (a versão do GitHub ou a instalada no Android/computador).</p><p>Aqui dentro do claude.ai a página não pode carregar sites de fora, por isso o gráfico não aparece.</p><p>Entretanto podes abrir o mercado real na TradingView com o botão em baixo.</p></div>`);
+  P.style.bottom=(termOn()&&innerWidth<=900)?'var(--mnH,0px)':'0';P.hidden=false;document.body.classList.add('lvOn');setTimeout(()=>{try{$('lvX').focus()}catch(_){}},50)}
+function lvClose(){$('liveP').hidden=true;document.body.classList.remove('lvOn');lvId=null}
+function lvSync(){const a=lvAsset();const ok=!!(a&&LIVEMAP[a.id]);$('aLive').hidden=!(ok&&!termOn());$('tRealLv').style.display=ok?'':'none';if(lvId&&a&&a.id!==lvId){if(ok)lvOpen(a.id);else lvClose()}}
+$('tRealLv').addEventListener('click',()=>{const a=lvAsset();if($('liveP').hidden||lvId!==a.id)lvOpen(a.id);else lvClose()});
+$('aLive').addEventListener('click',()=>{const a=lvAsset();if($('liveP').hidden||lvId!==a.id)lvOpen(a.id);else lvClose()});
+$('lvX').addEventListener('click',lvClose);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('liveP').hidden){lvClose()}});
+setInterval(lvSync,500);
 $('tOtR').addEventListener('click',e=>{const a=AM[S.sel.fut];const o=e.target.closest('[data-tot]');if(o){S.mOt=o.dataset.tot;tOtUI(a);try{mUI()}catch(_){}save();return}
   const b=e.target.closest('[data-tpx]');if(!b)return;if(b.dataset.tpx==='now')S.mPx=roundT(a,px(a));else S.mPx=roundT(a,(S.mPx??px(a))+(b.dataset.tpx==='+'?1:-1)*a.tick);S.mPxA=a.id;$('tOtPx').blur();tOtUI(a)});
 $('tOtPx').addEventListener('change',e=>{const a=AM[S.sel.fut],v=parseFloat(String(e.target.value).replace(/\s/g,'').replace(',','.'));if(v>0){S.mPx=roundT(a,v);S.mPxA=a.id}tOtUI(a)});
