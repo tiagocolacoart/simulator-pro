@@ -157,8 +157,9 @@ body.noMotion .lvDot{animation:none}
 #menu .mxFoot{margin-top:18px;padding-top:16px;border-top:1px solid #1F2C40;color:#8FA1B8;font-size:calc(13px*var(--fz,1))}
 #menu .mxFoot p{margin:0 0 4px}#menu .mxFoot b{color:#E7EDF5}
 #menu .mxFoot .disc{margin:0;color:#5E708A}
-@media(max-width:980px){#menu .mxGrid{grid-template-columns:1fr}#menu .mxNews{position:static;max-height:none}#menu #mgMain{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){#menu #mgMain{grid-template-columns:1fr}#menu .mc.hero{grid-template-columns:auto minmax(0,1fr)}#menu .mc.hero em{grid-column:1/-1;grid-row:auto;text-align:center;margin-top:8px}#menu .mc.hero span:not(.mci){grid-column:1/-1}#menu .mc:not(.hero){flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}#menu .mc:not(.hero) span:not(.mci){flex:1 1 100%;order:3}#menu .mc:not(.hero) em{order:4;padding-top:2px}#menu .mxRib .lab .tm{display:none}}
+@media(max-width:980px){#menu .mc.hero{grid-template-columns:auto minmax(0,1fr)}#menu .mc.hero span:not(.mci){grid-column:2}#menu .mc.hero em{grid-column:1/-1;grid-row:auto;justify-self:start;margin-top:10px;white-space:normal}#menu .mxGrid{grid-template-columns:1fr}#menu .mxNews{position:static;max-height:none}#menu #mgMain{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#menu #mgMain{grid-template-columns:1fr}#menu .mc.hero{grid-template-columns:auto minmax(0,1fr)}#menu .mc.hero em{grid-column:1/-1;grid-row:auto;text-align:center;margin-top:8px;justify-self:stretch}#menu .mc.hero span:not(.mci){grid-column:1/-1}#menu .mc:not(.hero){flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}#menu .mc:not(.hero) span:not(.mci){flex:1 1 100%;order:3}#menu .mc:not(.hero) em{order:4;padding-top:2px}}
+@media(max-width:720px){#menu .mxRib .lab .tm{display:none}}
 @media(prefers-reduced-motion:reduce){#menu .mc{transition:none}}
 </style>
 <style>
@@ -2984,7 +2985,7 @@ $('gUp').addEventListener('click',()=>{if(!syURL($('gSyU').value)){$('gSrv').ope
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='41';
+const APPV='42';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
