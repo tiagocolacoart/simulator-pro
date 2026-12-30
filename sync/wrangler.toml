@@ -1,0 +1,16 @@
+name = "simulator-sync"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+# páginas que podem usar a sincronização
+ORIGINS = "https://tiagocolacoart.github.io"
+
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "Sync"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sync"]
