@@ -1,0 +1,21 @@
+# Cloudflare: publica a app (ficheiros estáticos) e o servidor de contas no mesmo endereço,
+# https://simulator-pro.tiagocolacoart.workers.dev . Cada envio para main é publicado sozinho.
+name = "simulator-pro"
+main = "sync/worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[vars]
+ORIGINS = "https://simulator-pro.tiagocolacoart.workers.dev,https://tiagocolacoart.github.io"
+
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "Sync"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sync"]

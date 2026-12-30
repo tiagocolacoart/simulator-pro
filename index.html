@@ -329,7 +329,6 @@ nav button small{font-size:calc(11px*var(--fz,1));background:var(--pn2);border-r
       <label>Nome de utilizador<input id="gSyN" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label>Palavra-passe<input id="gSyP" type="password" autocomplete="current-password" minlength="8" required></label>
       <div class="gBtns"><button type="submit" class="btn" id="gIn">Entrar</button><button type="button" class="btn2" id="gUp">Criar conta</button></div>
-      <details class="gSrv" id="gSrv"><summary>Servidor de contas</summary><label>Endereço (termina em workers.dev)<input id="gSyU" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://simulator-sync.….workers.dev"></label><p>É o teu servidor na Cloudflare. Só precisas de o pôr uma vez em cada aparelho.</p></details>
       <p class="gSt" id="gSySt" role="status"></p>
     </form>
     <button type="button" class="gGuest" id="gGuest">Continuar como convidado</button>
@@ -2932,8 +2931,9 @@ setInterval(()=>{if(RP.on)rpUI()},1000);
 
 
 /* ===== Conta e sincronização entre aparelhos ===== */
+const SY_DEF=window.__syURL||'https://simulator-pro.tiagocolacoart.workers.dev';
 const SYK=['simpro-v1','simpro-free','simpro-fut','simpro-prop','simpro-fq','simpro-rt','simpro-ui-sync'],SYA='simpro-acct';
-function syGet(){try{return JSON.parse(localStorage.getItem(SYA)||'null')}catch(e){return null}}
+function syGet(){try{const a=JSON.parse(localStorage.getItem(SYA)||'null');if(a&&!a.url)a.url=SY_DEF;return a}catch(e){return null}}
 function sySet(a){try{if(a)localStorage.setItem(SYA,JSON.stringify(a));else localStorage.removeItem(SYA)}catch(e){}}
 function syURL(u){u=(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).origin}catch(e){return ''}}
 function syDevId(){let d=localStorage.getItem('simpro-devid');if(!d){d=[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('simpro-devid',d)}return d}
@@ -2958,8 +2958,8 @@ async function syPull(){const a=syGet();if(!a||!a.token||syBusy)return;syBusy=tr
 function syWhen(t){return t?new Date(t).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'}
 function syConflict(j){modal('Progresso diferente noutro aparelho',`<p>A tua conta tem progresso guardado ${j.dev?'no <b>'+esc(syName(j.dev))+'</b> ':''}a ${esc(syWhen(j.at))}, e este aparelho também tem mudanças que ainda não foram enviadas.</p><p>Qual queres manter? O outro é substituído.</p>`,
   [['Usar o da conta','btn',async()=>{const a=syGet();const r=await syCall(a.url,'pull',{token:a.token});if(r.s===200&&r.j.data){a.rev=r.j.rev;a.at=r.j.at;a.dirty=0;sySet(a);syApply(r.j.data)}else toast('Não consegui carregar o progresso da conta.','w')}],['Manter o deste aparelho','btn2',()=>syPush(true)]])}
-async function syAuth(mode,px){px=px||'uSy';const url=syURL($(px+'U').value),user=$(px+'N').value.trim(),pass=$(px+'P').value,st=$(px+'St');
-  if(!url){st.textContent='Cola primeiro o endereço do servidor de contas.';return}if(!/^[a-zA-Z0-9._-]{3,32}$/.test(user)){st.textContent='O nome tem de ter 3 a 32 letras, números ou . _ -';return}if(pass.length<8){st.textContent='A palavra-passe tem de ter pelo menos 8 caracteres.';return}
+async function syAuth(mode,px){px=px||'uSy';const url=SY_DEF,user=$(px+'N').value.trim(),pass=$(px+'P').value,st=$(px+'St');
+  if(!/^[a-zA-Z0-9._-]{3,32}$/.test(user)){st.textContent='O nome tem de ter 3 a 32 letras, números ou . _ -';return}if(pass.length<8){st.textContent='A palavra-passe tem de ter pelo menos 8 caracteres.';return}
   st.textContent=mode==='signup'?'A criar a conta…':'A entrar…';const key=await syKey(user,pass);$(px+'P').value='';
   const r=await syCall(url,mode,{user,key});if(r.s!==200){st.textContent=r.j.error||'Erro '+r.s;return}
   const a={url,user:r.j.user,token:r.j.token,rev:0,at:0,dirty:0};sySet(a);
@@ -2967,7 +2967,7 @@ async function syAuth(mode,px){px=px||'uSy';const url=syURL($(px+'U').value),use
   await syPush(true);try{gateClose()}catch(e){}toast(mode==='signup'?'Conta criada. O progresso deste aparelho ficou guardado nela.':'Entraste. O progresso deste aparelho ficou guardado na conta.','g')}
 function syBox(){const a=syGet();
   if(a&&a.token)return `<b>Conta (vários aparelhos)</b><small>Ligado como <b>${esc(a.user)}</b>. O progresso dos 4 simuladores sincroniza sozinho entre os aparelhos onde entrares.</small><p class="uPrev" id="uSySt" role="status">${a.err?esc(a.err):a.dirty?'Há mudanças por enviar…':'Sincronizado a '+esc(syWhen(a.at))+'.'}</p><div class="uSyB"><button type="button" class="btn2" id="uSyNow">Sincronizar agora</button><button type="button" class="btn2" id="uSyOut">Sair</button></div>`;
-  return `<b>Conta (vários aparelhos)</b><small>Cria uma conta para usares a mesma avaliação no telemóvel e no computador. Precisa do teu servidor de contas na Cloudflare (instruções no ficheiro sync/LEIA-ME.md do GitHub).</small><div class="uSyF"><input id="uSyU" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Endereço do servidor (…workers.dev)" value="${esc((a&&a.url)||'')}"><input id="uSyN" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nome de utilizador" value="${esc((a&&a.user)||'')}"><input id="uSyP" type="password" autocomplete="current-password" placeholder="Palavra-passe (mínimo 8)"><div class="uSyB"><button type="button" class="btn" id="uSyIn">Entrar</button><button type="button" class="btn2" id="uSyUp">Criar conta</button></div></div><p class="uPrev" id="uSySt" role="status">${a&&a.err?esc(a.err):'A palavra-passe é transformada neste aparelho antes de sair, e nunca fica guardada.'}</p>`}
+  return `<b>Conta (vários aparelhos)</b><small>Entra ou cria uma conta para usares a mesma avaliação no telemóvel e no computador.</small><div class="uSyF"><input id="uSyN" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nome de utilizador" value="${esc((a&&a.user)||'')}"><input id="uSyP" type="password" autocomplete="current-password" placeholder="Palavra-passe (mínimo 8)"><div class="uSyB"><button type="button" class="btn" id="uSyIn">Entrar</button><button type="button" class="btn2" id="uSyUp">Criar conta</button></div></div><p class="uPrev" id="uSySt" role="status">${a&&a.err?esc(a.err):'A palavra-passe é transformada neste aparelho antes de sair, e nunca fica guardada.'}</p>`}
 function syWire(){const q=id=>document.getElementById(id);if(q('uSyIn'))q('uSyIn').onclick=()=>syAuth('login');if(q('uSyUp'))q('uSyUp').onclick=()=>syAuth('signup');if(q('uSyP'))q('uSyP').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();syAuth('login')}};
   if(q('uSyNow'))q('uSyNow').onclick=async()=>{const a=syGet();q('uSySt').textContent='A sincronizar…';if(a&&a.dirty)await syPush();else await syPull()};
   if(q('uSyOut'))q('uSyOut').onclick=async()=>{const a=syGet();if(a&&a.dirty)await syPush();if(a)await syCall(a.url,'logout',{token:a.token});sySet(a?{url:a.url,user:a.user}:null);syRefresh();toast('Saíste da conta. O progresso fica neste aparelho.','i')}}
@@ -2978,14 +2978,14 @@ document.addEventListener('visibilitychange',()=>{const a=syGet();if(!a||!a.toke
 
 
 /* ===== Pré-menu: entrar, criar conta ou continuar como convidado ===== */
-function gateOpen(){const a=syGet();$('gSyU').value=(a&&a.url)||'';$('gSyN').value=(a&&a.user)||'';if(!$('gSyU').value)$('gSrv').open=true;$('gate').hidden=false;setTimeout(()=>{try{($('gSyN').value?$('gSyP'):$('gSyN')).focus()}catch(e){}},60)}
+function gateOpen(){const a=syGet();$('gSyN').value=(a&&a.user)||'';$('gate').hidden=false;setTimeout(()=>{try{($('gSyN').value?$('gSyP'):$('gSyN')).focus()}catch(e){}},60)}
 function gateClose(){$('gate').hidden=true;try{if(menuOn)mxNow()}catch(e){}}
-$('gForm').addEventListener('submit',e=>{e.preventDefault();if(!syURL($('gSyU').value)){$('gSrv').open=true;$('gSySt').textContent='Cola primeiro o endereço do servidor de contas.';$('gSyU').focus();return}syAuth('login','gSy')});
-$('gUp').addEventListener('click',()=>{if(!syURL($('gSyU').value)){$('gSrv').open=true;$('gSySt').textContent='Cola primeiro o endereço do servidor de contas.';$('gSyU').focus();return}syAuth('signup','gSy')});
+$('gForm').addEventListener('submit',e=>{e.preventDefault();syAuth('login','gSy')});
+$('gUp').addEventListener('click',()=>{if(!$('gForm').reportValidity())return;syAuth('signup','gSy')});
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='42';
+const APPV='43';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}

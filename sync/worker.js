@@ -13,6 +13,7 @@ const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for
 
 function cors(req, env) {
   const o = req.headers.get('origin') || '', ok = (env.ORIGINS || 'https://tiagocolacoart.github.io').split(',').map(s => s.trim());
+  if (o === new URL(req.url).origin) return {};
   return ok.includes(o) ? { 'access-control-allow-origin': o, vary: 'origin' } : null;
 }
 const out = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
@@ -20,7 +21,7 @@ const out = (o, status, h) => new Response(JSON.stringify(o), { status, headers:
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), h = cors(req, env);
-    if (!u.pathname.startsWith('/api/')) return new Response('Simulador Pro · sincronização', { status: 200 });
+    if (!u.pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(req) : new Response('Simulador Pro · sincronização', { status: 200 });
     if (!h) return out({ error: 'origem não autorizada' }, 403);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...h, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
     if (req.method !== 'POST') return out({ error: 'pedido inválido' }, 405, h);
