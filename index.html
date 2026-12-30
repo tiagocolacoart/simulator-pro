@@ -1141,6 +1141,7 @@ function buildHist(){
     const n=e.c.length;e.c.forEach((c,i)=>{c.o*=f;c.h*=f;c.l*=f;c.c*=f;c.t=now-(n-i)*tf});
     e.L=end;e.cur={o:end,h:end,l:end,c:end,v:0,t:now};e.n=0;e.sm=sessMul(k,now)}
   try{realLoad(S.tf)}catch(e){}
+  if(typeof HL!=='undefined'&&HL.on){const g=++HL.gen;HL.st='conn';hlLoad(g).then(ok=>{if(ok){HL.st='on';hlWS(g);if(typeof IC_CACHE!=='undefined')IC_CACHE.clear();tDC=null;req()}}).catch(()=>{});for(const k in HLC)if(E[k]){E[k].real=true;E[k].hist={hl:1,b:HL.basis[k]||0}}}
   if(typeof RP!=='undefined'&&RP.on){for(const k of RPK())rpBuildHist(k,RP.T[RP.i]);rpData().then(()=>{if(RP.on){for(const k of RPK())rpBuildHist(k,RP.T[RP.i]);if(typeof IC_CACHE!=='undefined')IC_CACHE.clear();req()}})}
 }
 const roundT=(a,p)=>a.tick?Math.round(p/a.tick)*a.tick:p;
@@ -2292,7 +2293,9 @@ async function tDepth(){const a=AM[S.sel.fut];if(!termOn()||liveSt!=='on'||!a||!
 setInterval(tDepth,1500);
 function tLiveEnsure(){if(!termOn())return;if(!S.live&&!tLiveTried){tLiveTried=true;S.live=true;liveStart()}else if(S.live&&liveSt==='off'){liveStart()}}
 function tLiveUI(a){const el=$('tLive');if(!el)return;const real=E[a.e]&&E[a.e].real,rpE=real&&E[a.e].hist&&E[a.e].hist.rp;let h,c,tt;
+  const hlE=real&&E[a.e].hist&&E[a.e].hist.hl;
   if(rpE){h='<i></i>REAL';c='on';tt='Velas reais de 1 minuto da CME (via Yahoo), reproduzidas ao ritmo real.'}
+  else if(hlE){h=HL.st==='on'?'<i></i>LIVE':'<i></i>A ligar…';c=HL.st==='on'?'on':'conn';tt=`Ao vivo: Hyperliquid ${HLC[a.e].split(':')[1]}${E[a.e].hist.b?`, ajustado ao nível do futuro (${E[a.e].hist.b>=0?'+':''}${fp(a,E[a.e].hist.b)})`:''}.`}
   else if(liveSt==='conn'){h='<i></i>A ligar…';c='conn';tt='A ligar aos dados reais da Binance'}
   else if(real){h='<i></i>LIVE';c='on';tt=`Preço real ${a.live} (Binance), em tempo real. O ${a.id} da CME negocia com um pequeno prémio sobre este preço.`}
   else if(liveSt==='on'){h='<i></i>SIM';c='sim';tt=`${a.id} é simulado: os dados em tempo real da CME são pagos. Para live escolhe MBT ou MET.`}
@@ -2609,7 +2612,7 @@ $('tDd').addEventListener('keyup',e=>{if(e.target.id==='tSymQ'){$('tSymL').inner
 $('tCmpBtn').addEventListener('click',e=>{const C=S.cmp||[];openDd('cmp',e.currentTarget,'<h5>COMPARAR SÍMBOLO</h5>'+A.filter(a=>a.mk==='fut'&&a.id!==S.sel.fut).map(a=>`<button type="button" data-cmp="${a.id}" class="${C.includes(a.id)?'on':''}"><b>${a.id}</b><span>${esc(a.n)}</span>${C.includes(a.id)?'<kbd>✓</kbd>':''}</button>`).join('')+(C.length?'<button type="button" data-cmp="">Remover todas as comparações</button>':''))});
 $('tTfBtn').addEventListener('click',e=>openDd('tf',e.currentTarget,'<h5>MINUTES</h5>'+['1m','15m'].map(t=>`<button type="button" data-tf="${t}" class="${S.tf===t?'on':''}">${t==='1m'?'1 minute':'15 minutes'}</button>`).join('')+'<h5>HOURS</h5><button type="button" data-tf="1h" class="'+(S.tf==='1h'?'on':'')+'">1 hour</button><h5>DAYS</h5><button type="button" data-tf="1D" class="'+(S.tf==='1D'?'on':'')+'">1 day</button><h5>WEEKS</h5><button type="button" data-tf="1W" class="'+(S.tf==='1W'?'on':'')+'">1 week</button>'));
 $('tCtBtn').addEventListener('click',e=>openDd('ct',e.currentTarget,'<h5>CHART TYPE</h5>'+Object.entries(CTI).map(([k,v])=>`<button type="button" data-ct="${k}" class="${(S.ct||'candle')===k?'on':''}">${SV(v[1])}<span>${v[0]}</span></button>`).join('')));
-$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(E[a.e]&&E[a.e].hist&&E[a.e].hist.rp&&RP.on){$('tRpBtn').click();return}if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}if(tLiveFail&&location.protocol!=='file:'&&!/github\.io/.test(location.host)){modal('Ver o gráfico real','<p>Dentro do claude.ai a página não pode ligar-se a dados externos, por isso aqui o gráfico é sempre simulado.</p><p>Na versão do GitHub (e na app instalada no telemóvel) o MBT e o MET ficam ao vivo, com o livro de ordens real.</p><p><a class="btn" href="https://tiagocolacoart.github.io/simulator-pro/" target="_blank" rel="noopener">Abrir a versão live</a></p><p style="color:var(--mut);font-size:calc(13px*var(--fz,1))">O progresso daqui não passa para lá: cada versão guarda o seu no próprio navegador.</p>',[['Tentar ligar aqui','btn2',()=>{tLiveFail=false;S.live=true;liveStart();req()}],['Fechar','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
+$('tLive').addEventListener('click',()=>{const a=AM[S.sel.fut];if(E[a.e]&&E[a.e].hist&&(E[a.e].hist.rp||E[a.e].hist.hl)){rtMenu();return}if(liveSt==='on'&&!E[a.e].real){S.sel.fut='MBT';tDC=null;S.tpan=0;tBarUI();save();req();return}if(liveSt==='on'){modal('Dados ao vivo','<p><b>MBT e MET</b> usam o preço e o livro de ordens reais do BTCUSDT e do ETHUSDT da Binance, em tempo real. As regras da avaliação aplicam-se iguais.</p><p><b>MES, MNQ, ES, NQ, ouro e Brent</b> são simulados: os dados em tempo real da CME são licenciados e pagos (na Lucid vêm com a conta).</p>',[['OK','btn',()=>{}]]);return}if(tLiveFail&&location.protocol!=='file:'&&!/github\.io/.test(location.host)){modal('Ver o gráfico real','<p>Dentro do claude.ai a página não pode ligar-se a dados externos, por isso aqui o gráfico é sempre simulado.</p><p>Na versão do GitHub (e na app instalada no telemóvel) o MBT e o MET ficam ao vivo, com o livro de ordens real.</p><p><a class="btn" href="https://tiagocolacoart.github.io/simulator-pro/" target="_blank" rel="noopener">Abrir a versão live</a></p><p style="color:var(--mut);font-size:calc(13px*var(--fz,1))">O progresso daqui não passa para lá: cada versão guarda o seu no próprio navegador.</p>',[['Tentar ligar aqui','btn2',()=>{tLiveFail=false;S.live=true;liveStart();req()}],['Fechar','btn',()=>{}]]);return}tLiveFail=false;S.live=true;liveStart();req()});
 $('tLayBtn').addEventListener('click',e=>openDd('lay',e.currentTarget,'<h5>LAYOUT</h5>'+[['std','Gráfico + painel à direita'],['left','Gráfico + painel à esquerda'],['wide','Só o gráfico (painel escondido)']].map(([k,n])=>`<button type="button" data-lay="${k}" class="${(S.tlay||'std')===k?'on':''}"><span>${n}</span></button>`).join('')));
 
 function tDel(d){const a=AM[S.sel.fut],D=drw(a),i=D.indexOf(d);if(i<0)return;tSnap(a);D.splice(i,1);if(tSel===d.id)tSel=null;tFT();save();req()}
@@ -2765,7 +2768,7 @@ function rpBuildHist(k,T0){const e=E[k],ref=AM[RSYM[k][1]],p0=ref.p0,tfs=TF[S.tf
 function rpStart(i,force){const m=REAL['NDX|1m']||REAL[RPK()[0]+'|1m'];if(!m)return;
   if(!force&&S.pos.some(p=>RSYM[AM[p.a].e])||S.ord.some(o=>RSYM[AM[o.a].e])){modal('Fecha as posições primeiro','<p>Tens posições ou ordens nestes mercados. Fecha-as antes de mudar para o mercado real, para o preço não saltar debaixo delas.</p>',[['OK','btn',()=>{}]]);return}
   RP.T=m.d.map(r=>r[0]);RP.map={};for(const k of RPK()){const mm={};for(const r of (REAL[k+'|1m']||{d:[]}).d)mm[r[0]]=r;RP.map[k]=mm}
-  RP.i=i;RP.sub=0;RP.end=false;RP.on=true;S.rp=1;S.rpOff=0;
+  if(HL.on)hlStop();RP.i=i;RP.sub=0;RP.end=false;RP.on=true;S.rp=1;S.rpOff=0;
   for(const k of RPK())rpBuildHist(k,RP.T[i]);
   if(typeof IC_CACHE!=='undefined')IC_CACHE.clear();tDC=null;S.pan=0;S.tpan=0;if(!S.sp){S.sp=1;loop()}
   rpUI();if(!force)toast('Mercado real: estás a negociar sobre as velas reais, ao ritmo real.','g');req()}
@@ -2779,28 +2782,73 @@ function rpTick(){if(RP.end)return false;const N=RPN(),t=RP.T[RP.i];if(t==null){
     const p=Math.round(rpPath(r,f)/tk)*tk,L=p/p0,b=Math.floor(t/tfs)*tfs*1000;
     if(!e.cur||e.cur.t!==b){if(e.cur){e.c.push(e.cur);if(e.c.length>1500)e.c.shift();nc=true}e.cur={t:b,o:L,h:L,l:L,c:L,v:0}}
     const c=e.cur;c.h=Math.max(c.h,L);c.l=Math.min(c.l,L);c.c=L;c.v+=(r[5]||0)/N;e.L=L;S.L[k]=L;e.ver=++EV}
-  if(++RP.sub>=N){RP.sub=0;RP.i++;if(RP.i>=RP.T.length){RP.end=true;S.sp=0;loop();rpUI();modal('Chegaste ao fim dos dados reais',`<p>As velas reais terminam em <b>${esc(fmtRp.format(t*1000))}</b>. O GitHub junta dados novos várias vezes por dia.</p><p>Podes recomeçar noutro ponto ou voltar ao mercado simulado.</p>`,[['Mudar início','btn',()=>rpOpen()],['Voltar à simulação','btn2',()=>rpStop()]])}}
+  if(++RP.sub>=N){RP.sub=0;RP.i++;if(RP.i>=RP.T.length){RP.end=true;S.sp=0;loop();rpUI();modal('Chegaste ao fim dos dados reais',`<p>As velas reais terminam em <b>${esc(fmtRp.format(t*1000))}</b>. O GitHub junta dados novos várias vezes por dia.</p><p>Podes recomeçar noutro ponto ou voltar ao mercado simulado.</p>`,[['Ir para o ao vivo','btn',()=>hlStart()],['Mudar início','btn2',()=>rpOpen()]])}}
   if(RP.sub===0){S.rpT=RP.T[Math.min(RP.i,RP.T.length-1)];if(RP.i%5===0)rpUI()}
   return nc}
 function rpUI(){const on=RP.on;$('tRpBtn').classList.toggle('on',on);$('tRpBtn').setAttribute('aria-pressed',on);$('rpBar').hidden=!(on&&termOn());
   if(on){const t=RP.T[Math.min(RP.i,RP.T.length-1)]*1000,left=Math.max(0,RP.T.length-RP.i);setH($('rpTxt'),`<b>${esc(fmtRp.format(t))}</b><span class="rpHide"> · faltam ${left>=60?Math.floor(left/60)+' h '+(left%60)+' min':left+' min'} de dados</span>${RP.end?' · <b>fim</b>':''}`)}}
-$('tRpBtn').addEventListener('click',()=>{if(RP.on){modal('Mercado real','<p>Estás a negociar sobre as velas reais.</p>',[['Mudar início','btn',()=>rpOpen()],['Voltar à simulação','btn2',()=>rpStop()],['Fechar','btn2',()=>{}]])}else rpOpen()});
+$('tRpBtn').addEventListener('click',()=>rtMenu());
 $('rpPick').addEventListener('click',()=>{if(S.pos.some(p=>RSYM[AM[p.a].e])){toast('Fecha primeiro as posições nos futuros para mudares o início.','w');return}rpOpen()});
 
 setInterval(()=>{if(RP.on)rpUI()},1000);
 
+
+/* ===== Ao vivo: Hyperliquid (contratos que seguem os índices), ajustado ao nível do futuro CME ===== */
+var HL={on:false,st:'off',gen:0,ws:null,basis:{},bInfo:{},last:0,fail:0};
+const HLC={NDX:'xyz:XYZ100',SPX:'xyz:SP500',GOLD:'xyz:GOLD',BRENT:'xyz:BRENTOIL'},HLI={'1m':'1m','15m':'15m','1h':'1h','1D':'1d','1W':'1w'};
+const hlPost=b=>{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);return fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ctl.signal}).then(r=>{clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);return r.json()})};
+async function hlBasis(k){const j=REAL[k+'|1m']||await realFetch(RSYM[k][0],'1m').then(x=>{if(x)REAL[k+'|1m']=x;return x}).catch(()=>null);if(!j||!j.d||!j.d.length)return null;
+  for(let back=1;back<=40&&back<j.d.length;back+=13){const r=j.d[j.d.length-back],t=r[0]*1000;
+    try{const c=await hlPost({type:'candleSnapshot',req:{coin:HLC[k],interval:'1m',startTime:t-180000,endTime:t+180000}});if(!Array.isArray(c)||!c.length)continue;
+      let best=null;for(const x of c){const d=Math.abs(x.t-t);if(!best||d<best.d)best={d,x}}if(best&&best.d<=120000)return {b:r[4]-(+best.x.c),t,fut:r[4]}}catch(e){}}
+  return null}
+function hlCME(){const t=Date.now(),wd=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short'}).format(t),h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hourCycle:'h23'}).format(t);
+  if(wd==='Sat')return false;if(wd==='Sun')return h>=17;if(wd==='Fri')return h<16;return h!==16}
+async function hlLoad(gen){const tf=S.tf,tfm=TF[tf]*1000,keep=Math.min(5000,HISTN[tf]||HIST),now=Date.now();
+  const ks=Object.keys(HLC).filter(k=>ENG[k]);
+  const [cs,bs]=await Promise.all([Promise.all(ks.map(k=>hlPost({type:'candleSnapshot',req:{coin:HLC[k],interval:HLI[tf],startTime:now-keep*tfm,endTime:now}}))),Promise.all(ks.map(k=>HL.bInfo[k]?Promise.resolve(HL.bInfo[k]):hlBasis(k)))]);
+  if(gen!==HL.gen)return false;
+  ks.forEach((k,i)=>{const rows=cs[i];if(!Array.isArray(rows)||rows.length<20)throw new Error('poucas velas '+k);const bi=bs[i];HL.bInfo[k]=bi;const b=bi?bi.b:0;HL.basis[k]=b;
+    const ref=AM[RSYM[k][1]],p0=ref.p0,e=E[k];const cv=rows.map(x=>({t:x.t,o:(+x.o+b)/p0,h:(+x.h+b)/p0,l:(+x.l+b)/p0,c:(+x.c+b)/p0,v:+x.v||0}));
+    e.c=cv.slice(0,-1);e.cur=cv[cv.length-1];e.L=e.cur.c;e.n=0;e.real=true;e.hist={hl:1,b,bt:bi&&bi.t};e.ver=++EV;S.L[k]=e.L});
+  return true}
+function hlWS(gen){try{HL.ws&&HL.ws.close()}catch(e){}const ws=new WebSocket('wss://api.hyperliquid.xyz/ws');HL.ws=ws;let ping=null;
+  ws.onopen=()=>{if(gen!==HL.gen){ws.close();return}ws.send(JSON.stringify({method:'subscribe',subscription:{type:'allMids',dex:'xyz'}}));ping=setInterval(()=>{try{ws.send('{"method":"ping"}')}catch(e){}},30000)};
+  ws.onmessage=ev=>{if(gen!==HL.gen)return;let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m.channel!=='allMids'||!m.data||!m.data.mids)return;const mids=m.data.mids,now=Date.now(),tfm=TF[S.tf]*1000;HL.last=now;HL.fail=0;
+    for(const k in HLC){const mid=+mids[HLC[k]];if(!(mid>0)||!E[k]||!E[k].real||!E[k].hist||!E[k].hist.hl)continue;const ref=AM[RSYM[k][1]],tk=ref.tick||.01,p=Math.round((mid+(HL.basis[k]||0))/tk)*tk,L=p/ref.p0,e=E[k],b=Math.floor(now/tfm)*tfm;
+      if(!e.cur||e.cur.t<b){if(e.cur){e.c.push(e.cur);if(e.c.length>5000)e.c.shift()}e.cur={t:b,o:L,h:L,l:L,c:L,v:0};S.candles++}
+      const c=e.cur;c.h=Math.max(c.h,L);c.l=Math.min(c.l,L);c.c=L;c.v+=.01;e.L=L;S.L[k]=L;e.ver=++EV}
+    if(!HL._raf){HL._raf=requestAnimationFrame(()=>{HL._raf=0;try{checkTick()}catch(e){}req()})}};
+  ws.onclose=()=>{clearInterval(ping);if(gen!==HL.gen||!HL.on)return;HL.st='conn';HL.fail++;setTimeout(()=>{if(gen===HL.gen&&HL.on)hlWS(gen)},Math.min(15000,1000*HL.fail))};
+  ws.onerror=()=>{try{ws.close()}catch(e){}}}
+async function hlStart(quiet){if(RP.on)rpStop(true);const gen=++HL.gen;HL.st='conn';HL.on=true;S.hl=1;S.rpOff=0;req();
+  try{const ok=await hlLoad(gen);if(!ok)return;HL.st='on';tDC=null;S.tpan=0;if(typeof IC_CACHE!=='undefined')IC_CACHE.clear();hlWS(gen);
+    const a=AM[S.sel.fut],k=a&&a.e,bi=k&&HL.bInfo[k];
+    if(!quiet)toast(bi?`Ao vivo: ${a.id} segue o mercado de agora, ao segundo (Hyperliquid ${HLC[k].split(':')[1]}, ajustado ao nível do futuro: ${HL.basis[k]>=0?'+':''}${fp(a,HL.basis[k])}).`:'Ao vivo: preços de agora, ao segundo (Hyperliquid). Não consegui calcular a diferença para o futuro CME, por isso o nível de preço é o do contrato da Hyperliquid.','g');req();return true}
+  catch(err){if(gen!==HL.gen)return;HL.on=false;HL.st='off';S.hl=0;for(const k in HLC)if(E[k]&&E[k].hist&&E[k].hist.hl){E[k].real=false;E[k].hist=null}buildHist();
+    if(!quiet)toast(/claude\.ai|claudeusercontent/.test(location.hostname)?'Aqui no claude.ai os preços ao vivo estão bloqueados. Abre a app pelo GitHub ou no telemóvel.':'Não consegui ligar aos preços ao vivo. Vou usar as velas reais do GitHub.','w');return false}}
+function hlStop(){if(!HL.on)return;HL.gen++;HL.on=false;HL.st='off';S.hl=0;try{HL.ws&&HL.ws.close()}catch(e){}for(const k in HLC)if(E[k]){E[k].real=false;if(E[k].hist&&E[k].hist.hl)E[k].hist=null}}
+setInterval(()=>{if(HL.on&&HL.st==='on'&&Date.now()-HL.last>20000&&document.visibilityState==='visible'){HL.st='conn';try{HL.ws&&HL.ws.close()}catch(e){}}},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&HL.on&&Date.now()-HL.last>60000)hlStart(true)});
+function rtMenu(){const pos=S.pos.some(p=>RSYM[AM[p.a].e])||S.ord.some(o=>RSYM[AM[o.a].e]);
+  const cur=HL.on?'Ao vivo agora':RP.on?'Dia passado (replay)':'Mercado simulado';
+  modal('De onde vêm os preços',`<p>Agora: <b>${cur}</b>.</p><div class="rpList"><button type="button" data-rtm="live"><b>● Ao vivo, agora</b><small>Preço de agora, ao segundo (Hyperliquid), ajustado ao nível do NQ/ES/ouro/Brent.</small></button><button type="button" data-rtm="past"><b>Treinar num dia passado</b><small>Velas reais da CME de dias anteriores, reproduzidas ao ritmo real.</small></button><button type="button" data-rtm="sim"><b>Mercado simulado</b><small>Preços inventados, para treinar sem depender da internet.</small></button></div>${pos?'<p class="mut" style="font-size:calc(13px*var(--fz,1))">Para mudares, fecha primeiro as posições e ordens nos futuros.</p>':''}`,[['Fechar','btn2',()=>{}]]);
+  $('mX').querySelectorAll('[data-rtm]').forEach(b=>b.addEventListener('click',()=>{if(pos){toast('Fecha primeiro as posições e ordens nos futuros.','w');return}$('modal').classList.remove('on');const v=b.dataset.rtm;
+    if(v==='live')hlStart();else if(v==='past'){hlStop();rpOpen()}else{hlStop();if(RP.on)rpStop(true);S.rpOff=1;buildHist();toast('Mercado simulado.','i');req()}}))}
+let hlAutoT=0;setInterval(()=>{if(window.__noRpAuto||HL.on||RP.on||S.rpOff||!termOn()||menuOn)return;if(location.protocol==='file:'&&!window.__realTest)return;if(Date.now()-hlAutoT<60000)return;hlAutoT=Date.now();
+  hlStart(true).then(ok=>{if(ok)toast('Ao vivo: estás a negociar sobre o mercado de agora.','g');else if(ok===false)rpAuto()})},1500);
 /* Lucid Simulator = sempre sobre o gráfico real: arranca sozinho */
 let rpAutoBusy=false,rpAutoFail=0;
-async function rpAuto(){if(window.__noRpAuto||RP.on||rpAutoBusy||S.rpOff||rpAutoFail>=2||!termOn()||menuOn)return;if(location.protocol==='file:'&&!window.__realTest)return;
+async function rpAuto(){if(window.__noRpAuto||RP.on||HL.on||rpAutoBusy||S.rpOff||rpAutoFail>=2||!termOn()||menuOn)return;if(location.protocol==='file:'&&!window.__realTest)return;
   rpAutoBusy=true;try{window.__rpAt=Date.now();const m=await rpData();if(!m){rpAutoFail++;return}if(RP.on||!termOn())return;
     const T=m.d.map(r=>r[0]);let i=-1;
     if(S.rpT){const j=T.indexOf(S.rpT);if(j>60&&j<T.length-5)i=j}
     if(i<0){const op=rpStarts(T).filter(o=>T.length-o.i>=120);const ny=op.find(o=>/Nova Iorque/.test(o.l));i=ny?ny.i:(op[0]?op[0].i:Math.max(61,T.length-120))}
     rpStart(i,true);toast(S.rpT&&T[i]===S.rpT?'Mercado real: continuas onde ficaste.':`Mercado real: começas em ${fmtRp.format(T[i]*1000)} (hora de Lisboa). Toca em “Mudar início” para escolher outro momento.`,'g')}
   catch(e){rpAutoFail++}finally{rpAutoBusy=false}}
-setInterval(rpAuto,1500);
 
-window.__rp={get RP(){return RP},rpAuto,TK,rpStop,rpStart,loop,buildHist,px,AM,E,closePos,req};
+
+window.__rp={get RP(){return RP},get HL(){return HL},hlStart,hlStop,rtMenu,rpAuto,TK,rpStop,rpStart,loop,buildHist,px,AM,E,closePos,req};
 /* ===== Mercado ao vivo (widget oficial da TradingView, só para ver) ===== */
 const LIVEMAP={MNQ:['PEPPERSTONE:NAS100','Nasdaq-100 (US 100)','CME_MINI:MNQ1!'],NQ:['PEPPERSTONE:NAS100','Nasdaq-100 (US 100)','CME_MINI:NQ1!'],
  MES:['OANDA:SPX500USD','S&P 500','CME_MINI:MES1!'],ES:['OANDA:SPX500USD','S&P 500','CME_MINI:ES1!'],
@@ -2914,7 +2962,7 @@ function drawTerm(a){const w=tcv.clientWidth,h=tcv.clientHeight;if(!w||!h)return
   c.font='13px Inter';c.fillStyle='#d1d4dc';const title=`${a.n} (${a.id}${a.cc||''}) · ${S.tf} · CME`;c.fillText(title,8,top+16);let lx=8+c.measureText(title).width+10;c.fillStyle='#26a69a';c.beginPath();c.arc(lx,top+12,4,0,7);c.fill();lx+=12;c.font='12px Inter';
   [['O',hc.o],['H',hc.h],['L',hc.l],['C',hc.c]].forEach(([l,v])=>{c.fillStyle='#7d808c';c.fillText(l,lx,top+16);lx+=c.measureText(l).width+2;c.fillStyle=hc.c>=hc.o?U:D;const t=fp(a,v);c.fillText(t,lx,top+16);lx+=c.measureText(t).width+8});
   c.fillStyle=chg>=0?U:D;c.fillText(`${chg>=0?'+':''}${fp(a,chg)} (${pc?(chg/pc.c*100).toFixed(2):'0.00'}%)`,lx,top+16);
-  let ly2=top+34;{const H_=E[a.e].hist;if(H_&&H_.rp){c.fillStyle='rgba(91,140,255,.95)';c.font='600 11px Inter,system-ui';c.fillText('Mercado real · velas reais de 1 minuto ao ritmo real',8,ly2);ly2+=16;c.font='12px Inter,system-ui'}else if(H_){c.fillStyle='rgba(255,202,40,.9)';c.font='11px Inter,system-ui';c.fillText(`Histórico real até ${new Date(H_.end-TF[S.tf]*1000).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · depois simulado`,8,ly2);ly2+=16;c.font='12px Inter,system-ui'}}const CMP_=w<560;if(CMP_&&!tHide.ind){const nI=IND_ORDER.filter(id=>indOn(id)).length;const t_=nI?`ƒx  ${nI} indicador${nI>1?'es':''} ativo${nI>1?'s':''}  ·  tocar para mudar  ›`:'ƒx  Adicionar indicadores  ›';c.font='600 12px Inter,system-ui';const tw_=c.measureText(t_).width+16;c.fillStyle='rgba(30,31,36,.92)';c.strokeStyle='#2e3038';c.beginPath();c.roundRect?c.roundRect(4,ly2-13,tw_,22,6):c.rect(4,ly2-13,tw_,22);c.fill();c.stroke();c.fillStyle='#d1d4dc';c.fillText(t_,12,ly2+2);tHits.push({x:4,y:ly2-15,w:tw_,h:28,k:'openInd'});c.font='12px Inter,system-ui';ly2+=24}
+  let ly2=top+34;{const H_=E[a.e].hist;if(H_&&H_.hl){c.fillStyle='rgba(8,153,129,.95)';c.font='600 11px Inter,system-ui';c.fillText(`● Ao vivo · Hyperliquid ${HLC[a.e].split(':')[1]}${H_.b?` + ${fp(a,H_.b)} (diferença para o futuro)`:''}${hlCME()?'':' · CME fechada: o preço segue a Hyperliquid 24/7'}`,8,ly2);ly2+=16;c.font='12px Inter,system-ui'}else if(H_&&H_.rp){c.fillStyle='rgba(91,140,255,.95)';c.font='600 11px Inter,system-ui';c.fillText('Mercado real · velas reais de 1 minuto ao ritmo real',8,ly2);ly2+=16;c.font='12px Inter,system-ui'}else if(H_){c.fillStyle='rgba(255,202,40,.9)';c.font='11px Inter,system-ui';c.fillText(`Histórico real até ${new Date(H_.end-TF[S.tf]*1000).toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · depois simulado`,8,ly2);ly2+=16;c.font='12px Inter,system-ui'}}const CMP_=w<560;if(CMP_&&!tHide.ind){const nI=IND_ORDER.filter(id=>indOn(id)).length;const t_=nI?`ƒx  ${nI} indicador${nI>1?'es':''} ativo${nI>1?'s':''}  ·  tocar para mudar  ›`:'ƒx  Adicionar indicadores  ›';c.font='600 12px Inter,system-ui';const tw_=c.measureText(t_).width+16;c.fillStyle='rgba(30,31,36,.92)';c.strokeStyle='#2e3038';c.beginPath();c.roundRect?c.roundRect(4,ly2-13,tw_,22,6):c.rect(4,ly2-13,tw_,22);c.fill();c.stroke();c.fillStyle='#d1d4dc';c.fillText(t_,12,ly2+2);tHits.push({x:4,y:ly2-15,w:tw_,h:28,k:'openInd'});c.font='12px Inter,system-ui';ly2+=24}
   if(!CMP_&&!tHide.ind&&T.ov.ses&&!DAYTF()){let lx=8;c.fillStyle='#7d808c';c.fillText('Trading Sessions',lx,ly2);lx+=c.measureText('Trading Sessions  ').width;for(const [id,nm,tz,h0,h1,col] of SESS){if(!sesOn(T,id))continue;const h=sesH(Date.now(),tz),on=h>=h0&&h<h1;c.fillStyle=col;c.fillText((on?'● ':'')+nm,lx,ly2);lx+=c.measureText((on?'● ':'')+nm+'  ').width}ly2+=17}(S.cmp||[]).filter(id=>AM[id]&&id!==a.id).forEach((id,ci)=>{c.fillStyle=['#ff9800','#e91e63','#00bcd4'][ci];c.fillText(`${id} · ${AM[id].n} (comparação, %)`,8,ly2);ly2+=17});if(!tHide.ind&&!CMP_)ly2=legendOverlays(c,a,all,gi,ly2);
   // mira
   if(tTool==='dot'&&tHover&&tHover.x<w-AX){c.fillStyle='#d1d4dc';c.beginPath();c.arc(tHover.x,tHover.y,3,0,7);c.fill()}
