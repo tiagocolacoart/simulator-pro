@@ -2345,7 +2345,7 @@ function uiOpen(){const seg=(k,opts)=>`<div class="uSeg" role="radiogroup" aria-
    <div class="uRow"><b>Animações</b><small>Desliga os movimentos de fundo e as transições, se te cansarem ou distraírem.</small>${seg('motion',[['auto','Automático'],['on','Ligadas'],['off','Reduzidas']])}</div>
    <label class="uTg"><span><b>Vibrar nos alertas</b><small>O telemóvel vibra quando um alerta de preço é atingido.</small></span><input type="checkbox" id="uVib" ${UI.vib?'checked':''}></label>
    <label class="uTg"><span><b>Confirmar ordens</b><small>Pede confirmação antes de enviar cada ordem no boletim. Ajuda a evitar cliques por engano.</small></span><input type="checkbox" id="uConf" ${UI.confirm?'checked':''}></label>
-   <div class="uRow"><b>Futures News Alert</b><small>Cola o endereço da tua app de notícias (o que termina em <code>workers.dev</code>). O Lucid Simulator mostra os alertas no gráfico e, quando está em modo simulado, as notícias mexem no preço.</small><div class="uFna"><input type="url" id="uFna" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://futures-news-alert….workers.dev" value="${esc(UI.fna||'')}"><button type="button" class="btn2" id="uFnaT">Testar</button></div><p class="uPrev" id="uFnaSt" role="status">${NW.ok?`Ligado: ${NW.items.length} notícias recebidas.`:UI.fna?'Ainda não testado.':'Sem endereço: o mercado simulado mexe sozinho.'}</p></div>
+   <div class="uRow"><b>Futures News Alert</b><small>Cola o endereço da tua app de notícias (o que termina em <code>workers.dev</code>). O Lucid Simulator mostra os alertas no gráfico e, quando está em modo simulado, as notícias mexem no preço.</small><div class="uFna"><input type="url" id="uFna" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${FNA_DEF}" value="${esc(UI.fna||FNA_DEF)}"><button type="button" class="btn2" id="uFnaT">Testar</button></div><p class="uPrev" id="uFnaSt" role="status">${NW.ok?`Ligado: ${NW.items.length} notícias recebidas.`:UI.fna?'Ainda não testado.':'Sem endereço: o mercado simulado mexe sozinho.'}</p></div>
    <label class="uTg"><span><b>Notícias mexem no mercado simulado</b><small>Cada alerta (subida, descida, acentuada ou dúbio) dá um impulso e mais volatilidade ao Nasdaq e ao S&amp;P durante uns minutos. No modo ao vivo o preço é o real e as notícias só aparecem no gráfico.</small></span><input type="checkbox" id="uNws" ${UI.nws!==false?'checked':''}></label>
    <p class="uNote">As definições ficam guardadas neste aparelho, mesmo depois de fechares a app. "Apagar todo o progresso" não as apaga.</p>
    <button type="button" class="link" id="uReset">Repor as definições de origem</button></div>`,[['Fechar','btn',()=>{}]]);
@@ -2984,7 +2984,7 @@ $('gUp').addEventListener('click',()=>{if(!syURL($('gSyU').value)){$('gSrv').ope
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='40';
+const APPV='41';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
@@ -3026,7 +3026,8 @@ $('mxVer').textContent=APPV+' ('+new Date(document.lastModified||Date.now()).toL
 setInterval(()=>{if(menuOn){mxNow();mxNews()}},15000);
 
 /* ===== Notícias do Futures News Alert ===== */
-function fnaURL(){let u=(UI.fna||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return x.origin}catch(e){return ''}}
+const FNA_DEF='https://futures-news-alert.tiagocolacoart.workers.dev';
+function fnaURL(){let u=(UI.fna||FNA_DEF).trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return x.origin}catch(e){return ''}}
 async function nwFetch(){const u=fnaURL();if(!u)return null;try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);const r=await fetch(u+'/api/state',{signal:ctl.signal,cache:'no-store'});clearTimeout(to);if(!r.ok)throw new Error('o servidor respondeu '+r.status);const j=await r.json();const it=(j.items||[]).filter(i=>i&&i.at&&i.title);NW.ok=true;NW.err='';NW.last=Date.now();return it}
   catch(e){NW.ok=false;NW.err=e.name==='AbortError'?'demorou demasiado':(e.message==='Failed to fetch'?'ligação recusada (a app de notícias precisa da última versão)':e.message);return null}}
 const NWE={NDX:1,SPX:.75,GOLD:-.3,BRENT:0};
