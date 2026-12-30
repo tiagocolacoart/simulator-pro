@@ -9,13 +9,14 @@ import yfinance as yf
 SYMS = {"NQ": "NQ=F", "ES": "ES=F", "GC": "GC=F", "BZ": "BZ=F"}
 # tf da app: (intervalo do Yahoo, período pedido, velas a guardar)
 PLAN = {
-    "1m": ("1m", "7d", 1500),
+    "1m": ("1m", "7d", 7000),  # a app usa as últimas 1500; o ficheiro junta até MERGE_1M velas
     "15m": ("15m", "60d", 800),
     "1h": ("60m", "730d", 1800),
     "1D": ("1d", "10y", 1400),
     "1W": ("1wk", "15y", 600),
 }
 
+MERGE_1M = 14000  # ~2 semanas de velas de 1 minuto para o modo Mercado real
 os.makedirs("data", exist_ok=True)
 meta = {"updated": int(time.time()), "files": {}}
 for s, y in SYMS.items():
@@ -36,6 +37,15 @@ for s, y in SYMS.items():
                 rows.append([int(ts.timestamp()), o, max(h, o, c), min(l, o, c), c, v])
             if len(rows) < 20:
                 raise RuntimeError(f"poucas velas ({len(rows)})")
+            if tf == "1m":  # junta às velas que já tínhamos, para guardar mais dias
+                try:
+                    with open(f"data/{s}_{tf}.json") as f:
+                        old = json.load(f).get("d", [])
+                    byt = {r[0]: r for r in old}
+                    byt.update({r[0]: r for r in rows})
+                    rows = [byt[t] for t in sorted(byt)][-MERGE_1M:]
+                except (OSError, ValueError):
+                    pass
             with open(f"data/{s}_{tf}.json", "w") as f:
                 json.dump({"s": s, "y": y, "tf": tf, "u": int(time.time()), "d": rows},
                           f, separators=(",", ":"))
