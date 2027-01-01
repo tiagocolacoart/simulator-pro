@@ -1518,7 +1518,7 @@ function draw(){
   const ps=S.pos.filter(p=>p.a===a.id),os=S.ord.filter(o=>o.a===a.id);
   let mx=-Infinity,mn=Infinity;for(const c of (S.ct==='line'?vis.map(c=>({h:c.c,l:c.c})):vsrc)){mx=Math.max(mx,c.h);mn=Math.min(mn,c.l)}
   const rg0=mx-mn;for(const p of ps)for(const v of [p.en,p.sl,p.tp])if(v&&v<mx+rg0&&v>mn-rg0){mx=Math.max(mx,v);mn=Math.min(mn,v)}
-  const pad=(mx-mn)*.06||1;mx+=pad;mn-=pad;
+  const pad=(mx-mn)*.125||1;mx+=pad;mn-=pad;// velas ocupam 80% da altura
   const cw=(w-AX)/n,y=p=>top+(mx-p)/(mx-mn)*ph;
   const ln=css('--ln'),mut=css('--mut'),up=css('--up'),dn=css('--dn'),ac='#7132f5';
   ctx.font='11px Inter,system-ui';ctx.lineWidth=1;
@@ -3136,7 +3136,7 @@ $('gUp').addEventListener('click',()=>{if(!$('gForm').reportValidity())return;sy
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='47';
+const APPV='48';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
@@ -3348,7 +3348,7 @@ function drawTerm(a){const w=tcv.clientWidth,h=tcv.clientHeight;if(!w||!h)return
   const all=candles(a),T=TI(),n=Math.min(S.tz||110,all.length),R=Math.floor(n/2);S.tpan=Math.max(0,Math.min(S.tpan||0,all.length-n+R));const st=all.length-n-S.tpan+R,vis=all.slice(st,st+n);
   const AX=78,BT=22,pTot=tHide.ind||tPanesOff?0:indPaneArea(h,BT),top=pTot?pTot+8:6,ph=h-BT-top-4;
   const ov={};
-  const src=S.ct==='ha'?heikin(all):all,vs=src.slice(st,st+n);let mx=-Infinity,mn=Infinity;for(const x of vs){mx=Math.max(mx,x.h);mn=Math.min(mn,x.l)}const pd=(mx-mn)*.08||a.tick*10;mx+=pd;mn-=pd;
+  const src=S.ct==='ha'?heikin(all):all,vs=src.slice(st,st+n);let mx=-Infinity,mn=Infinity;for(const x of vs){mx=Math.max(mx,x.h);mn=Math.min(mn,x.l)}const pd=(mx-mn)*.125||a.tick*10;mx+=pd;mn-=pd;// velas ocupam 80% da altura
   const cw=(w-AX)/n,X=i=>i*cw+cw/2,Y=p=>{if(tLog){const l=Math.log;return top+(l(mx)-l(p))/(l(mx)-l(mn))*ph}return top+(mx-p)/(mx-mn)*ph},PY=y=>{if(tLog)return Math.exp(Math.log(mx)-(y-top)/ph*(Math.log(mx)-Math.log(mn)));return mx-(y-top)/ph*(mx-mn)};
   TG={st,n,R,cw,X,Y,PY,top,ph,w,h,AX,vis,a,tfms:TF[S.tf]*1000};tHits=[];
   c.font='11px Inter,system-ui';c.lineWidth=1;
