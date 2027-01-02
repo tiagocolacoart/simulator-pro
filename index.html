@@ -163,6 +163,12 @@ body.noMotion .lvDot{animation:none}
 @media(prefers-reduced-motion:reduce){#menu .mc{transition:none}}
 </style>
 <style>
+.dllP{padding:14px;display:grid;gap:12px;max-width:720px}
+.dllS{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.dllS div{background:var(--pn2);border-radius:10px;padding:10px 12px;display:grid;gap:2px}.dllS span{font-size:calc(12px*var(--fz,1));color:var(--mut)}.dllS b{font-size:calc(17px*var(--fz,1))}
+.dllBar{height:8px;background:var(--pn2);border-radius:4px;overflow:hidden}.dllBar i{display:block;height:100%;background:var(--dn)}
+.dllPend{margin:0;color:var(--mut)}.dllF{display:grid;gap:10px}.dllF .btn{justify-self:start}
+#btDll.hit{color:var(--dn);font-weight:700}
+#dllL small{display:block;margin-top:4px;font-weight:400}
 #coach{position:fixed;inset:0;z-index:83;background:#0F1724;color:#E7EDF5;overflow:auto;-webkit-overflow-scrolling:touch}
 #coach[hidden]{display:none}
 #coach .cmIn{max-width:880px;margin:0 auto;padding:clamp(16px,4vh,36px) clamp(14px,4vw,32px) 48px}
@@ -381,6 +387,7 @@ nav button small{font-size:calc(11px*var(--fz,1));background:var(--pn2);border-r
   <p class="mut" style="margin:0">Dinheiro fictício. A conta é em dólares porque os ativos cotam em USD. Escolhe um valor perto do que investirias de verdade: treinar com um milhão ensina maus hábitos.</p>
   <div id="propOpts" hidden style="display:grid;gap:10px"><label>Tamanho da conta<select id="propSize"><option value="25000" selected>25K · alvo US$ 1.250 · perda máx. US$ 1.000</option><option value="50000">50K · alvo US$ 3.000 · perda máx. US$ 2.000</option><option value="100000">100K · alvo US$ 6.000 · perda máx. US$ 3.000</option><option value="150000">150K · alvo US$ 9.000 · perda máx. US$ 4.500</option></select></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="propDll" checked style="width:auto">Limite de perda diária (opcional, recomendado)</label></div>
   <label id="capL">Capital inicial (US$)<input id="capIn" type="text" inputmode="decimal" autocomplete="off" value="5000"></label>
+  <label id="dllL" hidden>Limite de perda diária (US$)<input id="dllIn" type="text" inputmode="decimal" autocomplete="off" placeholder="Sem limite"><small class="mut">Se perderes este valor num dia, as operações param até ao dia seguinte. Deixa vazio para não teres limite. Recomendado: 2% do capital.</small></label>
   <div class="chips" id="capChips"><button type="button">1000</button><button type="button">5000</button><button type="button">10000</button><button type="button">25000</button><button type="button">100000</button></div>
   <button class="btn" type="submit">Começar a simular</button>
   <button class="btn2" type="button" id="setupX">Cancelar</button>
@@ -852,7 +859,7 @@ body.noMotion *,body.noMotion *::before,body.noMotion *::after{animation:none!im
   </style>
   <section class="bot">
     <div class="btabs" id="btabs">
-      <button data-b="pos" class="on">Posições</button><button data-b="ord">Ordens</button><button data-b="hist">Histórico</button><button data-b="stats">Desempenho</button><button data-b="coach">Treinador</button><button data-b="miss">Missões</button>
+      <button data-b="pos" class="on">Posições</button><button data-b="ord">Ordens</button><button data-b="hist">Histórico</button><button data-b="stats">Desempenho</button><button data-b="coach">Treinador</button><button data-b="miss">Missões</button><button data-b="dll" id="btDll" hidden>Limite diário</button>
       <span class="sp"></span><button data-b="reset">Novo capital</button>
     </div>
     <div id="bbody"></div>
@@ -1341,6 +1348,7 @@ function openPos(a,d,q,fill,o,maker){
   if(!(q>0))return toast('Quantidade inválida.','w');
   const notional=fill*q*(a.mult||1),f=fee(a,notional,q,maker);
   if(a.mk==='fut'&&isProp()){const P=S.prop;if(P.phase==='failed')return toast('A conta foi violada. Faz reset da avaliação no painel (Carteira).','b');if(inFlatWin())return toast('Fecho obrigatório entre as 21:45 e as 23:00 (hora de Lisboa). Reabre às 23:00.','w');const cur=S.pos.filter(p=>AM[p.a].mk==='fut').reduce((t,p)=>t+microEq(p.a,p.q),0),add=microEq(a.id,Math.floor(q));if(cur+add>P.maxMini*10)return toast(`Máximo da conta: ${P.maxMini} minis ou ${P.maxMini*10} micros no total. Já tens ${cur} micros equivalentes abertos.`,'w')}
+  if(S.dayHit&&S.mode==='free')return toast('Limite diário atingido: novas operações bloqueadas até ao próximo dia simulado. Usa a pausa para rever o que correu mal.','b');
   if(a.mk==='fut'&&S.dayHit)return toast('Limite de perda diária atingido: futuros bloqueados até à próxima sessão (próximo dia simulado). Usa a pausa para rever o diário.','b');
   if(a.mk==='fut'){const m=isProp()?0:S.mm==='day'?a.dm*q:notional*a.mg;if(S.cash<m+f)return toast(`Margem insuficiente: precisas de ${money(m+f)}, tens ${money(S.cash)} disponíveis.`,'b');
     S.cash-=m+f;S.pos.push({id:S.nid++,a:a.id,d,q,en:fill,sl:o.sl||null,tp:o.tp||null,m,fee:f,t:Date.now(),ipde:o.ipde,k:S.candles})}
@@ -1376,7 +1384,7 @@ function checkTick(){tAlertCheck();
   if(fm.length){const M=fm.reduce((s,p)=>s+p.m,0),fe=fm.reduce((s,p)=>s+p.m+upnl(p),0);
     if(S.cash+fe<M*.75){for(const p of fm)closePos(p,'Liquidação');coach('Chamada de margem: as tuas posições em futuros foram liquidadas à força. Na vida real isto pode acontecer em segundos num movimento brusco. Menos contratos, stop sempre.','b');toast('Liquidação por margem insuficiente.','b')}}
   if(isProp())propIntraday();
-  if(S.dll>0&&!S.dayHit&&S.cap){const dp=dayPnl();if(dp<=-S.dll){S.dayHit=true;for(const p of S.pos.filter(p=>AM[p.a].mk==='fut'))closePos(p,'Limite diário');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');coach(`Limite de perda diária atingido (${money(dp)}). Futuros bloqueados até à próxima sessão. É isto que as mesas profissionais e as prop firms fazem: um dia mau não pode virar uma semana má.`,'b')}}
+  if(S.dll>0&&!S.dayHit&&S.cap){const dp=dayPnl();if(dp<=-S.dll){S.dayHit=true;if(S.mode==='free'){for(const p of S.pos.slice())closePos(p,'Limite diário');S.ord=[];coach(`Limite diário atingido (${money(dayPnl())}). Fechei todas as posições e cancelei as ordens. Novas operações ficam bloqueadas até ao próximo dia simulado.`,'b');toast('Limite diário atingido: posições fechadas e novas operações bloqueadas até amanhã.','b');save();render()}else{for(const p of S.pos.filter(p=>AM[p.a].mk==='fut'))closePos(p,'Limite diário');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');coach(`Limite de perda diária atingido (${money(dp)}). Futuros bloqueados até à próxima sessão. É isto que as mesas profissionais e as prop firms fazem: um dia mau não pode virar uma semana má.`,'b')}}}
   const eq=equity();if(eq>S.peak)S.peak=eq;const dd=S.peak?(S.peak-eq)/S.peak:0;if(dd>S.mdd)S.mdd=dd;
 }
 const PZ={25000:{t:1250,m:1000,d:600,mx:2,md:100,cap:1000},50000:{t:3000,m:2000,d:1200,mx:4,md:150,cap:2000},100000:{t:6000,m:3000,d:1800,mx:6,md:200,cap:2500},150000:{t:9000,m:4500,d:2700,mx:10,md:250,cap:3000}};
@@ -1409,12 +1417,12 @@ function propPayout(){const P=S.prop,i=propPayInfo();if(!i||!i.ok)return toast('
   modal('Levantamento aprovado',`<p>Pediste ${money(i.amt)}. Recebes <b>${money(i.amt*.9)}</b> (90%).</p><p>O limite de liquidação passa para ${money(P.thr)} (bloqueado). ${P.payouts.length>=5?'Fizeste 5 levantamentos: numa prop firm real a conta entra agora em revisão para passar a conta real.':''}</p>`,[['OK','btn',()=>{}]]);save();req()}
 function clkEng(){const f=isProp()&&AM[S.sel.fut];return f&&E[f.e]&&E[f.e].real?E[f.e]:E.SPX}
 function curDay(){const e=clkEng();return fmtDay.format((e&&e.cur?e.cur.t:Date.now())+3600000)}
-function dayPnl(){let s=0;for(const h of S.hist){if(h.day&&h.day<S.day)break;if(h.mk==='fut'&&h.day===S.day)s+=h.net}for(const p of S.pos)if(AM[p.a].mk==='fut')s+=upnl(p);return s}
+function dayPnl(){const all=S.mode==='free';let s=0;for(const h of S.hist){if(h.day&&h.day<S.day)break;if((all||h.mk==='fut')&&h.day===S.day)s+=h.net}for(const p of S.pos)if(all||AM[p.a].mk==='fut')s+=upnl(p);return s}
 function dayTick(){const d=curDay();if(!S.day){S.day=d;if(isProp())S.prop.dayStart=equity();return}if(d===S.day)return;
   if(isProp()){for(const p of S.pos.filter(x=>AM[x.a].mk==='fut'))closePos(p,'Fecho de sessão');propEOD(S.day)}
   const tr=S.hist.filter(h=>h.mk==='fut'&&h.day===S.day).length;if(tr>0&&!S.dayHit)S.f.clean=(S.f.clean||0)+1;
   if(S.mm==='day'){const fo=S.pos.filter(p=>AM[p.a].mk==='fut');if(fo.length){for(const p of fo)closePos(p,'Fim da sessão');coach('Fim do dia de negociação: com margem intradiária a corretora fecha as posições (ou exige a margem completa). As tuas posições de futuros foram fechadas.','w')}}
-  S.day=d;S.dayHit=false;if(tr>0&&S.view==='fut')toast('Nova sessão de futuros: o limite de perda diária recomeça.','i')}
+  S.day=d;S.dayHit=false;if(S.dllNext!=null){S.dll=S.dllNext;S.dllNext=null;if(S.mode==='free')toast(S.dll?`Novo dia: o limite diário passa a ${money(S.dll)}.`:'Novo dia: sem limite diário.','i')}if(tr>0&&S.view==='fut')toast('Nova sessão de futuros: o limite de perda diária recomeça.','i')}
 function inFlatWin(){const e=clkEng();if(!e||!e.cur||DAYTF())return false;const h=lisH(e.cur.t);return h>=21.75&&h<23}
 function propFlat(){if(!isProp()||!inFlatWin())return;const fo=S.pos.filter(x=>AM[x.a].mk==='fut');S.ord=S.ord.filter(o=>AM[o.a].mk!=='fut');if(fo.length){for(const p of fo)closePos(p,'Fecho 21:45');coach('21:45 em Lisboa (16:45 em Nova Iorque): as regras da avaliação obrigam a fechar tudo. As posições foram fechadas. Reabre às 23:00.','w')}}
 function evTick(){if(!S.ev||S.candles>=S.ev.at+3){const p=EVS[Math.floor(Math.random()*EVS.length)];S.ev={n:p[0],eng:p[1],at:S.candles+60+Math.floor(Math.random()*80),j:{},dir:Math.random()<.5?-1:1}}
@@ -1584,7 +1592,7 @@ function renderPropBar(a){const pb=$('propBar'),on=isProp()&&a.mk==='fut';pb.hid
    (S.dll?cell('Perda diária',`${money(Math.min(0,dp))} / −${money(S.dll)}`):'')+
    (P.phase==='eval'?cell('Consistência',`<span class="${cons>PCONS?'dn':''}">${(cons*100).toFixed(0)}%</span> / ${PCONS*100}%`):'')+
    cell('Contratos máx.',`${P.maxMini} minis · ${P.maxMini*10} micros`))}
-function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;$('futTutBtn').hidden=!isF;renderPropBar(a);renderDom(a);$('tMM').closest('label').hidden=isProp();$('tDLL').readOnly=!!isProp();if(!isF)return;
+function renderFutBar(a){const fb=$('futBar'),isF=a.mk==='fut';fb.hidden=!isF;$('futRow').hidden=!isF;$('futTutBtn').hidden=!isF;renderPropBar(a);renderDom(a);$('tMM').closest('label').hidden=isProp();$('tDLL').readOnly=!!isProp();$('tDLL').closest('label').hidden=S.mode==='free';if(!isF)return;
   if(document.activeElement!==$('tDLL'))$('tDLL').value=S.dll||'';if($('tMM').value!==S.mm)$('tMM').value=S.mm;
   const t=E[a.e].cur.t,ss=sessOf(t),dp=dayPnl(),lim=S.dll||0,ev=S.ev,dt=ev?ev.at-S.candles:null;
   setH(fb,`<span>${ic('clock','Hora simulada')}<b>${fmtLis.format(t)}</b> Lisboa · ${DAYTF()?'gráfico diário':ss[0]}</span><span>Resultado do dia: <b class="${sg(dp)}">${money(dp)}</b>${lim?` · limite −${money(lim)} <span class="dlbar" role="img" aria-label="Uso do limite diário"><i style="width:${Math.min(100,Math.max(0,-dp)/lim*100).toFixed(0)}%"></i></span>`:''}${S.dayHit?' <b class="dn">bloqueado até amanhã</b>':''}</span>${ev&&dt!=null&&dt>=0&&dt<=20?`<span class="${dt<=6?'dn':''}">${ic('clock','Próxima notícia')}${esc(ev.n)}: ${dt===0?'<b>agora</b>':`em ${dt} velas`}</span>`:ev&&dt<0&&dt>-3?`<span class="dn"><b>${esc(ev.n)}: volatilidade alta</b></span>`:''}`)}
@@ -1672,9 +1680,9 @@ function updPos(){for(const tr of $('bbody').querySelectorAll('tr[data-pid]')){c
 function atr(a){const cs=candles(a).slice(-15);let s=0;for(let i=1;i<cs.length;i++){const c=cs[i],p=cs[i-1];s+=Math.max(c.h-c.l,Math.abs(c.h-p.c),Math.abs(c.l-p.c))}return s/(cs.length-1)}
 function renderBot(force){
   const B=$('bbody');
-  const sig=bt+'|'+S.pos.map(p=>p.id+':'+p.q+':'+p.sl+':'+p.tp).join(',')+'|'+S.ord.map(o=>o.id).join(',')+'|'+S.hist.length+'|'+S.coach.length+'|'+S.done.length;
+  const sig=bt+'|'+S.pos.map(p=>p.id+':'+p.q+':'+p.sl+':'+p.tp).join(',')+'|'+S.ord.map(o=>o.id).join(',')+'|'+S.hist.length+'|'+S.coach.length+'|'+S.done.length+(bt==='dll'?'|'+S.dll+'|'+S.dllNext+'|'+S.dayHit+'|'+Math.round(dayPnl()):'');
   if(!force&&sig===botSig){if(bt==='pos')updPos();else if(bt==='stats'&&Date.now()-botT>1500){botT=Date.now();botSig='';renderBot(true)}return}botSig=sig;botT=Date.now();
-  document.querySelectorAll('#btabs [data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b===bt));
+  document.querySelectorAll('#btabs [data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b===bt));$('btDll').hidden=S.mode!=='free';$('btDll').classList.toggle('hit',!!S.dayHit);if(bt==='dll'&&S.mode!=='free'){bt='pos';return renderBot(true)}
   if(bt==='pos'){if(!S.pos.length){B.innerHTML='<p class="empty">Sem posições abertas. Escolhe um ativo, define o stop e entra.</p>';return}
     B.innerHTML=`<div class="scroll"><table><thead><tr><th>Ativo</th><th>Lado</th><th>Qtd</th><th>Entrada</th><th>Atual</th><th>Stop</th><th>Alvo</th><th>Resultado</th><th></th></tr></thead><tbody>${S.pos.map(p=>{const a=AM[p.a],u=upnl(p),base=a.mk==='fut'?p.m:p.en*p.q;return `<tr data-pid="${p.id}"><td><b>${a.id}</b></td><td class="${p.d>0?'up':'dn'}" title="${p.d>0?'Comprado: ganhas se o preço subir':'Vendido: ganhas se o preço descer'}">${p.d>0?'Long ↑':'Short ↓'}</td><td>${fmtQ(a,p.q)}</td><td>${fp(a,p.en)}</td><td class="cp">${fp(a,px(a))}</td><td>${p.sl?fp(a,p.sl):'<span class="dn">sem</span>'}</td><td>${p.tp?fp(a,p.tp):'—'}</td><td class="pl ${sg(u)}">${money(u)} (${pct(u/base*100)})</td><td><button data-close="${p.id}" title="Fechar esta posição ao preço atual">${p.d>0?'Fechar (vender)':'Fechar (comprar)'}</button> <button data-be="${p.id}" title="Mover o stop-loss para o preço de entrada">Stop no 0</button></td></tr>`}).join('')}</tbody></table></div>`}
   else if(bt==='ord'){B.innerHTML=S.ord.length?`<div class="scroll"><table><thead><tr><th>Ativo</th><th>Tipo</th><th>Qtd</th><th>Limite</th><th>Stop</th><th>Alvo</th><th></th></tr></thead><tbody>${S.ord.map(o=>{const a=AM[o.a];return `<tr><td><b>${a.id}</b></td><td class="${o.d>0?'up':'dn'}">Limite ${o.d>0?'compra':'venda'}</td><td>${fmtQ(a,o.q)}</td><td>${fp(a,o.l)}</td><td>${o.sl?fp(a,o.sl):'—'}</td><td>${o.tp?fp(a,o.tp):'—'}</td><td><button data-cancel="${o.id}">Cancelar</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">Sem ordens pendentes.</p>'}
@@ -1683,6 +1691,14 @@ function renderBot(force){
     const st=[['Operações fechadas',H.length],['Taxa de acerto',wr.toFixed(0)+'%'],['Ganho médio',money(aw)],['Perda média',money(al)],['Payoff (ganho÷perda)',al?(aw/-al).toFixed(2):'—'],['Expectativa por trade',eR==null?'—':eR.toFixed(2)+'R'],['Resultado realizado',`<span class="${sg(net)}">${money(net)}</span>`],['Comissões pagas',`<span class="dn">${money(fees)}</span>`],['Imposto estimado (28%)',money(tax)],['Queda máxima (drawdown)',(S.mdd*100).toFixed(1)+'%'],['Entradas com IPDE',ip.toFixed(0)+'%'],['Operações sem stop',nosl.toFixed(0)+'%']];
     B.innerHTML=`<div class="stats">${st.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div><p class="empty">A expectativa em R é o número que interessa: positiva e com pelo menos 30–50 operações, tens um método. Comissões acima de 20% do resultado bruto indicam que operas demasiado ou em tamanhos pequenos demais.</p>`}
   else if(bt==='miss'){B.innerHTML=`<div class="miss">${missHTML()}</div>`}
+  else if(bt==='dll'){const dp=dayPnl(),lim=S.dll||0,pend=S.dllNext!=null,cap=S.cap||0,pc=v=>Math.round(cap*v);
+    B.innerHTML=`<div class="dllP"><div class="dllS"><div><span>Resultado de hoje</span><b class="${sg(dp)}">${money(dp)}</b></div><div><span>Limite diário</span><b>${lim?'−'+money(lim):'Sem limite'}</b></div><div><span>Estado</span><b class="${S.dayHit?'dn':''}">${S.dayHit?'Bloqueado até amanhã':lim?`Faltam ${money(Math.max(0,lim+Math.min(0,dp)))}`:'Livre'}</b></div></div>
+    ${lim?`<div class="dllBar" role="img" aria-label="Uso do limite diário: ${Math.min(100,Math.max(0,-dp)/lim*100).toFixed(0)}%"><i style="width:${Math.min(100,Math.max(0,-dp)/lim*100).toFixed(0)}%"></i></div>`:''}
+    ${pend?`<p class="dllPend">A partir do próximo dia: ${S.dllNext?'−'+money(S.dllNext):'sem limite'}.</p>`:''}
+    <form id="dllF" class="dllF"><label>Perda máxima por dia (US$)<input id="dllV" type="text" inputmode="decimal" autocomplete="off" value="${pend?(S.dllNext||''):(lim||'')}" placeholder="Sem limite"></label>
+    <div class="chips" id="dllC">${cap?[.01,.02,.03,.05].map(v=>`<button type="button" data-v="${pc(v)}">${v*100}% · ${money(pc(v))}</button>`).join(''):''}<button type="button" data-v="0">Sem limite</button></div>
+    <button class="btn" type="submit">Guardar limite</button></form>
+    <p class="empty">Conta tudo o que fechaste hoje e o que tens aberto, em ações, crypto e futuros. Se a perda chegar ao limite, fecho todas as posições, cancelo as ordens e bloqueio novas operações até ao próximo dia simulado. Baixar o limite conta já; subir ou tirar o limite depois de um dia com perdas só conta a partir de amanhã, para não o mudares a quente.</p></div>`}
   else if(bt==='coach'){B.innerHTML=S.coach.length?`<div class="coach">${S.coach.map(c=>`<p class="${c.l}">${esc(c.m)}</p>`).join('')}</div>`:'<p class="empty">O treinador comenta cada operação: stops, tamanho, risco:retorno, overtrading e sequências de perdas.</p>'}
 }
 
@@ -1942,7 +1958,8 @@ window.__coach={cmAnalyze,coachOpen,coachRender};
 // ---------- menu ----------
 const MK={career:'simpro-v1',free:'simpro-free',futures:'simpro-fut',prop:'simpro-prop'};
 function loadMode(m){if(ALL[m])return ALL[m];try{const t=localStorage.getItem(MK[m]);if(t)return JSON.parse(t)}catch(e){}return null}
-function askCap(){const pr=S.mode==='prop';$('propOpts').hidden=!pr;$('capL').hidden=pr;$('capChips').hidden=pr;$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':S.mode==='prop'?'Nova avaliação · Lucid Simulator':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
+function setupDll(){const on=S.mode==='free';$('dllL').hidden=!on;if(on)$('dllIn').value=S.cap?(S.dll||''):Math.round((num('capIn')||5000)*.02)}
+function askCap(){const pr=S.mode==='prop';setupDll();$('propOpts').hidden=!pr;$('capL').hidden=pr;$('capChips').hidden=pr;$('setupH').textContent=S.mode==='free'?'Capital da simulação livre':S.mode==='futures'?'Capital do treino de futuros':S.mode==='prop'?'Nova avaliação · Lucid Simulator':'Com quanto queres começar a carreira?';if(S.mode==='futures')$('capIn').value=10000;$('setup').classList.add('on');$('setupX').hidden=true}
 function switchMode(m){domMode=null;if(m!=='prop')$('propOpts').hidden=true;if(S.mode===m)return;ALL[S.mode]=snap();lastSave=0;save();const d=loadMode(m);S=Object.assign(DEF(),d||{});S.mode=m;S.free=m!=='career';if(m!=='career')S.tutDone=true;if(m==='futures'||m==='prop')S.view='fut';S.f=S.f||{};S.eqh=S.eqh||[];S.done=S.done||[];ALL[m]=null;buildHist();wlKey='';tvKey='';if(S.live)liveStart()}
 function openMenu(){try{lvClose()}catch(_){}menuOn=true;try{tkClose();qBarUI(null)}catch(e){}$('menu').classList.remove('hub');$('mHub').hidden=true;clearInterval(timer);if(tutOn)endTut();if(gp)gpEnd(false);menuInfo();$('menu').classList.add('on');$('menu').scrollTop=0;try{mxNow();mxNews();if(fnaURL()&&Date.now()-NW.last>60000)nwFetch().then(it=>{if(it)nwIngest(it,true);mxNews()})}catch(e){}}
 function closeMenu(){menuOn=false;$('menu').classList.remove('on');loop()}
@@ -2047,19 +2064,26 @@ $('tGo').addEventListener('click',()=>{const a=AM[S.sel[S.view]],d=side==='buy'?
   const ref=ot==='lmt'?num('tLmt'):(d>0?ask(a):bid(a));
   const closing=a.mk==='fut'&&oppQty(a,d)>0;
   if((a.mk==='fut'||d>0)&&!closing){if(sl&&((d>0&&sl>=ref)||(d<0&&sl<=ref)))return toast(d>0?'Stop do lado errado: numa compra o stop fica ABAIXO do preço.':'Stop do lado errado: num short o stop fica ACIMA do preço.','w');if(tp&&((d>0&&tp<=ref)||(d<0&&tp>=ref)))return toast('Alvo do lado errado da entrada.','w')}
-  if(ot==='lmt'){if(!ref)return toast('Indica o preço limite.','w');S.ord.push({id:S.nid++,a:a.id,d,q,l:roundT(a,ref),sl,tp,ipde});toast(`Ordem limite colocada a ${fp(a,ref)}.`,'i');save();render();return}
+  if(ot==='lmt'){if(!ref)return toast('Indica o preço limite.','w');if(S.dayHit&&S.mode==='free'&&!closing&&!(a.mk!=='fut'&&d<0))return toast('Limite diário atingido: novas ordens bloqueadas até ao próximo dia simulado.','b');S.ord.push({id:S.nid++,a:a.id,d,q,l:roundT(a,ref),sl,tp,ipde});toast(`Ordem limite colocada a ${fp(a,ref)}.`,'i');save();render();return}
   if(a.mk!=='fut'&&d<0){sellSpot(a,q);return}
   if(a.mk==='fut')placeFut(a,d,q,roundT(a,ref+(d>0?1:-1)*slip(a)),{sl:closing?null:sl,tp:closing?null:tp,ipde},false);else openPos(a,d,q,roundT(a,ref+(d>0?1:-1)*slip(a)),{sl,tp,ipde},false);
   ['i1','i2','i3','i4'].forEach(i=>$(i).checked=false)});
 function clearTicket(){['tQty','tUsd','tSl','tTp','tLmt'].forEach(i=>$(i).value='')}
-$('btabs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='reset'){$('setup').classList.add('on');$('setupX').hidden=!S.cap;return}bt=b.dataset.b;renderBot(true)});
+$('btabs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='reset'){setupDll();$('setup').classList.add('on');$('setupX').hidden=!S.cap;return}bt=b.dataset.b;renderBot(true)});
 $('bbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.close){const p=S.pos.find(x=>x.id==b.dataset.close);if(p){closePos(p,'Manual');save();render()}}
   if(b.dataset.be){const p=S.pos.find(x=>x.id==b.dataset.be);if(p){const a=AM[p.a],cur=p.d>0?bid(a):ask(a);if((cur-p.en)*p.d>0){p.sl=p.en;S.f.be=1;toast('Stop movido para o preço de entrada: este trade já não te pode fazer perder (exceto comissões e gaps).','g')}else toast('Só podes mover o stop para a entrada quando estás em lucro.','w');save();render()}}
   if(b.dataset.cancel){S.ord=S.ord.filter(o=>o.id!=b.dataset.cancel);save();render()}});
-$('capChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('capIn').value=b.textContent});
+function dllSet(v){v=Math.max(0,Math.round(v||0));const dp=dayPnl(),cur=S.dll||0,lower=v>0&&(cur===0||v<cur);
+  if(v===cur&&S.dllNext==null)return toast('O limite já está nesse valor.','i');
+  if(lower||(dp>=0&&!S.dayHit)){S.dll=v;S.dllNext=null;toast(v?`Limite diário: ${money(v)}.`:'Sem limite diário.','g')}
+  else{S.dllNext=v;toast(`Hoje já tiveste perdas, por isso o novo limite (${v?money(v):'sem limite'}) só conta a partir de amanhã.`,'w')}
+  save();botSig='';renderBot(true);render()}
+$('bbody').addEventListener('submit',e=>{if(e.target.id!=='dllF')return;e.preventDefault();const t=$('dllV').value.trim();dllSet(t?num('dllV'):0)});
+$('bbody').addEventListener('click',e=>{const b=e.target.closest('#dllC [data-v]');if(b){$('dllV').value=+b.dataset.v||'';dllSet(+b.dataset.v)}});
+$('capChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('capIn').value=b.textContent;if(S.mode==='free'&&!S.cap)$('dllIn').value=Math.round(+b.textContent*.02)}});
 $('setupX').addEventListener('click',()=>$('setup').classList.remove('on'));
-$('setupF').addEventListener('submit',e=>{e.preventDefault();if(S.mode==='prop'){propInit(+$('propSize').value,$('propDll').checked);buildHist();S.view='fut';$('setup').classList.remove('on');setView();save();const z=PZ[S.prop.size];setTimeout(()=>modal(`Avaliação ${S.prop.size/1000}K`,`<p>Regras desta conta (inspiradas na LucidFlex):</p><ul><li><b>Alvo de lucro:</b> ${money(z.t)}.</li><li><b>Perda máxima:</b> ${money(z.m)}, com trailing no fecho do dia: o limite de liquidação começa em ${money(S.prop.thr)} e sobe com o teu saldo máximo no fecho de cada dia, até ficar bloqueado em ${money(S.prop.start+100)}. Se o saldo lhe tocar, mesmo a meio do dia, a conta é violada.</li>${S.dll?`<li><b>Perda diária:</b> ${money(S.dll)}. Atingida, paras até ao dia seguinte (não viola a conta).</li>`:''}<li><b>Consistência:</b> o melhor dia não pode passar de 40% do lucro total.</li><li><b>Contratos máximos:</b> ${z.mx} minis ou ${z.mx*10} micros.</li><li><b>Fecho obrigatório:</b> 21:45 em Lisboa; reabre às 23:00. Notícias permitidas.</li></ul><p class="mut">O DOM (escada de preços) é a forma mais rápida de negociar. O painel completo está em Carteira.</p>`,[['Começar','btn',()=>{}]]),100);return}const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=Math.round(c*.02);S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(pendingTut){const k=pendingTut;pendingTut=null;S.f.futWelcome=1;setTimeout(()=>gpStart(k),200)}else if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
+$('setupF').addEventListener('submit',e=>{e.preventDefault();if(S.mode==='prop'){propInit(+$('propSize').value,$('propDll').checked);buildHist();S.view='fut';$('setup').classList.remove('on');setView();save();const z=PZ[S.prop.size];setTimeout(()=>modal(`Avaliação ${S.prop.size/1000}K`,`<p>Regras desta conta (inspiradas na LucidFlex):</p><ul><li><b>Alvo de lucro:</b> ${money(z.t)}.</li><li><b>Perda máxima:</b> ${money(z.m)}, com trailing no fecho do dia: o limite de liquidação começa em ${money(S.prop.thr)} e sobe com o teu saldo máximo no fecho de cada dia, até ficar bloqueado em ${money(S.prop.start+100)}. Se o saldo lhe tocar, mesmo a meio do dia, a conta é violada.</li>${S.dll?`<li><b>Perda diária:</b> ${money(S.dll)}. Atingida, paras até ao dia seguinte (não viola a conta).</li>`:''}<li><b>Consistência:</b> o melhor dia não pode passar de 40% do lucro total.</li><li><b>Contratos máximos:</b> ${z.mx} minis ou ${z.mx*10} micros.</li><li><b>Fecho obrigatório:</b> 21:45 em Lisboa; reabre às 23:00. Notícias permitidas.</li></ul><p class="mut">O DOM (escada de preços) é a forma mais rápida de negociar. O painel completo está em Carteira.</p>`,[['Começar','btn',()=>{}]]),100);return}const c=Math.max(100,num('capIn')||5000);S.cap=c;S.cash=c;S.dll=S.mode==='free'?($('dllIn').value.trim()?Math.max(0,Math.round(num('dllIn'))):0):Math.round(c*.02);S.dllNext=null;S.day='';S.dayHit=false;S.pos=[];S.ord=[];S.hist=[];S.peak=c;S.mdd=0;S.coach=[];S.eqh=[c];S.f={};$('setup').classList.remove('on');toast(`Conta criada com ${money(c)}. Primeira regra: nenhuma operação arrisca mais de 1% (${money(c*.01)}).`,'g');save();render();if(pendingTut){const k=pendingTut;pendingTut=null;S.f.futWelcome=1;setTimeout(()=>gpStart(k),200)}else if(S.mode==='futures'){S.view='fut';setView();futWelcome()}else if(S.mode!=='free'&&!S.tutDone)startTut()});
 function futWelcome(){S.f.futWelcome=1;save();modal('Treino de futuros',`<p>Aqui só negoceias futuros, como uma mesa profissional:</p><ul><li><b>Contratos reais:</b> micros (MES, MNQ, MGC) e minis (ES, NQ, GC). No MES cada tick de 0,25 vale US$ 1,25.</li><li><b>Limite de perda diária:</b> ${money(S.dll)} (2% da conta). Se o atingires, os futuros ficam bloqueados até ao dia seguinte.</li><li><b>Sessões:</b> a hora simulada aparece no topo. A abertura americana (14:30 em Lisboa) é a mais volátil.</li><li><b>Notícias:</b> CPI, NFP, FOMC e EIA aparecem com aviso. Os stops podem ter slippage grande.</li><li><b>Margem:</b> escolhe overnight (bolsa) ou intradiária (corretora) no boletim de ordem.</li></ul><p class="mut">Começa pela Escola de futuros: o quiz é a primeira missão.</p>`,[['Começar a negociar','btn2',()=>{}],['Escola de futuros','btn2',()=>{S.view='futschool';setView();scrollTo(0,0)}],['Fazer o tutorial (recomendado)','btn',()=>gpStart('futfull')]])}
 
 // ---------- loop ----------
@@ -3136,7 +3160,7 @@ $('gUp').addEventListener('click',()=>{if(!$('gForm').reportValidity())return;sy
 $('gGuest').addEventListener('click',()=>{try{localStorage.setItem('simpro-guest','1')}catch(e){}gateClose()});
 setTimeout(()=>{const a=syGet();if(window.__noGate||(a&&a.token))return;let g=null;try{g=localStorage.getItem('simpro-guest')}catch(e){}if(!g)gateOpen()},300);
 /* ===== Menu inicial: relógio das sessões, notícias e versão ===== */
-const APPV='48';
+const APPV='49';
 const MXM=[['Tóquio','Asia/Tokyo',9,0,15,30,'#E07A9B'],['Londres','Europe/London',8,0,16,30,'#5AA9E6'],['Nova Iorque','America/New_York',9,30,16,0,'#E8B04B']];
 function tzOff(tz,t){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(t).map(x=>[x.type,x.value]));return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(t/60000)*60000)/60000}
 function lisMin(tz,h,m,t){return ((h*60+m-tzOff(tz,t)+tzOff('Europe/Lisbon',t))%1440+1440)%1440}
